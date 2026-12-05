@@ -7,13 +7,15 @@ verification_status: unverified
 external_use: false
 source_file: "Sources/docs-product/zh/k3_series/k3_pico/root_overview.md"
 source_origin: "https://github.com/spacemit-com/docs-product"
-source_commit: "8c851807f2c54e8ba54d568b268100ca727d0777"
-source_section: "产品规格"
+source_commit: "d250867773595a6cc9d72136222314c43cd60a70"
+source_section: "产品规格；电源与系统支持"
 source_resolution: resolved
-source_checked_at: 2026-10-13
-source_note: "已定位正确的官方产品目录；具体配置和接口复用仍需逐项复核。"
+source_checked_at: 2026-12-05
+source_note: "已同步 docs-product（d2508677）移除 Bianbu 3.0 版本号绑定及 K3 硬件 FAQ Q21 的 20V PD USB Hub 烧录要求；具体配置和接口复用仍需逐项复核。"
+source_related_file: ["Sources/docs-product/zh/k3_series/k3_pico/pico_hw_resources.md", "Sources/docs-chip/zh/key_stone/k3/k3_hw/k3_hw_faq.md"]
+source_related_commit: ["d250867773595a6cc9d72136222314c43cd60a70", "4879ed5dfb5415212099dd898906cd893b3fa286"]
 created: 2026-06-30
-updated: 2026-10-20
+updated: 2026-12-05
 aliases: ["K3 Pico板级核心参数", "K3 Pico Board Hardware Specs", "k3_pico_specs"]
 domain: chip_product_specs
 target_audience: [硬件工程师, 产品架构师]
@@ -39,7 +41,8 @@ target_audience: [硬件工程师, 产品架构师]
 | **无线网络** | 板载 PCIe Wi-Fi 6 + 蓝牙 5.2 模组 | 支持 802.11a/b/g/n/ac/ax 标准，双天线设计 |
 | **显示接口** | 1 × DP (Type-C)<br>1 × eDP (40-Pin FPC) | DP 最高支持 4K @ 60Hz 刷新率<br>eDP 最高支持 2.5K 2560×1600 @ 90Hz 刷新率 |
 | **USB 接口** | 2 × USB 3.2 Gen1 Type-C<br>4 × USB 2.0 Type-A Host | Type-C 一路为全功能（支持 DP/供电），一路为 OTG 烧录口 |
-| **电源输入** | USB-PD 3.0 (Type-C) 或 2-Pin ATX | Type-C 口额定输入 65W 功率；ATX 端子支持 12V @ 7A 供电 |
+| **电源输入** | USB-PD 3.0 (Type-C) 或 2-Pin ATX | Type-C 口额定输入 65W（建议 **20V**，经 USB Hub 供电烧录须选支持 **PD 20V** 型号）；ATX 端子支持 12V @ 7A |
+| **操作系统支持** | 预装 Bianbu | 支持 Ubuntu 26.04、OpenHarmony 6.0、OpenKylin、Deepin、Fedora 等 |
 | **管理系统** | 板载 EC (Embedded Controller) | 负责电源管理、智能风扇散热策略、RTC 时钟管理及状态监控 |
 | **机械尺寸** | 100 mm × 86 mm | 2.5寸 Pico-ITX Plus 紧凑规格 |
 | **可靠性** | 接触防护 ±4kV，空气防护 ±8kV（单板） | 整机形态下接触防护提升至 ±6kV，空气 ±12kV |

@@ -3,7 +3,7 @@ type: developer_journey
 title: "Buildroot SDK 快速编译与镜像生成向导"
 status: needs_review
 created: 2026-08-10
-updated: 2026-10-21
+updated: 2026-12-05
 aliases: [Buildroot_SDK_快速编译与镜像生成向导, Buildroot Quick Start Guide]
 domain: bsp_kernel_drivers
 source_file: "Sources/docs-buildroot/zh/k1_buildroot/source.md"
@@ -11,14 +11,14 @@ source_commit: "163a8fccf8e7071f3177753d2e86e482e97970fe"
 source_section: "K1/K3 源码指南 开发环境/版本分支/下载代码/交叉编译/打包产物"
 source_resolution: partial
 verification_status: unverified
-source_checked_at: 2026-10-21
-source_note: "覆盖两代 manifest、容器构建、方案选择与产物名；未实际下载 SDK、编译或刷写硬件。 本轮为来源与关键步骤定向核对，未在实物执行；关联节点保留各自核验状态。"
+source_checked_at: 2026-12-05
+source_note: "覆盖两代 manifest、容器构建、方案选择与产物名；2026-12-05 同步 K3 source.md（a45778b0）新增的 optee_os 与 secure-firmware 安全镜像指引；未实际下载 SDK、编译或刷写硬件。本轮为来源与关键步骤定向核对，未在实物执行；关联节点保留各自核验状态。"
 source_related_file: ["Sources/docs-buildroot/zh/k3_buildroot/source.md"]
-source_related_commit: ["163a8fccf8e7071f3177753d2e86e482e97970fe"]
+source_related_commit: ["a45778b0117b8fa52f88f936049df063359dfc10"]
 ---
 # Buildroot SDK 快速编译与镜像生成向导
 
-先选择 K1 或 K3，使用各自的 [K1 源码指南](../Sources/docs-buildroot/zh/k1_buildroot/source.md) / [K3 源码指南](../Sources/docs-buildroot/zh/k3_buildroot/source.md)。以下示例绑定 K1 v2.2 与 K3 v1.0，不跨版本套用。
+先选择 K1 或 K3，使用各自的 [K1 源码指南](../Sources/docs-buildroot/zh/k1_buildroot/source.md) / [K3 源码指南](../Sources/docs-buildroot/zh/k3_buildroot/source.md)。以下示例绑定 K1 v2.2 与 K3 v1.0，不跨版本套用。若需构建 K3 TEE 安全镜像（涉及 `bsp-src/optee_os` 与 `buildroot-ext/package/secure-firmware`），请参阅 [[Knowledge_Atoms/SpacemiT_K3_TEE安全架构与安全启动专题档案]]。
 
 ## 1. 准备环境
 

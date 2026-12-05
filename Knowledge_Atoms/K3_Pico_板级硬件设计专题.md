@@ -3,7 +3,7 @@ type: knowledge_atom
 title: "K3 Pico-ITX 板级硬件设计与调试专题档案"
 status: "needs_review"
 created: 2026-06-30
-updated: "2026-10-20"
+updated: "2026-12-05"
 aliases: ["K3 Pico 板级硬件设计专题", "K3 Pico Board Hardware Design Topic", "k3_pico_hw_design", "K3 Pico产品特点", "K3 Pico单板计算机", "k3_pico_profile"]
 domain: hardware_schematic_design
 target_audience: [硬件电路工程师, 系统工程师, 产品经理]
@@ -12,11 +12,11 @@ source_commit: "15254b1cfe339c1863d8edf8137a337681fb2780"
 source_locator: "K3 Hardware Design Resources；Pin Configuration；Pin List and Pin Multiplexing；Pin Map；Timing Configuration"
 source_resolution: "partial"
 verification_status: "unverified"
-source_checked_at: "2026-10-20"
-source_note: "本次仅定位已有引用对应的文件与章节，未对正文全部事实逐项复核；引用的 Evidence 保留各自历史版本与核验状态。"
+source_checked_at: "2026-12-05"
+source_note: "2026-12-05 同步 docs-product（d2508677）中的 Pico 用户指南 V1.4（移除 Bianbu 3.0 绑定）、硬件资源 V11 原理图/PCB 与新 BOM，以及 docs-chip k3_hw_faq Q21（20V PD USB Hub 烧录供电要求）；k3_hw_resources 保留既有基线。"
 source_origin: "https://github.com/spacemit-com/docs-chip"
-source_related_file: ["Sources/docs-product/zh/k3_series/k3_pico/pico_user_guide.md", "Sources/docs-product/zh/k3_series/k3_pico/root_overview.md", "Sources/docs-chip/zh/key_stone/k1/k1_docs/root_overview.md", "Sources/docs-chip/zh/key_stone/k3/k3_docs/root_overview.md"]
-source_related_commit: ["bc640755145625cc20745f49861f82588863fca3", "8c851807f2c54e8ba54d568b268100ca727d0777", "1ea15a766287024a5bb7b548850826e3525a80dc", "1ea15a766287024a5bb7b548850826e3525a80dc"]
+source_related_file: ["Sources/docs-product/zh/k3_series/k3_pico/pico_user_guide.md", "Sources/docs-product/zh/k3_series/k3_pico/root_overview.md", "Sources/docs-chip/zh/key_stone/k1/k1_docs/root_overview.md", "Sources/docs-chip/zh/key_stone/k3/k3_docs/root_overview.md", "Sources/docs-product/zh/k3_series/k3_pico/pico_hw_resources.md", "Sources/docs-chip/zh/key_stone/k3/k3_hw/k3_hw_faq.md"]
+source_related_commit: ["d250867773595a6cc9d72136222314c43cd60a70", "d250867773595a6cc9d72136222314c43cd60a70", "1ea15a766287024a5bb7b548850826e3525a80dc", "1ea15a766287024a5bb7b548850826e3525a80dc", "d250867773595a6cc9d72136222314c43cd60a70", "4879ed5dfb5415212099dd898906cd893b3fa286"]
 ---
 # K3 Pico-ITX 板级硬件设计与产品特点专题档案
 
@@ -61,7 +61,8 @@ K3 Pico-ITX 支持两种物理电源输入通道，但**不支持热冗余**：
     * 当系统由 Type-C PD 供电时，若中途接入 ATX 电源，系统也会**自动重启**，并在重启后切换为 ATX 供电。
 
 > [!CAUTION]
-> 由于双电源切换会触发系统硬件重启，因此在进行重要数据读写或部署模型时，切勿插拔任何一路电源。
+> 1. 由于双电源切换会触发系统硬件重启，因此在进行重要数据读写或部署模型时，切勿插拔任何一路电源。
+> 2. **USB Hub 烧录供电排坑（FAQ Q21）**：K3 Pico-ITX 的 Type-C 口建议输入 **20V**。若先将适配器接入 USB Hub 再给 K3 Pico-ITX 供电并进入烧录，**USB Hub 必须支持 PD 20V 调压**；部分最高仅支持 12V 的 Hub 会导致供电电压不足、板卡无法正常进入烧录状态。
 
 ---
 
@@ -104,7 +105,9 @@ K3 Pico-ITX 专为机器人和工业控制设计了外设扩展通道：
 ## 5. 关联事实证据与芯片专题
 
 > [!NOTE]
-> **2026-08 官方更新**：K3 硬件资源文件已更新至 **v2.1**，包括 Pin List 与最小系统参考设计原理图。eDP 信号命名已修正。请确保使用最新版本硬件资源进行设计。
+> **2026-08 ~ 11 官方更新**：
+> * K3 芯片级硬件资源文件更新至 **v2.1**（Pin List 与最小系统原理图），eDP 信号命名已修正；
+> * K3 Pico-ITX 板级硬件设计文件已更新至 **V11 原理图 / PCB**（`SCH-146-V11_K3_DEB1_P1_LP5315B-20261030.pdf`）及新版 BOM（`BOM1461102-K3_Pico-ITX-32128-20260528.xls`），详见 [K3 Pico 硬件资源](../Sources/docs-product/zh/k3_series/k3_pico/pico_hw_resources.md)。
 *   [K3 硬件资源下载页 (v2.1)](../Sources/docs-chip/en/key_stone/k3/k3_hw/k3_hw_resources.md)
 
 * 物理规格数据：[[Evidence/k3_pico_specs|K3 Pico-ITX 规格参数]]

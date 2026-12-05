@@ -5,19 +5,19 @@ domain: chip_product_specs
 target_audience: [系统架构师, 产品经理, 硬件工程师, 市场销售, 生态开发者]
 status: "needs_review"
 created: 2026-10-07
-updated: "2026-10-21"
+updated: "2026-12-05"
 aliases: [Spacemit产品全景, 进迭时空硬件矩阵, Spacemit硬件谱系, 产品生态全景, spacemit_product_matrix, 产品家族谱系, Vital_Stone_V100, V100服务器矩阵]
 source_file: "Sources/docs-chip/zh/key_stone/k1/k1_docs/root_overview.md"
 source_commit: "15254b1cfe339c1863d8edf8137a337681fb2780"
 source_locator: "K1 产品简介；概述；特性；框图"
 source_resolution: "partial"
 verification_status: "verified"
-verified_at: "2026-10-21"
-source_checked_at: "2026-10-21"
-source_note: "已更新 V100 处理器与三款机架式服务器（C2201/S5236/G5201）的双链引用与规格绑定。"
+verified_at: "2026-12-05"
+source_checked_at: "2026-12-05"
+source_note: "已更新 V100 处理器与三款机架式服务器（C2201/S5236/G5201）的双链引用与规格绑定，移除已被官方于 3ea42a6 撤回的 p1s_ds.md 直接来源依赖并刷新 V100/K3 系列产品索引基线。"
 source_origin: "https://github.com/spacemit-com/docs-chip"
-source_related_file: ["Sources/docs-chip/zh/key_stone/k3/k3_docs/root_overview.md", "Sources/docs-product/zh/v100_series/index.md", "Sources/docs-chip/zh/vital_stone/v100/v100_docs/root_overview.md", "Sources/docs-chip/zh/power_stone/p1/p1_docs/p1_ds.md", "Sources/docs-chip/zh/power_stone/p1s/p1s_docs/p1s_ds.md", "Sources/docs-chip/zh/power_stone/p3/p3_docs/p3_ds.md", "Sources/docs-product/zh/k1_series/k1_muse_pi/root_overview.md", "Sources/docs-product/zh/k1_series/k1_muse_pi_pro/root_overview.md", "Sources/docs-product/zh/k3_series/k3_pico/root_overview.md", "Sources/docs-product/zh/k3_series/k3_com260/root_overview.md", "Sources/docs-product/zh/k1_series/k1_muse_paper/root_overview.md", "Sources/docs-product/zh/k1_series/k1_muse_book/root_overview.md", "Sources/docs-product/zh/k1_series/k1_muse_box/root_overview.md", "Sources/docs-product/zh/k1_series/k1_muse_card/root_overview.md", "Sources/docs-product/zh/k1_series/k1_muse_shelf/root_overview.md", "Sources/docs-product/zh/k1_series/k1_riscv_labkit/root_overview.md"]
-source_related_commit: ["15254b1cfe339c1863d8edf8137a337681fb2780", "bc640755145625cc20745f49861f82588863fca3", "2525ee3b68e0f4864f1bf12c8a59df040bf27e84", "1ea15a766287024a5bb7b548850826e3525a80dc", "1ea15a766287024a5bb7b548850826e3525a80dc", "1ea15a766287024a5bb7b548850826e3525a80dc", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777"]
+source_related_file: ["Sources/docs-chip/zh/key_stone/k3/k3_docs/root_overview.md", "Sources/docs-product/zh/v100_series/index.md", "Sources/docs-chip/zh/vital_stone/v100/v100_docs/root_overview.md", "Sources/docs-chip/zh/power_stone/p1/p1_docs/p1_ds.md", "Sources/docs-chip/zh/power_stone/p3/p3_docs/p3_ds.md", "Sources/docs-product/zh/k1_series/k1_muse_pi/root_overview.md", "Sources/docs-product/zh/k1_series/k1_muse_pi_pro/root_overview.md", "Sources/docs-product/zh/k3_series/k3_pico/root_overview.md", "Sources/docs-product/zh/k3_series/k3_com260/root_overview.md", "Sources/docs-product/zh/k1_series/k1_muse_paper/root_overview.md", "Sources/docs-product/zh/k1_series/k1_muse_book/root_overview.md", "Sources/docs-product/zh/k1_series/k1_muse_box/root_overview.md", "Sources/docs-product/zh/k1_series/k1_muse_card/root_overview.md", "Sources/docs-product/zh/k1_series/k1_muse_shelf/root_overview.md", "Sources/docs-product/zh/k1_series/k1_riscv_labkit/root_overview.md"]
+source_related_commit: ["15254b1cfe339c1863d8edf8137a337681fb2780", "d250867773595a6cc9d72136222314c43cd60a70", "2525ee3b68e0f4864f1bf12c8a59df040bf27e84", "1ea15a766287024a5bb7b548850826e3525a80dc", "1ea15a766287024a5bb7b548850826e3525a80dc", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "d250867773595a6cc9d72136222314c43cd60a70", "d250867773595a6cc9d72136222314c43cd60a70", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777"]
 ---
 
 # Spacemit 产品矩阵与硬件生态全景档案
@@ -43,7 +43,7 @@ graph TD
 
     subgraph K3_Era [K3 高性能智算与高密集群底座 (Key Stone 3)]
         K3_Chip["K3 十六核高能效 SoC<br>(8×X100 + 8×A100 @ 2.4GHz | 60 TOPS | 15~25W TDP)"]
-        PMIC_P3["伴随电源: P1S / P3 PMIC"]
+        PMIC_P3["伴随电源: P3 PMIC (P1S 官方文档已撤回)"]
         K3_Chip --- PMIC_P3
     end
 ```
@@ -56,7 +56,7 @@ graph TD
 | **本地存储基线** | eMMC 5.1 / SPI Flash | **板载 UFS 2.2** (读取速率比同类 eMMC 提升 3.4 倍) |
 | **整机功耗 (TDP)**| **3W ~ 5W 超低功耗** (被动散热为主) | **15W ~ 25W 性能释放** (主动风冷 / 金属导热机箱) |
 | **大模型推理上限**| 0.5B ~ 1B (TinyLlama, Qwen2.5-0.5B) | **30B MoE 稀疏大模型** (如 Qwen3-30B-A3B) 或 8B 稠密大模型 |
-| **伴随电源方案** | [[Evidence/p1_pmic_specs|Power Stone P1 PMIC]] | [[Evidence/p1s_pmic_specs|Power Stone P1S]] / [[Evidence/p3_pmic_specs|P3 四相 32A PMIC]] |
+| **伴随电源方案** | [[Evidence/p1_pmic_specs|Power Stone P1 PMIC]] | [[Evidence/p3_pmic_specs|Power Stone P3 四相 32A PMIC]]（~~[[Evidence/p1s_pmic_specs|P1S]]~~ 文档已于 2026-10 撤回） |
 | **网络能力** | 双路千兆 GMAC (支持 RMII/RGMII) | 千兆电口 + **板载万兆 SFP+ 光口** (10G BASE-R) |
 
 ---
@@ -100,7 +100,7 @@ flowchart LR
     V100_Fam --> V2["S5236 (4U存储服务器)"]
     V100_Fam --> V3["G5201 (4U双路智算服务器)"]
 
-    Acc --> P1_Chip["P1 / P1S / P3 PMIC"]
+    Acc --> P1_Chip["P1 / P3 PMIC (P1S 已撤回)"]
     Acc --> TF_Dbg["TF 卡扩展串口/JTAG 调试子板"]
 ```
 

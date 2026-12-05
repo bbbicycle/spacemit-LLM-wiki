@@ -8,14 +8,14 @@ external_use: false
 source_file: "Sources/docs-chip/zh/key_stone/k1/k1_docs/root_overview.md"
 source_origin: "https://github.com/spacemit-com/docs-chip"
 source_commit: "1ea15a766287024a5bb7b548850826e3525a80dc"
-source_section: "特性"
+source_section: "特性；K3 数据手册 V1.11 §2.5.1/§2.5.3"
 source_resolution: partial
-source_checked_at: 2026-10-13
-source_note: "已定位两代产品简介；接口细节、引脚互斥和编解码能力需分别核对设计指南。"
-source_related_file: ["Sources/docs-chip/zh/key_stone/k3/k3_docs/root_overview.md"]
-source_related_commit: ["1ea15a766287024a5bb7b548850826e3525a80dc"]
+source_checked_at: 2026-12-05
+source_note: "已定位两代产品简介并同步 K3 数据手册 V1.11（06f141f）§2.5.1/§2.5.3 的 DPU0/DPU1 组合及单路 DP/eDP 分辨率限制；接口细节、引脚互斥和编解码能力仍需核对设计指南。"
+source_related_file: ["Sources/docs-chip/zh/key_stone/k3/k3_docs/root_overview.md", "Sources/docs-chip/zh/key_stone/k3/k3_docs/k3_ds.md"]
+source_related_commit: ["1ea15a766287024a5bb7b548850826e3525a80dc", "06f141f49e02003f18c607056233822a7b1665fc"]
 created: 2026-06-29
-updated: "2026-10-20"
+updated: "2026-12-05"
 aliases: ["K1/K3显示规格参数", "K1 K3 Display Resolution and Codec Specs", "k1_k3_display_specs"]
 domain: chip_product_specs
 target_audience: [显示驱动工程师, 硬件工程师]
@@ -37,8 +37,11 @@ target_audience: [显示驱动工程师, 硬件工程师]
 *   **引脚复用排他性**：液晶屏撕裂效应控制信号 `LCD_TE` **不能**同时用于 SPI_LCD 显示与 MIPI DSI LCD 显示。
 
 ## 2. 进迭时空 K3 芯片显示规格
-*   **超高清多屏输出**：
-    *   支持最高达 **4K @ 60fps** 的高清多屏显示输出。
+*   **DPU0 / DPU1 多屏输出与分辨率上限（Datasheet V1.11）**：
+    *   **DPU0**：同一时刻仅支持 MIPI DSI 或 DP/eDP 其中一种输出模式；8 Lane MIPI DSI 支持两路 **1080P**（4+4 Lane）或一路 **≥ 2.5K**（8 Lane）。
+    *   **DPU1**：仅支持 DP/eDP 输出。
+    *   **多显上限**：最多支持 **3 路**同时输出（DPU0 两路 1080P MIPI DSI + DPU1 一路 DP/eDP），或最多支持 **2 路 4K @ 60fps** 同时显示（DPU0 + DPU1 均输出 DP/eDP）。
+    *   **DP/eDP 单路最高分辨率**：**3840 × 2160 @ 60 fps** 或 **2560 × 1440 @ 144 fps**（符合 DP v1.2 / eDP v1.4）。
 *   **物理接口支持**：
-    *   内置高性能 **HDMI 2.0 / DP 1.4 / MIPI DSI** 接口，能够流畅支持大屏幕及超高清智能终端显示需求。
+    *   内置高性能 **HDMI 2.0 / DP 1.4 / MIPI DSI** 接口（注：产品简介提及 HDMI 2.0/DP 1.4/MIPI DSI，具体到 DPU0/DPU1 控制器与板级引出端口须以《K3 数据手册》及对应板卡设计为准）。
 *   **编解码硬加速**：支持 4K H.265/H.264 等主流高清格式硬件编解码。

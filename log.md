@@ -3,7 +3,7 @@ type: vault_log
 title: "Spacemit LLM Wiki 知识库重构与演进日志"
 status: active
 created: 2026-06-29
-updated: 2026-10-27
+updated: 2026-12-05
 ---
 
 # Spacemit LLM Wiki 知识库重构与演进日志 (log.md)
@@ -12,6 +12,20 @@ updated: 2026-10-27
 > 本文件用于记录 Spacemit LLM Wiki 知识库的重构、清理、验证与 MCP 服务演进日志。
 
 ---
+
+## [2026-12-05] feat | 完成 P0 硬件勘误与撤文处置、P1 增量同步，新建 Bianbu Agentic 专题并解除 CI 部署阻塞
+
+- **P0 事实纠偏与官方撤文处置**：
+  - 修正 V100 服务器规格勘误：同步 `docs-product@d2508677`，在 `Evidence/v100_servers_specs.md` 与 `Knowledge_Atoms/SpacemiT_V100系列机架式服务器专题档案.md` 中将 **S5236** 后置 2 个 2.5 寸系统盘由 SATA 更正为 **NVMe**，将 **G5201** 重量由“约 60 kg”修正为 **70 ~ 90 kg**，同步 C2201 网络控制器表述，并刷新 `verified_at: 2026-12-05`。
+  - 处置 **P1S** 官方撤文：官方已于 `docs-chip@3ea42a6`（2026-10-30）移除 P1S 全套文档。按维护规范保留 `Evidence/p1s_pmic_specs.md` 历史快照并标记 `status: deprecated`、`superseded_by: "[[Evidence/p3_pmic_specs]]"` 及 `> [!CAUTION]` 警示；同步更新 `SpacemiT生态板卡与PMIC电源配合专题档案.md`、`Spacemit_产品矩阵与硬件生态全景档案.md` 与 `index.md`（移除失效本地跳转，改为主推 P1/P3）。
+- **上游电源与 P1 既有专题增量同步**：
+  - K3 V1.3 / V1.10 电源规范：更新 `Knowledge_Atoms/SpacemiT生态板卡与PMIC电源配合专题档案.md`、`Developer_Journeys/K3芯片开发快速上手向导.md` 与 `evals/stage_b_core_20.json`（B07 用例），同步指南 V1.3 §1.2.5（0.95V 合并供电、FB 推荐 N17/M16 ball）与数据手册 V1.10 §5.1/§5.2.1（0.95V Typ、Note 1 `V_RIPPLE`/`V_NOISE` 与绝对最大额定值）。
+  - K3 显示与板级硬件：更新 `K1_K3显示系统与多媒体输出专题档案.md` 与 `Evidence/k1_k3_display_specs.md`（同步 Datasheet V1.11 DPU0/DPU1 组合与分辨率限制）；更新 `K3_COM260_板级硬件设计专题.md`、`Evidence/k3_com260_specs.md`（DP 主动式转换器、DCIN 6.3/2.5mm、MCU 烧录资源）、`K3_Pico_板级硬件设计专题.md`、`Evidence/k3_pico_specs.md`、`K3_Pico_开发板快速上手向导.md`（20V PD USB Hub 烧录要求、V11 原理图、移除 Bianbu 3.0 绑定）；将 `rv2768_um.md` V1.0 并入 `K3_RV2768_集群服务器专题档案.md` 与 `index.md`。
+  - ROS 2 与 Buildroot 增量：更新 `SpacemiT_ROS2_机器人与具身智能专题档案.md`、`Evidence/ros2_platform_specs.md`、`Evidence/robot_hardware_specs.md` 与 `ROS2_机器人与具身智能快速上手向导.md`（K3 Ubuntu 26.04 `resolute-porting` 白名单源、K1 `bianbu-desktop-lite` Qt5 pinning、Unitree Go2、K3 人形机器人模块化 SDK 与 SpacemiT VSLAM）；更新 `Buildroot_嵌入式系统定制与内核编译专题档案.md`、`Evidence/esos_rcpu_firmware_specs.md` 与 `Buildroot_SDK_快速编译与镜像生成向导.md`（`optee_os`/`secure-firmware` 与 K3 ESOS AMP RPMI 五类电源服务）。
+- **新建《Bianbu Agentic 与 BiBit 桌面助理专题档案》**：
+  - 将 `Sources/docs-ai` 推进至 `02a76423`（含 PR #179 BiBit 安装与首次模型配置），新建 `Knowledge_Atoms/Bianbu_Agentic与BiBit桌面助理专题档案.md`，覆盖 BiBit（`bi-bit`）安装、Runtime 能力中心（Agent Hub）、本地模型/MCP 边界、`securityd` 安全沙箱与 AI Computer 解决方案矩阵，并注明 `application_tools/` 旧 5 篇文档下线；同步挂载 `SpaceAI_端侧大模型量化与部署专题档案.md` 与 `index.md`。
+- **CI 基础设施升级与全量校验**：
+  - 升级 `.github/workflows/{deploy_mcp,sync_sources,check_install,configure_stats}.yml` 至支持 Node 24 的 `@v7` Actions。
 
 ## [2026-10-27] feat | 沉淀 K3 TEE 安全体系，同步 CoM260 硬件原理图 V03 与 ROS2 视觉推理调优规范
 

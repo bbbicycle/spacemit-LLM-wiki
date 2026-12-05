@@ -3,21 +3,21 @@ type: knowledge_atom
 title: "SpacemiT V100 系列机架式服务器专题档案"
 status: "needs_review"
 verification_status: verified
-verified_at: "2026-10-21"
+verified_at: "2026-12-05"
 source_origin: "https://github.com/spacemit-com/docs-product"
 source_file: "Sources/docs-product/zh/v100_series/index.md"
-source_commit: "bc640755145625cc20745f49861f82588863fca3"
+source_commit: "d250867773595a6cc9d72136222314c43cd60a70"
 source_section: "V100 系列索引；C2201、S5236、G5201 产品简介"
 source_resolution: resolved
-source_checked_at: 2026-10-21
-source_note: "已严格对照 docs-product 最新提交核验 C2201 计算、S5236 存储、G5201 智算三款机架式服务器整机全量配置与物理参数。"
+source_checked_at: 2026-12-05
+source_note: "已严格对照 docs-product 最新提交（d2508677）核验 C2201 计算、S5236 存储、G5201 智算三款机架式服务器整机配置与物理参数，同步 S5236 后置 2×2.5 寸 NVMe 系统盘与 G5201 重量 70~90kg 勘误。"
 created: 2026-10-16
-updated: 2026-10-21
+updated: 2026-12-05
 aliases: ["V100系列服务器档案", "V100服务器专题", "SpacemiT V100 Servers", "v100_servers", "C2201计算服务器", "S5236存储服务器", "G5201智算服务器", "SpacemiT_V100系列机架式服务器专题档案", "SpacemiT_V100系列工业与边缘计算硬件专题档案", "V100计算存储智算服务器"]
 domain: chip_product_specs
 target_audience: [系统架构师, 服务器硬件工程师, 数据中心运维工程师, 解决方案架构师]
 source_related_file: ["Sources/docs-product/zh/v100_series/v100_c2201/root_overview.md", "Sources/docs-product/zh/v100_series/v100_s5236/root_overview.md", "Sources/docs-product/zh/v100_series/v100_g5201/root_overview.md", "Sources/docs-chip/zh/vital_stone/v100/v100_docs/root_overview.md"]
-source_related_commit: ["bc640755145625cc20745f49861f82588863fca3", "bc640755145625cc20745f49861f82588863fca3", "bc640755145625cc20745f49861f82588863fca3", "2525ee3b68e0f4864f1bf12c8a59df040bf27e84"]
+source_related_commit: ["d250867773595a6cc9d72136222314c43cd60a70", "d250867773595a6cc9d72136222314c43cd60a70", "d250867773595a6cc9d72136222314c43cd60a70", "2525ee3b68e0f4864f1bf12c8a59df040bf27e84"]
 ---
 
 # SpacemiT V100 系列机架式服务器专题档案
@@ -50,8 +50,8 @@ graph TD
 | 产品型号 | 物理形态 | 核心算力与内存配置 | 存储与 I/O 扩展亮点 | 典型部署场景 |
 | :--- | :--- | :--- | :--- | :--- |
 | **C2201** | **2U 双路机架式**<br>820 × 447.4 × 87.8 mm<br>重量 ≤ 35 kg | • **2 颗 V100（92 核）**<br>• 16 个 DDR5 槽位（最高 2TB）<br>• 4800 MT/s 速率 | • **88 条 PCIe 5.0 Lane** 扩展<br>• 前置 8×3.5" U.2 NVMe SSD<br>• 内置 1×M.2 NVMe + 后置 2×2.5" SATA<br>• 1600W CRPS 1+1 铂金冗余 | 公有云/私有云计算节点、微服务容器集群、高并发 Web 业务、科学计算与政企关键业务 |
-| **S5236** | **4U 高密机架式**<br>820 × 447.4 × 176.9 mm<br>重量 55 kg | • **2 颗 V100（92 核）**<br>• 16 个 DDR5 槽位（最高 2TB）<br>• 4800 MT/s 速率 | • **前置 24 + 后置 12 共 36 盘位**<br>• 2 个 2.5" SATA 系统盘位<br>• 标配 1×OCP3.0 + 2×25GbE 双口网卡<br>• 支持 3 个 RISER 扩展槽（网卡/RAID） | 分布式对象存储、海量视频监控归档、冷热混合数据湖、容灾备份中心 |
-| **G5201** | **4U 高密智算机架式**<br>895 × 447.4 × 176.8 mm<br>重量 约 60 kg | • **2 颗 V100（92 核）**<br>• 16 个 DDR5 槽位（最高 2TB）<br>• 4800 MT/s 速率 | • **满配 8 张 600W PCIe 风冷加速卡**<br>• 最高支持 **256 GB/s GPU 卡间互联**<br>• 标配 1×OCP3.0 + **4×400GbE RoCE 网卡**<br>• 4 个 CRPS 冗余电源（支持 N+1） | 大模型离线/在线推理、跨节点分布式算力集群、多模态预处理智算中心 |
+| **S5236** | **4U 高密机架式**<br>820 × 447.4 × 176.9 mm<br>重量 55 kg | • **2 颗 V100（92 核）**<br>• 16 个 DDR5 槽位（最高 2TB）<br>• 4800 MT/s 速率 | • **前置 24 + 后置 12 共 36 个 3.5" SATA 盘位**<br>• 2 个 2.5" **NVMe** 系统盘位<br>• 标配 1×OCP3.0 + 2×25GbE 双口网卡<br>• 支持 3 个 RISER 扩展槽（网卡/RAID） | 分布式对象存储、海量视频监控归档、冷热混合数据湖、容灾备份中心 |
+| **G5201** | **4U 高密智算机架式**<br>895 × 447.4 × 176.8 mm<br>重量 70 ~ 90 kg | • **2 颗 V100（92 核）**<br>• 16 个 DDR5 槽位（最高 2TB）<br>• 4800 MT/s 速率 | • **满配 8 张 600W PCIe 风冷加速卡**<br>• 最高支持 **256 GB/s GPU 卡间互联**<br>• 标配 1×OCP3.0 + **4×400GbE RoCE 网卡**<br>• 4 个 CRPS 冗余电源（支持 N+1） | 大模型离线/在线推理、跨节点分布式算力集群、多模态预处理智算中心 |
 
 ---
 

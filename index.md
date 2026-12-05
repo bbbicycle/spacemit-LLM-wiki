@@ -3,7 +3,7 @@ type: vault_index
 title: "Spacemit LLM Wiki · 6大前瞻技术领域全栈索引"
 status: needs_review
 created: 2026-06-29
-updated: 2026-10-21
+updated: 2026-12-05
 aliases: [index, index.md, 索引, 全局索引]
 ---
 
@@ -85,7 +85,7 @@ aliases: [index, index.md, 索引, 全局索引]
 *   [[Evidence/k1_strap_pins_config]] —— K1 芯片六类 Strap 管脚物理连接与 JTAG 路由组合。
 *   [[Evidence/k3_strap_pins_config]] —— K3 芯片 6 个 Strap 管脚物理配置、官方 V1.2 启动映射与系统配置参数。
 *   [[Evidence/p1_pmic_specs]] —— Power Stone P1 PMIC 芯片各电轨输出电压、电流极限及引脚定义。
-*   [[Evidence/p1s_pmic_specs]] —— Power Stone P1S PMIC 芯片电轨规格及精简引脚定义。
+*   ~~[[Evidence/p1s_pmic_specs]]~~ —— ⚠️ **已撤回归档**：官方已于 2026-10 撤回 P1S 文档，仅保留历史快照，请优先参考 [[Evidence/p1_pmic_specs|P1]] 或 [[Evidence/p3_pmic_specs|P3]]。
 *   [[Evidence/p3_pmic_specs]] —— 🆕 Power Stone P3 PMIC 四相 32A 大电流规格、相位组合与电气参数。
 
 ---
@@ -140,6 +140,7 @@ aliases: [index, index.md, 索引, 全局索引]
 
 ### 主题档案 (Knowledge Atoms)
 *   [[Knowledge_Atoms/SpaceAI_端侧大模型量化与部署专题档案]] —— 汇总 SpacemiT A60 智算核同构架构、XSlim 模型量化、ONNX Runtime EP 接入及 vLLM/llama.cpp 部署。
+*   [[Knowledge_Atoms/Bianbu_Agentic与BiBit桌面助理专题档案]] —— 🆕 汇总 Bianbu Agentic 智能体底座、BiBit 原生桌面助理安装配置、能力中心、MCP/安全沙箱及 AI Computer 解决方案矩阵。
 *   [[Knowledge_Atoms/K1大模型本地推理与AI算力专题档案]] —— 汇总 K1 芯片双簇 X60 架构、2.0 TOPS AI 算力与 1B 大模型端侧部署、llama.cpp IME 编译标志。
 *   [[Knowledge_Atoms/K3大模型本地推理与AI算力专题档案]] —— 汇总 K3 芯片大模型本地运行速度、算力指标及软硬件融合部署方案。
 *   [[Knowledge_Atoms/SpacemiT_ROS2_机器人与具身智能专题档案]] —— 汇总 SpacemiT K1/K3 平台 ROS 2 Humble/Jazzy 环境、DDS 调优、micro-ROS 串口/硬件总线桥接及 LeRobot/ACT 具身模型部署。
@@ -162,6 +163,7 @@ aliases: [index, index.md, 索引, 全局索引]
 *   [Matrix 扩展指令集（原始文件）](Sources/docs-ai/zh/architecture/instruction.md)
 *   [AI 计算软件栈总览（原始文件）](Sources/docs-ai/zh/compute_stack/ai_compute_stack.md)
 *   [AI Computer 解决方案汇总（原始文件）](Sources/docs-ai/zh/solutions/aicomputer_solution/index.md)
+*   [Bianbu Agentic 与 BiBit 桌面助理指南（原始文件）](Sources/docs-ai/zh/solutions/aicomputer_solution/agentic/index.md)
 
 ### ROS 2 机器人与具身智能套件 (docs-ros)
 *   [SpacemiT ROS 2 & 具身智能机器人套件简介（原始文件）](Sources/docs-ros/zh/root_overview.md)
@@ -201,8 +203,7 @@ aliases: [index, index.md, 索引, 全局索引]
 ### 伴随电源系列 (Power Stone PMIC)
 *   [P1 产品简介（原始文件）](Sources/docs-chip/zh/power_stone/p1/p1_docs/root_overview.md)
 *   [P1 硬件设计指南（原始文件）](Sources/docs-chip/zh/power_stone/p1/p1_hw/p1_pcb_guide.md)
-*   [P1S 产品简介（原始文件）](Sources/docs-chip/zh/power_stone/p1s/p1s_docs/root_overview.md)
-*   [P1S 数据手册（原始文件）](Sources/docs-chip/zh/power_stone/p1s/p1s_docs/p1s_ds.md)
+*   ~~P1S 产品简介与数据手册（`Sources/docs-chip/zh/power_stone/p1s/...`）~~ **⚠️ 官方已于 2026-10 撤回，保留历史路径，不再提供失效的本地跳转**
 *   [P3 产品简介（原始文件）](Sources/docs-chip/zh/power_stone/p3/p3_docs/root_overview.md)
 *   [P3 数据手册（原始文件）](Sources/docs-chip/zh/power_stone/p3/p3_docs/p3_ds.md)
 
@@ -218,7 +219,7 @@ aliases: [index, index.md, 索引, 全局索引]
 *   **MUSE Box 迷你主机**：[产品简介](Sources/docs-product/zh/k1_series/k1_muse_box/root_overview.md) · [用户使用指南](Sources/docs-product/zh/k1_series/k1_muse_box/box_user_guide.md)
 *   **MUSE Shelf 实验架**：[产品简介](Sources/docs-product/zh/k1_series/k1_muse_shelf/root_overview.md)
 *   **RISC-V Labkit 实验箱**：[产品简介](Sources/docs-product/zh/k1_series/k1_riscv_labkit/root_overview.md)
-*   **K3 RV2768 集群服务器**：[产品简介](Sources/docs-product/zh/k3_series/k3_rv2768/root_overview.md) · [技术白皮书](Sources/docs-product/zh/k3_series/k3_rv2768/rv2768_white_paper.md) · [Redfish 接口说明](Sources/docs-product/zh/k3_series/k3_rv2768/rv2768_redfish.md)
+*   **K3 RV2768 集群服务器**：[产品简介](Sources/docs-product/zh/k3_series/k3_rv2768/root_overview.md) · [用户手册](Sources/docs-product/zh/k3_series/k3_rv2768/rv2768_um.md) · [技术白皮书](Sources/docs-product/zh/k3_series/k3_rv2768/rv2768_white_paper.md) · [Redfish 接口说明](Sources/docs-product/zh/k3_series/k3_rv2768/rv2768_redfish.md)
 *   **V100 系列机架式服务器**：[产品系列总览](Sources/docs-product/zh/v100_series/index.md) · [C2201 计算服务器简介](Sources/docs-product/zh/v100_series/v100_c2201/root_overview.md) · [S5236 存储服务器简介](Sources/docs-product/zh/v100_series/v100_s5236/root_overview.md) · [G5201 智算服务器简介](Sources/docs-product/zh/v100_series/v100_g5201/root_overview.md)
 *   **售后服务规范**：[售后服务说明](Sources/docs-product/zh/support_service/after_sales_service.md)
 

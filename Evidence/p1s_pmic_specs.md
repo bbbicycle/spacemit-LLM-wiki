@@ -1,7 +1,9 @@
 ---
 type: evidence
-title: "SpacemiT Power Stone P1S PMIC 核心规格"
-status: needs_review
+title: "SpacemiT Power Stone P1S PMIC 核心规格 (官方已撤回文档)"
+status: deprecated
+superseded_by: "[[Evidence/p3_pmic_specs]]"
+update_note: "官方已于 2026-10-30（docs-chip commit 3ea42a6）撤回 P1S 全套产品文档；本节点保留历史参数快照供追溯，K3 新设计配套大电流 PMIC 请参考 P3 或 P1。"
 verification_status: unverified
 external_use: false
 source_file: "Sources/docs-chip/zh/power_stone/p1s/p1s_docs/p1s_ds.md"
@@ -9,16 +11,19 @@ source_origin: "https://github.com/spacemit-com/docs-chip"
 source_commit: "1ea15a766287024a5bb7b548850826e3525a80dc"
 source_section: "4. 绝对最大额定值；5. 电气特性参数"
 source_resolution: resolved
-source_checked_at: 2026-10-13
-source_note: "已定位对应数据手册；各参数的推荐条件、绝对最大额定值与测试条件尚未逐项核验。"
+source_checked_at: 2026-12-05
+source_note: "2026-10-30 官方在 docs-chip commit 3ea42a6 中已移除 P1S 全部产品文档（p1s_ds.md、root_overview.md 等）；本条目仅保留历史快照，不作为当前官方支持选型依据。"
 created: 2026-06-29
-updated: 2026-10-13
+updated: 2026-12-05
 aliases: [P1S规格参数, P1S数据手册]
 domain: hardware_schematic_design
 target_audience: [电源工程师, 硬件电路工程师]
 ---
 
 # SpacemiT Power Stone P1S PMIC 核心规格
+
+> [!CAUTION]
+> **⚠️ 官方文档撤回/下线通知（2026-10-30）**：SpacemiT 官方已于 `docs-chip` 仓库 commit `3ea42a6` 中**彻底移除 Power Stone P1S 的全部产品文档与数据手册**（`p1s_ds.md`、`root_overview.md`）。本文件仅保留历史参数快照用于追溯，**不得作为当前在研或量产项目的选型依据**；实际电源选型与配合请查阅 [[Evidence/p3_pmic_specs|Power Stone P3 PMIC 规格]]、[[Evidence/p1_pmic_specs|Power Stone P1 PMIC 规格]] 并以官方最新 FAE 口径为准。
 
 > [!TIP]
 > **💡 工程师导读与排坑焦点**：存放 P1S PMIC 精简引脚定义、各电源轨参数及远端反馈走线。

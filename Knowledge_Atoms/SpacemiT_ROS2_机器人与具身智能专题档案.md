@@ -3,20 +3,20 @@ type: knowledge_atom
 title: "SpacemiT ROS 2 机器人与具身智能专题档案"
 status: "needs_review"
 created: 2026-08-10
-updated: "2026-10-27"
+updated: "2026-12-05"
 aliases: [SpacemiT_ROS2_机器人与具身智能专题档案, ROS 2 & Embodied AI Dossier, SpacemiT Robotics Guide]
 domain: edge_ai_robotics
 target_audience: [机器人工程师, 具身 AI 开发者]
 source_file: "Sources/docs-ros/zh/root_overview.md"
-source_commit: "808d02c1bd11cf0d4376555919bd61c90e38d853"
+source_commit: "b1e5800f7c23eb55da7fe192a84955cfb43076ae"
 source_locator: "简介；ROS 2；Robot SDK"
 source_resolution: "partial"
 verification_status: "unverified"
-source_checked_at: "2026-10-20"
-source_note: "本次仅定位已有引用对应的文件与章节，未对正文全部事实逐项复核；引用的 Evidence 保留各自历史版本与核验状态。"
+source_checked_at: "2026-12-05"
+source_note: "2026-12-05 同步 docs-ros（b1e5800f）：补充 K3 Ubuntu 26.04（resolute-porting）ROS 2 源与 K1 bianbu-desktop-lite Qt5 pinning 要求，以及 Unitree Go2 四足、K3 人形机器人模块化 SDK 与 SpacemiT VSLAM 方案入口；未实机验证。"
 source_origin: "https://github.com/spacemit-com/docs-ros"
-source_related_file: ["Sources/docs-ros/zh/k3/06-系统与平台/6.6-ROS2/6.6.1-ROS2-INSTALL.md", "Sources/docs-ros/zh/k1/06_Robot_development/6.1_OS_Preparation/6.1.2_ROS2_Installation.md", "Sources/docs-ros/zh/k3/03-参考方案/3.1-桌面机器人Reachy-mini.md", "Sources/docs-ros/zh/k3/04-AI与算法/4.2-视觉/4.2.1-目标检测.md"]
-source_related_commit: ["808d02c1bd11cf0d4376555919bd61c90e38d853", "808d02c1bd11cf0d4376555919bd61c90e38d853", "5b94e7e61e3be4bf00981fd74b7c9eba7595f4e1", "122e396428947c89c2c475b24942062eb1ad2eee"]
+source_related_file: ["Sources/docs-ros/zh/k3/06-系统与平台/6.6-ROS2/6.6.1-ROS2-INSTALL.md", "Sources/docs-ros/zh/k1/06_Robot_development/6.1_OS_Preparation/6.1.2_ROS2_Installation.md", "Sources/docs-ros/zh/k3/03-参考方案/3.1-桌面机器人Reachy-mini.md", "Sources/docs-ros/zh/k3/04-AI与算法/4.2-视觉/4.2.1-目标检测.md", "Sources/docs-ros/zh/k3/03-参考方案/3.6-四足机器人Unitree-Go2.md", "Sources/docs-ros/zh/k3/03-参考方案/3.4-人形机器人/index.md", "Sources/docs-ros/zh/k3/05-机器人开发/5.3-定位导航/5.3.5-spacemit-vslam.md"]
+source_related_commit: ["b1e5800f7c23eb55da7fe192a84955cfb43076ae", "b1e5800f7c23eb55da7fe192a84955cfb43076ae", "b1e5800f7c23eb55da7fe192a84955cfb43076ae", "122e396428947c89c2c475b24942062eb1ad2eee", "b1e5800f7c23eb55da7fe192a84955cfb43076ae", "b1e5800f7c23eb55da7fe192a84955cfb43076ae", "b1e5800f7c23eb55da7fe192a84955cfb43076ae"]
 ---
 
 # SpacemiT ROS 2 机器人与具身智能专题档案
@@ -59,10 +59,10 @@ graph TD
 
 | 芯片型号 | 当前支持的 ROS 2 版本 | 规划支持的 ROS 2 版本 | 当前推荐的操作系统 |
 | :---: | :---: | :---: | :---: |
-| **K3** | **Humble、Jazzy** | **Lyrical**（计划支持） | **Bianbu 4.x**（4.0.1 起） |
-| **K1** | **Humble、Jazzy** | — | **Bianbu 2.3.x** |
+| **K3** | **Humble、Jazzy** | **Lyrical**（计划支持） | **Bianbu 4.x**（4.0.1 起）、**Ubuntu 26.04**（`resolute-porting` 源 + 白名单 Pinning） |
+| **K1** | **Humble、Jazzy** | — | **Bianbu 2.3.x**（`bianbu-desktop-lite` 需配置 Qt5 `Pin-Priority: 1101`） |
 
-Lyrical 是平台适配规划，尚未正式提供；各版本的软件包、驱动和功能支持范围以平台文档及发布说明为准，当前 SDK 示例主要基于 Humble。
+Lyrical 是平台适配规划，尚未正式提供；K3 Ubuntu 26.04 需导入 `bianbu-archive-keyring.gpg` 并通过 `/etc/apt/preferences.d/bianbu-ros2` 限制仅拉取 `ros-humble-*`/`ros-jazzy-*` 等白名单包（其余设为 `-1`）；K1 在 `bianbu-desktop-lite`（LXQt）下则需为 `noble-ros` 的 Qt5 包设置 `Pin-Priority: 1101`。各版本的软件包、驱动和功能支持范围以平台文档及发布说明为准，当前 SDK 示例主要基于 Humble。
 
 > [!IMPORTANT]
 > **多机通信版本一致性红线**：
@@ -137,5 +137,13 @@ SpacemiT 提供了从轻量级端侧抓取到多模态具身大模型的多层�
 * **编译与 Wheel 安装**：在 `components/model_zoo/vision` 目录下编译并安装 `spacemit_vision` wheel 包。
 * **执行提供者 (EP) 独占规范**：YAML 配置文件中的 `providers` **必须单独配置 `SpaceMITExecutionProvider`**，严禁与 `CPUExecutionProvider` 并列配置，防止引发运行时动态回退。
 * **多线程调优**：推荐通过配置 `SPACEMIT_EP_INTRA_THREAD_NUM`（如 2~8 线程）实现计算吞吐与延迟的最佳平衡，详见 [[Evidence/ros2_platform_specs]]。
+
+### 4.5 四足机器人 Unitree Go2 与人形机器人（K3）
+* **Unitree Go2 四足控制（K3）**：应用包 `unitree_go2` 在 K3 大核 Linux 上以约 50 Hz 执行 ONNX 策略推理（1 ms 控制回调），读取 12 个关节电机与 IMU 反馈；硬件支持 **Go2 定制底板**（大核 UART 直连 `new_bigcore` 或 RPMsg 小核转发 `new_smallcore`）与 **K3/CoM260 USB 转四路 RS485**（`legacy_usb`）两种接入方式。
+* **人形机器人模块化 SDK（K3）**：覆盖 Unitree G1/H1_2/R1/Go1、青龙、天工 2 与灵龙 L1 V1.4 共 7 款机型；采用“应用层 + 共享运行时（`driver_runtime`/`control_runtime`/`hmi_runtime`）+ 组件层”三层架构，同一框架通过 `--sim`/`--real` 切换 MuJoCo 仿真或 `whole_body` 实机控制，进程通信支持 `shm`（同机）与 `udp`（跨机）。
+
+### 4.6 SpacemiT VSLAM 双目定位与建图（K3）
+* `middleware/ros2/slam/spacemit-vslam` 是面向 K3（Bianbu 4.0.1 + ROS 2 Humble）的双目定位与三维重建应用，由 `camera_io` → `vio`（位姿）+ `las2`（`stereo_matching` 深度）→ `esdf_drm`（TSDF/ESDF 渲染）组成。
+* **硬件前置条件**：必须使用支持**内嵌曝光时间戳与 IMU** 的双目 UVC 相机并完成 Kalibr 标定，普通 UVC 相机缺少所需元数据无法直接运行；当前桌面示例默认关闭回环，且暂不支持保存或加载地图重定位。
 
 详细硬件与 AI 模型性能对比详见 [[Evidence/robot_hardware_specs|SpacemiT 机器人硬件与具身 AI 模型参数规格]]。

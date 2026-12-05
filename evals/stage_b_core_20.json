@@ -388,15 +388,15 @@
       "id": "B07",
       "question": "K3 VDD0V8_DDR还能按旧版用磁珠独立供电吗？",
       "domain": "hardware_schematic_design",
-      "product_version": "K3 V1.1与当前Buglist；不推广到K1",
-      "reference_answer": "当前专项勘误要求VCC_SYS与VDD0V8_DDR共平面，不用磁珠隔离；旧板短接只作短期缓解，长期合并供电并验证PI/纹波。K1模拟PHY通则不能覆盖K3专项要求。",
+      "product_version": "K3 硬件指南V1.3、数据手册V1.10与当前Buglist；不推广到K1",
+      "reference_answer": "当前专项勘误要求VCC_SYS与VDD0V8_DDR共平面，不用磁珠隔离；旧板短接只作短期缓解，长期需按X100/A100/VCC_SYS/VDD0V8_DDR合并供电并验证PI/纹波。指南V1.3（1.2.5）与数据手册V1.10将合并供电推荐电压更新为0.95V、FB反馈推荐接入N17/M16 ball，且Datasheet Note 1收紧标注V_RIPPLE ±30mV（60mV p-p，20MHz带宽）与V_NOISE ±70mV（140mV p-p，全带宽）。K1模拟PHY通则不能覆盖K3专项要求。",
       "citations": [
         {
           "path": "Sources/docs-chip/zh/key_stone/k3/k3_hw/k3_hw_design_guide.md",
-          "commit": "2525ee3b68e0f4864f1bf12c8a59df040bf27e84",
-          "start_line": 356,
-          "end_line": 377,
-          "excerpt_sha256": "9607c58bd627053c15df2ea45a1a68415c8d0f4f00c7d29ef8d631bd693bfa64"
+          "commit": "4879ed5dfb5415212099dd898906cd893b3fa286",
+          "start_line": 358,
+          "end_line": 378,
+          "excerpt_sha256": "d6556942ba549e215b4b3b8a86f8799b058f61b86638f75062d2efae027ca885"
         },
         {
           "path": "Sources/docs-chip/zh/key_stone/k3/k3_hw/k3_hw_design_buglist.md",
@@ -418,7 +418,11 @@
               "共用电源平面",
               "短期",
               "70",
-              "140"
+              "140",
+              "0.95V",
+              "N17",
+              "M16",
+              "60 mV"
             ],
             "notices": [
               "UNVERIFIED",
@@ -430,15 +434,17 @@
           "name": "read_raw_source_file",
           "arguments": {
             "file_path_or_url": "Sources/docs-chip/zh/key_stone/k3/k3_hw/k3_hw_design_guide.md",
-            "start_line": 356,
-            "end_line": 377
+            "start_line": 358,
+            "end_line": 378
           },
           "expect": {
             "contains": [
-              "合并供电"
+              "合并供电",
+              "0.95V",
+              "N17、M16 ball"
             ],
             "source_file": "Sources/docs-chip/zh/key_stone/k3/k3_hw/k3_hw_design_guide.md",
-            "reference_excerpt_sha256": "9607c58bd627053c15df2ea45a1a68415c8d0f4f00c7d29ef8d631bd693bfa64"
+            "reference_excerpt_sha256": "d6556942ba549e215b4b3b8a86f8799b058f61b86638f75062d2efae027ca885"
           }
         }
       ]

@@ -3,7 +3,7 @@ type: knowledge_atom
 title: "Buildroot 嵌入式系统定制与内核编译专题档案"
 status: "needs_review"
 created: 2026-08-10
-updated: "2026-10-21"
+updated: "2026-12-05"
 aliases: [Buildroot_嵌入式系统定制与内核编译专题档案, Buildroot SDK 编译与内核定制专题, SpacemiT Buildroot Guide]
 domain: bsp_kernel_drivers
 target_audience: [BSP 工程师, 驱动工程师]
@@ -12,11 +12,11 @@ source_commit: "163a8fccf8e7071f3177753d2e86e482e97970fe"
 source_locator: "源码；开发环境；硬件配置；操作系统；安装依赖"
 source_resolution: "partial"
 verification_status: "unverified"
-source_checked_at: "2026-10-21"
-source_note: "2026-10-21 定向复核 K1/K3 source.md 的镜像输出段落，修正最终 SD 镜像名称与 K3 路径边界；其他章节未全文复核，引用的 Evidence 保留各自核验状态。"
+source_checked_at: "2026-12-05"
+source_note: "2026-10-21 定向复核 K1/K3 source.md 镜像输出段落；2026-12-05 同步 K3 source.md（a45778b0）新增的 optee_os/secure-firmware 目录与 esos_power.md（K3 AMP 双 RCPU RPMI 五类电源服务）；其他章节未全文复核，引用的 Evidence 保留各自核验状态。"
 source_origin: "https://github.com/spacemit-com/docs-buildroot"
-source_related_file: ["Sources/docs-buildroot/zh/k3_buildroot/source.md", "Sources/docs-buildroot/zh/k1_buildroot/faqs.md", "Sources/docs-buildroot/zh/k3_buildroot/faqs.md"]
-source_related_commit: ["163a8fccf8e7071f3177753d2e86e482e97970fe", "6d4c2a65989f0b61819bebfbc85f77d72732745e", "6d4c2a65989f0b61819bebfbc85f77d72732745e"]
+source_related_file: ["Sources/docs-buildroot/zh/k3_buildroot/source.md", "Sources/docs-buildroot/zh/k1_buildroot/faqs.md", "Sources/docs-buildroot/zh/k3_buildroot/faqs.md", "Sources/docs-buildroot/zh/k3_buildroot/esos/esos_power.md"]
+source_related_commit: ["a45778b0117b8fa52f88f936049df063359dfc10", "6d4c2a65989f0b61819bebfbc85f77d72732745e", "6d4c2a65989f0b61819bebfbc85f77d72732745e", "a45778b0117b8fa52f88f936049df063359dfc10"]
 ---
 
 # Buildroot 嵌入式系统定制与内核编译专题档案
@@ -71,13 +71,15 @@ Buildroot 代码由多个独立的 Git 存储库组成，统一使用 Google `re
 
 ```shell
 buildroot-sdk/
-├── bsp-src/               # 核心 BSP 源码 (linux-6.6/6.18, opensbi, uboot-2022.10)
+├── bsp-src/               # 核心 BSP 源码 (linux-6.6/6.18, opensbi, optee_os[K3安全], uboot-2022.10)
 ├── buildroot/             # 上游 Buildroot 主框架
-├── buildroot-ext/         # SpacemiT 扩展 (board, configs, package, patches)
+├── buildroot-ext/         # SpacemiT 扩展 (board, configs, package[含 secure-firmware], patches)
 ├── package-src/           # 硬件加速 API 源码 (drm-test, esos, mpp, vpu-firmware, mesa3d)
 ├── Makefile               # 顶层构建入口
 └── scripts/               # 自动构建辅助脚本
 ```
+
+K3 TEE 与安全镜像（`bsp-src/optee_os` 与 `buildroot-ext/package/secure-firmware`）的架构、分区与构建流程详见 [[Knowledge_Atoms/SpacemiT_K3_TEE安全架构与安全启动专题档案|SpacemiT K3 TEE 安全架构与安全启动专题档案]]。
 
 ---
 
@@ -131,7 +133,7 @@ make envconfig
 > [!WARNING]
 > 制作自定义系统时，需把对应代际的 RCPU 固件安装到 initramfs `/lib/firmware/`：**K1 为 `esos.elf`；K3 为 `rt24_os0_rcpu.elf` 和 `rt24_os1_rcpu.elf`**。
 
-官方 FAQ 说明 RCPU 固件负责部分硬件模块初始化及 HDMI Audio 中断转发，Linux 内核依赖它，缺失会无法启动；该 FAQ 没有给出具体死锁机制。
+官方 FAQ 说明 RCPU 固件负责部分硬件模块初始化及 HDMI Audio 中断转发，Linux 内核依赖它，缺失会无法启动；该 FAQ 没有给出具体死锁机制。在 K3 平台上，ESOS（基于 RT-Thread 运行于 AMP 双 RCPU 实例 `rcpu0`/`rcpu1`）还通过 RPMI 共享内存通道为 Linux 提供 **Regulator（多 PMIC I²C 调压，不参与调频）、PM Domain（genpd 开关）、SysSuspend（STR/STD 休眠协调）、RTC 定时唤醒、Power Key 按键与关机**五类平台电源服务。
 硬件与启动红线规范细节请参考 [[Evidence/esos_rcpu_firmware_specs|SpacemiT RCPU (ESOS) 固件与启动依赖硬规范]] 以及 [[Knowledge_Atoms/K1系统启动与分区配置专题档案|K1 系统启动与分区配置专题]]。
 
 ---

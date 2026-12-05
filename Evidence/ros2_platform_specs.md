@@ -6,16 +6,16 @@ verification_status: unverified
 external_use: false
 source_file: "Sources/docs-ros/zh/root_overview.md"
 source_origin: "https://github.com/spacemit-com/docs-ros"
-source_commit: "808d02c1bd11cf0d4376555919bd61c90e38d853"
-source_section: "ROS 2：平台支持列表；使用说明"
+source_commit: "b1e5800f7c23eb55da7fe192a84955cfb43076ae"
+source_section: "ROS 2：平台支持列表；使用说明；Ubuntu 26.04 与 LXQt 源配置"
 source_resolution: partial
 metric_source_resolution: unresolved
-source_checked_at: 2026-10-19
-source_note: "已定位官方 K1/K3 Humble、Jazzy 支持矩阵与安装指南，Lyrical 仅为 K3 规划支持；默认 DDS、micro-ROS 速率和 CPU/RAM/延迟实测出处仍未定位。"
+source_checked_at: 2026-12-05
+source_note: "已定位官方 K1/K3 Humble、Jazzy 支持矩阵与安装指南（含 K3 Ubuntu 26.04 resolute-porting 与 K1 bianbu-desktop-lite Qt5 pinning），Lyrical 仅为 K3 规划支持；默认 DDS、micro-ROS 速率和 CPU/RAM/延迟实测出处仍未定位。"
 source_related_file: ["Sources/docs-ros/zh/k3/06-系统与平台/6.6-ROS2/6.6.1-ROS2-INSTALL.md", "Sources/docs-ros/zh/k1/06_Robot_development/6.1_OS_Preparation/6.1.2_ROS2_Installation.md", "Sources/docs-ros/zh/k3/04-AI与算法/4.2-视觉/4.2.1-目标检测.md"]
-source_related_commit: ["808d02c1bd11cf0d4376555919bd61c90e38d853", "808d02c1bd11cf0d4376555919bd61c90e38d853", "122e396428947c89c2c475b24942062eb1ad2eee"]
+source_related_commit: ["b1e5800f7c23eb55da7fe192a84955cfb43076ae", "b1e5800f7c23eb55da7fe192a84955cfb43076ae", "122e396428947c89c2c475b24942062eb1ad2eee"]
 created: 2026-08-10
-updated: "2026-10-27"
+updated: "2026-12-05"
 aliases: [ros2_platform_specs, ROS 2 Platform Specs, SpacemiT ROS2 Specs]
 domain: edge_ai_robotics
 target_audience: [机器人工程师, ROS 2 开发者]
@@ -37,10 +37,10 @@ target_audience: [机器人工程师, ROS 2 开发者]
 
 | 芯片型号 | 当前支持的 ROS 2 版本 | 规划支持的 ROS 2 版本 | 当前推荐的操作系统 |
 | :---: | :---: | :---: | :---: |
-| **K3** | **Humble、Jazzy** | **Lyrical**（计划支持） | **Bianbu 4.x**（4.0.1 起） |
-| **K1** | **Humble、Jazzy** | — | **Bianbu 2.3.x** |
+| **K3** | **Humble、Jazzy** | **Lyrical**（计划支持） | **Bianbu 4.x**（4.0.1 起）、**Ubuntu 26.04**（`resolute-porting` + Pinning 白名单） |
+| **K1** | **Humble、Jazzy** | — | **Bianbu 2.3.x**（`bianbu-desktop-lite` 需配置 Qt5 `Pin-Priority: 1101`） |
 
-“计划支持”尚未作为正式支持版本提供，时间和配套系统以官方后续发布为准。这里的支持指对应 Bianbu 系统上的 RISC-V 适配，需使用平台配套软件源；当前 SDK 示例主要基于 Humble，不同发行版的软件包、驱动和功能范围可能不同。安装分别参见 [K1 指南](https://github.com/spacemit-com/docs-ros/blob/808d02c1bd11cf0d4376555919bd61c90e38d853/zh/k1/06_Robot_development/6.1_OS_Preparation/6.1.2_ROS2_Installation.md)与 [K3 指南](https://github.com/spacemit-com/docs-ros/blob/808d02c1bd11cf0d4376555919bd61c90e38d853/zh/k3/06-系统与平台/6.6-ROS2/6.6.1-ROS2-INSTALL.md)。
+“计划支持”尚未作为正式支持版本提供，时间和配套系统以官方后续发布为准。这里的支持指对应 Bianbu 系统上的 RISC-V 适配，需使用平台配套软件源；K3 Ubuntu 26.04 需通过 `/etc/apt/sources.list.d/bianbu-ros2.sources` 与 `/etc/apt/preferences.d/bianbu-ros2` 配置白名单（`ros-humble-*`/`ros-jazzy-*` 设为 700，通用包设为 -1）；K1 `bianbu-desktop-lite`（LXQt）需在 `noble-ros.pref` 为 `src:qtbase-opensource-src:any` 与 `src:qtbase-opensource-src-gles:any` 设置 `Pin-Priority: 1101`。当前 SDK 示例主要基于 Humble，不同发行版的软件包、驱动和功能范围可能不同。安装分别参见 [K1 指南](https://github.com/spacemit-com/docs-ros/blob/b1e5800f7c23eb55da7fe192a84955cfb43076ae/zh/k1/06_Robot_development/6.1_OS_Preparation/6.1.2_ROS2_Installation.md)与 [K3 指南](https://github.com/spacemit-com/docs-ros/blob/b1e5800f7c23eb55da7fe192a84955cfb43076ae/zh/k3/06-系统与平台/6.6-ROS2/6.6.1-ROS2-INSTALL.md)。
 
 > [!NOTE]
 > **多机通信规范**：

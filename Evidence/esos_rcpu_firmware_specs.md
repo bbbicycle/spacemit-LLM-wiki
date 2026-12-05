@@ -7,14 +7,14 @@ external_use: false
 source_file: "Sources/docs-buildroot/zh/k1_buildroot/faqs.md"
 source_origin: "https://github.com/spacemit-com/docs-buildroot"
 source_commit: "6d4c2a65989f0b61819bebfbc85f77d72732745e"
-source_section: "组件；制作一个Linux发行版需要集成哪些组件？"
+source_section: "组件；制作一个Linux发行版需要集成哪些组件？；K3 ESOS 电源管理"
 source_resolution: partial
-source_checked_at: 2026-10-13
-source_note: "已核对 K1/K3 启动依赖和固件文件名；额外 GPIO/PWM 职责未定位。"
-source_related_file: ["Sources/docs-buildroot/zh/k3_buildroot/faqs.md"]
-source_related_commit: ["6d4c2a65989f0b61819bebfbc85f77d72732745e"]
+source_checked_at: 2026-12-05
+source_note: "已核对 K1/K3 启动依赖和固件文件名，并同步 K3 esos_power.md（a45778b0）的 AMP 双 RCPU（rcpu0/rcpu1）与 RPMI 五类电源服务；额外 GPIO/PWM 职责未定位。"
+source_related_file: ["Sources/docs-buildroot/zh/k3_buildroot/faqs.md", "Sources/docs-buildroot/zh/k3_buildroot/esos/esos_power.md"]
+source_related_commit: ["6d4c2a65989f0b61819bebfbc85f77d72732745e", "a45778b0117b8fa52f88f936049df063359dfc10"]
 created: 2026-08-10
-updated: "2026-10-20"
+updated: "2026-12-05"
 aliases: [esos_rcpu_firmware_specs, ESOS Firmware Specs, RCPU esos.elf]
 domain: bsp_kernel_drivers
 target_audience: [实时固件工程师, BSP 驱动]
@@ -37,8 +37,8 @@ target_audience: [实时固件工程师, BSP 驱动]
 | **处理器核心** | RCPU (Real-Time RISC-V Co-processor) 独立实时协处理器 |
 | **固件二进制路径 (K1)** | `board/spacemit/k1/target_overlay/lib/firmware/esos.elf` (编译注入 initramfs `/lib/firmware/`) |
 | **固件二进制文件 (K3)** | `rt24_os0_rcpu.elf` 与 `rt24_os1_rcpu.elf`，安装到 initramfs 的 `/lib/firmware/` |
-| **源码路径 (K3)** | `package-src/esos` (Real-Time Operating System 实时小 CPU 代码) |
-| **硬件控制职责** | 1. 负责部分底层硬件模块的上电与时钟初始化<br>2. **HDMI Audio 中断转发与硬件音频流同步**<br>3. 实时性敏感接口的 GPIO/PWM 中断离线响应 |
+| **源码路径 (K3)** | `package-src/esos` (基于 RT-Thread，AMP 架构双 RCPU 实例 `rcpu0`/`rcpu1`) |
+| **硬件控制职责** | 1. 负责部分底层硬件模块的上电与时钟初始化<br>2. **HDMI Audio 中断转发与硬件音频流同步**<br>3. 实时性敏感接口的 GPIO/PWM 中断离线响应<br>4. **K3 RPMI 电源服务**（通过共享内存向 Linux 提供 Regulator 多 PMIC 调压、PM Domain、SysSuspend STR/STD 协调、RTC 唤醒、Power Key 与关机服务） |
 
 ---
 

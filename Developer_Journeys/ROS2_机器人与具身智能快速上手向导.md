@@ -3,27 +3,27 @@ type: developer_journey
 title: "ROS 2 机器人与具身智能快速上手向导"
 status: needs_review
 created: 2026-08-10
-updated: 2026-10-21
+updated: 2026-12-05
 aliases: [ROS2_机器人与具身智能快速上手向导, ROS2 Robotics Quick Start Guide]
 domain: edge_ai_robotics
 source_file: "Sources/docs-ros/zh/root_overview.md"
-source_commit: "808d02c1bd11cf0d4376555919bd61c90e38d853"
+source_commit: "b1e5800f7c23eb55da7fe192a84955cfb43076ae"
 source_section: "平台支持列表；K1/K3 ROS2 安装 平台要求/软件源/ROS-Base；K3 构建编译 1.2/1.3"
 source_resolution: partial
 verification_status: unverified
-source_checked_at: 2026-10-21
-source_note: "覆盖系统/发行版边界、最小环境和后续方案分流；传感器、micro-ROS、ACT/SmolVLA、Reachy 命令未在本轮实机验证。 本轮为来源与关键步骤定向核对，未在实物执行；关联节点保留各自核验状态。"
+source_checked_at: 2026-12-05
+source_note: "覆盖系统/发行版边界（含 K3 Ubuntu 26.04 白名单源与 K1 bianbu-desktop-lite Qt5 pinning）、最小环境和后续方案分流；传感器、micro-ROS、ACT/SmolVLA、Reachy/Go2/VSLAM 命令未在本轮实机验证。本轮为来源与关键步骤定向核对，未在实物执行；关联节点保留各自核验状态。"
 source_related_file: ["Sources/docs-ros/zh/k3/06-系统与平台/6.6-ROS2/6.6.1-ROS2-INSTALL.md", "Sources/docs-ros/zh/k1/06_Robot_development/6.1_OS_Preparation/6.1.2_ROS2_Installation.md", "Sources/docs-ros/zh/k3/02-快速入门/2.3-构建编译.md"]
-source_related_commit: ["808d02c1bd11cf0d4376555919bd61c90e38d853", "808d02c1bd11cf0d4376555919bd61c90e38d853", "808d02c1bd11cf0d4376555919bd61c90e38d853"]
+source_related_commit: ["b1e5800f7c23eb55da7fe192a84955cfb43076ae", "b1e5800f7c23eb55da7fe192a84955cfb43076ae", "b1e5800f7c23eb55da7fe192a84955cfb43076ae"]
 ---
 # ROS 2 机器人与具身智能快速上手向导
 
-先确认板型、系统镜像、ROS 2 发行版，以及是否需要 Robot SDK。当前 [官方平台表](../Sources/docs-ros/zh/root_overview.md) 为 K1 推荐 Bianbu 2.3.x，K3 推荐 Bianbu 4.x（4.0.1 起），两代支持 Humble/Jazzy；**Lyrical 仅为 K3 计划支持**。
+先确认板型、系统镜像、ROS 2 发行版，以及是否需要 Robot SDK。当前 [官方平台表](../Sources/docs-ros/zh/root_overview.md) 为 K1 推荐 Bianbu 2.3.x，K3 推荐 Bianbu 4.x（4.0.1 起，另已提供 Ubuntu 26.04 `resolute-porting` 适配流程），两代支持 Humble/Jazzy；**Lyrical 仅为 K3 计划支持**。
 
 ## 1. 配置对应平台环境
 
-- K1 按 [ROS2 安装指南](../Sources/docs-ros/zh/k1/06_Robot_development/6.1_OS_Preparation/6.1.2_ROS2_Installation.md) 确认 ROS2_LXQT 镜像与平台软件源，已预装时避免重复配置。
-- K3 Bianbu 4.0.1 起默认有 ROS 2 源，按 [K3 安装指南](../Sources/docs-ros/zh/k3/06-系统与平台/6.6-ROS2/6.6.1-ROS2-INSTALL.md) 核对；不要照抄通用 Ubuntu 源配置或把 Ubuntu 24.04 + Humble 当作本平台通用组合。
+- K1 按 [ROS2 安装指南](../Sources/docs-ros/zh/k1/06_Robot_development/6.1_OS_Preparation/6.1.2_ROS2_Installation.md) 确认 ROS2_LXQT 镜像与平台软件源，在 `bianbu-desktop-lite` 下须配置 `noble-ros.pref` 的 Qt5 `Pin-Priority: 1101`，已预装时避免重复配置。
+- K3 Bianbu 4.0.1 起默认有 ROS 2 源，Ubuntu 26.04 则需按 [K3 安装指南](../Sources/docs-ros/zh/k3/06-系统与平台/6.6-ROS2/6.6.1-ROS2-INSTALL.md) 导入密钥并配置 `bianbu-ros2` 白名单 Pinning；不要照抄通用 ROS 2 官方源配置或把 Ubuntu 24.04 + Humble 当作本平台通用组合。
 
 在匹配的 K3 Bianbu 环境中，原文最小 Humble 示例为：
 

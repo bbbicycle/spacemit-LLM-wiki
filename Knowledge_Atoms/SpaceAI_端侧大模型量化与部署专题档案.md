@@ -5,18 +5,18 @@ domain: edge_ai_robotics
 target_audience: [AI算法工程师, 软件开发工程师]
 status: "needs_review"
 created: 2026-08-10
-updated: "2026-10-20"
+updated: "2026-12-05"
 aliases: [SpaceAI_端侧大模型量化与部署专题档案, SpaceAI Deployment Dossier, SpaceAI SDK Guide]
 source_file: "Sources/docs-ai/zh/architecture/concept.md"
 source_commit: "2b3894e983a295ed0278bc625867e0c132e0e259"
 source_locator: "4.1 设计理念；4.1.1 概述；4.1.2 架构实践"
 source_resolution: "partial"
 verification_status: "unverified"
-source_checked_at: "2026-10-20"
-source_note: "本次仅定位已有引用对应的文件与章节，未对正文全部事实逐项复核；引用的 Evidence 保留各自历史版本与核验状态。"
+source_checked_at: "2026-12-05"
+source_note: "本次同步 AI Computer 解决方案矩阵与 Bianbu Agentic / BiBit 专题入口（aicomputer_solution/index.md@02a76423），保留底层量化与芯片算力章节既有基线与核验状态。"
 source_origin: "https://github.com/spacemit-com/docs-ai"
-source_related_file: ["Sources/docs-ai/zh/compute_stack/ai_compute_stack.md", "Sources/docs-ai/zh/compute_stack/ai_compute_stack/onnxruntime.md"]
-source_related_commit: ["2b3894e983a295ed0278bc625867e0c132e0e259", "2b3894e983a295ed0278bc625867e0c132e0e259"]
+source_related_file: ["Sources/docs-ai/zh/compute_stack/ai_compute_stack.md", "Sources/docs-ai/zh/compute_stack/ai_compute_stack/onnxruntime.md", "Sources/docs-ai/zh/solutions/aicomputer_solution/index.md"]
+source_related_commit: ["2b3894e983a295ed0278bc625867e0c132e0e259", "2b3894e983a295ed0278bc625867e0c132e0e259", "02a76423fd33bb0b45a0d2833a0153d7de8fefb8"]
 ---
 
 # SpaceAI 端侧大模型量化与部署专题档案
@@ -98,11 +98,10 @@ Ort::Session session(env, "quantized_model.onnx", session_options);
 
 ## 5. 官方 AI Computer 落地应用与评估方案全景
 
-SpacemiT 基于 K3 高算力平台，在官方 `docs-ai` 中推出了完整的端侧全栈 AI 应用落地方案：
+SpacemiT 基于 K 系列计算平台，在官方 `docs-ai` 中推出了从 Agent OS 底座到桌面应用的完整 AI Computer 方案矩阵（完整细节与架构见 [[Knowledge_Atoms/Bianbu_Agentic与BiBit桌面助理专题档案|Bianbu Agentic 与 BiBit 桌面助理专题档案]]）：
 
-*   **File2MD 本地文档解析应用**：针对 SpacemiT K3 Bianbu 桌面系统打造的本地文档转 Markdown 工具。支持 PDF、Office、扫描图像的本地版面分析、OCR 与公式表格提取，实现“数据不出端”的安全办公。
-*   **与会 (Yumeet) & 多路实时 ASR**：集成 VAD 语音激活检测、端侧 ASR、声纹说话人分离（Diarization）与 LLM 总结能力，实现全离线会议录制、实时字幕与智能纪要生成。
-*   **知了 (Zenow)**：设备端本地运行的个人与企业知识库问答助手，深度结合 RAG 向量检索与本地离线 LLM。
-*   **见智 (Seewise) & 多路视觉分析**：支持本地视频或 RTSP 摄像头接入，通过端侧视觉特征提取与自然语言跨模态匹配，实现毫秒级自然语言以图搜视频。
-*   **点将 (Agentforce)**：基于端侧轻量 Agent 框架与数字员工多角色管理调度平台。
+*   **Bianbu Agentic & BiBit 桌面助理**：面向 K 系列设备的 Agent OS 智能体系统底座，以及内建于 Bianbu 桌面的原生系统级 AI 助理（支持端侧意图识别、本地语义文件检索、能力中心、MCP 与 `securityd` 沙箱隔离）。
+*   **AI NAS & 智能办公工具（File2MD / 知了 Zenow / 与会 Yumeet）**：覆盖带本地推理能力的 AI NAS、PDF/Office 转 Markdown（File2MD）、离线知识助手（知了）与离线会议语音处理（与会，1～8 路实时 ASR）。
+*   **见智 (Seewise) & 多路视觉分析 (YOLO Demo)**：支持本地视频与 RTSP 摄像头接入的自然语言视频检索，以及 4/9/12 路实时 YOLO 视频分析。
+*   **点将 (Agentforce) 与智能体框架适配**：基于 Hermes Agent 和 OpenClaw 的可视化数字员工管理平台，并支持 Claude Code、OpenClaw、Hermes 与 DeepSeek Harness 在 K 系列平台运行。
 *   **SpacemiT AI Lab 在线评估云平台**：官方搭建的网页化 K3 算力沙箱体验平台，开发者无需实体开发板即可一键申请云端 K3 实例进行模型评测。

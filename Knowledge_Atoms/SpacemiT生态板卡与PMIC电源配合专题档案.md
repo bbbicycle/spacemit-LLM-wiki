@@ -3,21 +3,21 @@ type: knowledge_atom
 title: "SpacemiT 生态板卡与 PMIC 电源配合专题档案"
 status: "needs_review"
 created: 2026-06-29
-updated: 2026-10-21
+updated: 2026-12-05
 aliases: ["SpacemiT生态板卡与PMIC电源配合专题", "SpacemiT Board and PMIC Power Matching Topic", "spacemit_pmic_matching", "P1 P3 PMIC"]
 domain: hardware_schematic_design
 target_audience: [电源电路工程师, PCB Layout]
 source_file: Sources/docs-chip/zh/key_stone/k3/k3_hw/k3_hw_design_guide.md
-source_commit: 15254b1cfe339c1863d8edf8137a337681fb2780
-source_section: "1.2.5 CPU 电源设计；1.2.6 DDR 电源设计"
+source_commit: 4879ed5dfb5415212099dd898906cd893b3fa286
+source_section: "1.2.5 CPU 电源设计；1.2.6 DDR 电源设计；数据手册 V1.10 §5.1 / §5.2.1"
 source_resolution: partial
 verification_status: unverified
-source_checked_at: 2026-10-21
-source_note: "2026-10-21 定向复核K1 FAQ链接迁移、K3指南1.2.5/1.2.6与Buglist1.2.2/2.2，补合并供电及共平面勘误；其余PMIC/布局历史断言未全文核验。"
-conflicts: "旧同步稿称 X100/A100 独立供电，与官方 V1.1 合并供电修订冲突；保留勘误说明，待人工审核。"
+source_checked_at: 2026-12-05
+source_note: "2026-10-21 定向复核K1 FAQ链接迁移、K3指南1.2.5/1.2.6与Buglist1.2.2/2.2，补合并供电及共平面勘误；2026-12-05 定向复核K3指南V1.3 §1.2.5（合并供电推荐0.95V、FB推荐接入N17/M16 ball）与数据手册V1.10 §5.1/§5.2.1（0.95V Typ、Note 1 V_RIPPLE/V_NOISE及绝对最大额定值），并与Buglist V1.0纹波口径并列保留；同时移除已被官方在 3ea42a6 撤回的 p1s_ds.md 直接依赖；其余PMIC/布局历史断言未全文核验。"
+conflicts: "旧同步稿称 X100/A100 独立供电，与官方 V1.1+ 合并供电修订冲突；Buglist V1.0 写 Vripple-pp ≤ 70 mV，而 Datasheet V1.10 Note 1 写 V_RIPPLE ±30 mV（60 mV p-p，20 MHz 带宽），均保留并待人工审核。"
 source_origin: "https://github.com/spacemit-com/docs-chip"
-source_related_file: ["Sources/docs-chip/zh/key_stone/k1/k1_hw/k1_hw_faq.md", "Sources/docs-chip/zh/power_stone/p1/p1_docs/root_overview.md", "Sources/docs-chip/zh/power_stone/p1/p1_hw/p1_pcb_guide.md", "Sources/docs-chip/zh/power_stone/p3/p3_docs/root_overview.md", "Sources/docs-product/zh/k1_series/k1_muse_pi/root_overview.md", "Sources/docs-product/zh/k1_series/k1_muse_pi_pro/root_overview.md", "Sources/docs-chip/zh/power_stone/p1/p1_docs/p1_ds.md", "Sources/docs-chip/zh/power_stone/p1s/p1s_docs/p1s_ds.md", "Sources/docs-chip/zh/key_stone/k3/k3_hw/k3_hw_design_buglist.md"]
-source_related_commit: ["2525ee3b68e0f4864f1bf12c8a59df040bf27e84", "15254b1cfe339c1863d8edf8137a337681fb2780", "15254b1cfe339c1863d8edf8137a337681fb2780", "15254b1cfe339c1863d8edf8137a337681fb2780", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "1ea15a766287024a5bb7b548850826e3525a80dc", "1ea15a766287024a5bb7b548850826e3525a80dc", "2525ee3b68e0f4864f1bf12c8a59df040bf27e84"]
+source_related_file: ["Sources/docs-chip/zh/key_stone/k1/k1_hw/k1_hw_faq.md", "Sources/docs-chip/zh/power_stone/p1/p1_docs/root_overview.md", "Sources/docs-chip/zh/power_stone/p1/p1_hw/p1_pcb_guide.md", "Sources/docs-chip/zh/power_stone/p3/p3_docs/root_overview.md", "Sources/docs-product/zh/k1_series/k1_muse_pi/root_overview.md", "Sources/docs-product/zh/k1_series/k1_muse_pi_pro/root_overview.md", "Sources/docs-chip/zh/power_stone/p1/p1_docs/p1_ds.md", "Sources/docs-chip/zh/key_stone/k3/k3_hw/k3_hw_design_buglist.md", "Sources/docs-chip/zh/key_stone/k3/k3_docs/k3_ds.md"]
+source_related_commit: ["2525ee3b68e0f4864f1bf12c8a59df040bf27e84", "15254b1cfe339c1863d8edf8137a337681fb2780", "15254b1cfe339c1863d8edf8137a337681fb2780", "15254b1cfe339c1863d8edf8137a337681fb2780", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "1ea15a766287024a5bb7b548850826e3525a80dc", "2525ee3b68e0f4864f1bf12c8a59df040bf27e84", "4879ed5dfb5415212099dd898906cd893b3fa286"]
 ---
 # SpacemiT 生态板卡与 PMIC 电源配合专题档案
 
@@ -43,17 +43,26 @@ source_related_commit: ["2525ee3b68e0f4864f1bf12c8a59df040bf27e84", "15254b1cfe3
 *   **32 A 大电流支持**：支持 4+0、3+1、2+2 等 5 种相位组合，详情参阅知识档案 [[Knowledge_Atoms/SpacemiT_P3_PMIC电源芯片专题档案|SpacemiT P3 PMIC 电源芯片专题档案]]。
 
 ### 1.3 K3 十六核 CPU 与 DDR 电源设计与避坑
-根据最新官方硬件设计指南（`Sources/docs-chip`）：
-*   **16 核 CPU 供电修订（V1.1，2026-10-16）**：
-    *   K3 包含 8 个 X100 核与 8 个 A100 核。固定来源版本的 1.2.5 节要求 **X100 / A100 / VCC_SYS / VDD0V8_DDR 合并供电**；滤波电容数量、容值和 Layout 按对应版本参考电路设计。
+根据最新官方硬件设计指南与数据手册（`Sources/docs-chip`）：
+*   **16 核 CPU 供电与电压修订（V1.1 → V1.3，2026-10-16 ~ 2026-11-11）**：
+    *   K3 包含 8 个 X100 核与 8 个 A100 核。V1.1（2026-10-16）起，指南第 1.2.5 节要求 **X100 / A100 / VCC_SYS / VDD0V8_DDR 合并供电**；滤波电容数量、容值和 Layout 按对应版本参考电路设计。
+    *   **指南 V1.3（2026-11-11，§1.2.5）补充要求**：
+        *   合并供电推荐电压值为 **0.95V**；
+        *   电源 slew rate 须大于 **70 A/us**；
+        *   CPU 供电电流较大，选择电源器件需支持 **remote sense**，FB 须从芯片 ball 端进行反馈，**推荐接入 N17、M16 ball**；
+        *   综合考虑器件发热与供电效率问题。
     *   **冲突保留，待审核**：2026-10-16 的旧知识稿将双簇描述为独立供电、仅 A100 与 SYS 共电，与上述官方修订不一致。该旧描述不作当前设计依据；电路实施前须结合官方 Buglist 核对适用版本。
+*   **《K3 数据手册》V1.10（2026-11-11，§5.1 / §5.2.1）与英文用户手册 V1.14 电气规格同步**：
+    *   **推荐工作条件（§5.1）**：`VDD08_X100`、`VDD08_M1A100`、`VDD0V8_DDR` 的典型值（Typ）由早期 0.8V 更新为 **0.95V**（Min/Max 标为 N/A，见 Note 1）。
+    *   **纹波与噪声要求（§5.1 Note 1）**：`V_RIPPLE` 为 ±30 mV 单边幅值（等效 **60 mV p-p**，20 MHz 带宽限制）；`V_NOISE` 为 ±70 mV 单边幅值（等效 **140 mV p-p**，全带宽）。
+    *   **绝对最大直流额定值（§5.2.1，Min 均为 -0.3V）**：`VDD08_X100` Max 由 1.05V 调整为 **1.0V**；`VDD08_M1A100` Max 由 0.88V 调整为 **1.0V**；`VDD0V8_DDR` Max 由 0.88V 调整为 **0.975V**。
 *   **DDR 供电与 Buglist 勘误红线**：
     *   K3 支持双通道 LPDDR5 / LPDDR4x，不同类型颗粒的电压轨（如 VDD1/VDD2/VDDQ）不一致，务必核对电路设计图纸。
     *   > [!WARNING]
         > **设计避坑**：官方在 2026 年 10 月更新中明确指出：**DDR 供电部分的参考设计存在 Buglist 勘误修改**。工程师在进行单板原理图与 PCB 设计时，必须严格对照官方发布的《K3 硬件设计 Buglist》核对供电拓扑、压降、纹波、滤波电容与布线要求，严禁直接复制早期未经勘误的参考原理图。
 
 > [!WARNING]
-> **K3 专项勘误不能套用 K1 通则**：当前 Buglist §1.2.2 要求 VCC_SYS 与 VDD0V8_DDR **直接共用电源平面，不使用磁珠隔离**；短接旧板磁珠只是文档描述的短期缓解，长期需按合并供电与 PI 设计整改。§2.2 要求 X100/A100 合并供电。Vripple-pp ≤70 mV 与 Vnoise-pp ≤140 mV 是该 DDR 电源设计要求，实际结果仍取决于 Layout、电源响应与电容，建议 PI 仿真。下文 K1 模拟 PHY 的磁珠隔离通则不能用于否定此 K3 特定勘误。
+> **K3 专项勘误与纹波口径差异（不能套用 K1 通则）**：当前 Buglist §1.2.2 要求 VCC_SYS 与 VDD0V8_DDR **直接共用电源平面，不使用磁珠隔离**；短接旧板磁珠只是文档描述的短期缓解，长期需按合并供电与 PI 设计整改。§2.2 要求 X100/A100 合并供电。关于纹波上限，Buglist V1.0（2026-10-15）标注 Vripple-pp ≤70 mV（建议 -35 mV ~ +35 mV）与 Vnoise-pp ≤140 mV（建议 -70 mV ~ +70 mV），而 2026-11-11 发布的 Datasheet V1.10 / User Manual V1.14 Note 1 收紧标注为 V_RIPPLE ±30 mV（60 mV p-p，20 MHz 带宽限制）与 V_NOISE ±70 mV（140 mV p-p，全带宽）；实际结果仍取决于 Layout、电源响应与电容，建议按更严口径核对并做 PI 仿真。下文 K1 模拟 PHY 的磁珠隔离通则不能用于否定此 K3 特定勘误。
 
 ### 1.4 PMIC P1 调压避坑
 *   **RTC 定时开机**：P1 PMIC 具备 RTC 闹钟自动开机功能（精度参见 [[Evidence/k1_hardware_debug_parameters]]）。当系统处于关机且电池有电的状态时，若定时时间到达，P1 会自动拉高启动，无需外部中断信号。
@@ -97,8 +106,11 @@ source_related_commit: ["2525ee3b68e0f4864f1bf12c8a59df040bf27e84", "15254b1cfe3
 > **2026-08 官方更新**：P1 Datasheet 已更新至 **V2.1**（2026.05.21），主要变更为“更新寄存器描述”。其中 5.3 节 `Digital I/O Electrical Characteristics` 详细列出了 I/O 输入/输出电气特性参数（包括 V(IH)/V(IL)/V(OH)/V(OL) 及弱上拉/下拉电阻值）。
 > **2026-08 官方新增**：Power Stone 系列新增高性能四相降压 PMIC P3 芯片，详见 [[Knowledge_Atoms/SpacemiT_P3_PMIC电源芯片专题档案]]。
 
-*   PMIC 芯片规格：[[Evidence/p1_pmic_specs|P1 PMIC 核心规格]]，[[Evidence/p1s_pmic_specs|P1S PMIC 核心规格]]
+*   PMIC 芯片规格：[[Evidence/p1_pmic_specs|P1 PMIC 核心规格]]，[[Evidence/p3_pmic_specs|P3 PMIC 核心规格]]，~~[[Evidence/p1s_pmic_specs|P1S PMIC 核心规格]]~~（⚠️ 官方已于 2026-10-30 撤回 P1S 文档，仅保留历史快照）
 *   物理参数对比表：[[Evidence/muse_pi_vs_pi_pro_specs|Muse Pi 与 Muse Pi Pro 对比表]]
+*   [K3 硬件设计指南 - 原始文档](../Sources/docs-chip/zh/key_stone/k3/k3_hw/k3_hw_design_guide.md)
+*   [K3 硬件设计 Buglist - 原始文档](../Sources/docs-chip/zh/key_stone/k3/k3_hw/k3_hw_design_buglist.md)
+*   [K3 数据手册 - 原始文档](../Sources/docs-chip/zh/key_stone/k3/k3_docs/k3_ds.md)
 *   [K1 硬件常见问题 FAQ - 原始文档](../Sources/docs-chip/zh/key_stone/k1/k1_hw/k1_hw_faq.md)
 *   [P1 产品简介 - 原始文档](../Sources/docs-chip/zh/power_stone/p1/p1_docs/root_overview.md)
 *   [P1 硬件设计指南 - 原始文档](../Sources/docs-chip/zh/power_stone/p1/p1_hw/p1_pcb_guide.md)
