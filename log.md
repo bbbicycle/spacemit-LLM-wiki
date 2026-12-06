@@ -3,13 +3,25 @@ type: vault_log
 title: "Spacemit LLM Wiki 知识库重构与演进日志"
 status: active
 created: 2026-06-29
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Spacemit LLM Wiki 知识库重构与演进日志 (log.md)
 
 > [!NOTE]
 > 本文件用于记录 Spacemit LLM Wiki 知识库的重构、清理、验证与 MCP 服务演进日志。
+
+---
+
+## [2026-12-06] feat | 升级云端 MCP 为 Streamable HTTP + Legacy SSE 双传输并优化 Skill 本地/云端引导
+
+- **解决现代 Agent 客户端 `cloud` 接入协议冲突**：
+  - 在 `mcp-worker/src/index.ts` 新增标准 **Streamable HTTP** 端点 `/mcp`（支持 `POST /mcp` 单条与批量 JSON-RPC、`Mcp-Session-Id` / `MCP-Protocol-Version` 协议版本协商、`notifications/initialized -> 202`、`GET /mcp -> 405`、`DELETE /mcp -> 204` 及对应 CORS 暴露头），同时保留原有 `/sse` 与 `/messages` 向后兼容旧版客户端。
+  - 更新 `install/manifest.json`（`modes.cloud.transport` 升级为 `streamable-http`，指向 `https://mcp.yao1302.xyz/mcp`，并将 `https://mcp.yao1302.xyz/sse` 收录到 `legacy_transports`）、`INSTALL.md`、`README.md`、`mcp/README.md` 与 `docs/PROJECT_PLAN.md`。
+- **优化 `skill/spacemit-wiki` 本地路径引导与描述**：
+  - 扩充 `SKILL.md` 触发词（补充 `Bianbu Agentic`），明确当客户端已配置 `local`（stdio，本地 `mcp/server.py`）或在完整仓库内工作时优先走本地索引与本地匹配 `Sources/` 原文、不访问线上 MCP；同步更新 `skill/spacemit-wiki/mcp.md` 与 `README.md` 双传输说明。
+- **验证与 CI 覆写**：
+  - 扩充 `mcp-worker/test_runtime.cjs`、更新 `scripts/test_minimal_install.py` 与 `scripts/smoke_mcp.py` 覆盖 `/mcp` 与 `/sse` 双传输；在 `.github/workflows/deploy_mcp.yml` 中补充 `install/**` 路径触发器。
 
 ---
 

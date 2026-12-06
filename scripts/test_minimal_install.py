@@ -69,8 +69,9 @@ class MinimalInstallTests(unittest.TestCase):
         self.assertEqual(len(skill["files"]), len(actual), "Duplicate Skill file entries")
         self.assertIn("SKILL.md", actual)
         cloud, local = manifest["modes"]["cloud"], manifest["modes"]["local"]
-        self.assertEqual(cloud["transport"], "sse")
-        self.assertEqual(cloud["url"], "https://mcp.yao1302.xyz/sse")
+        self.assertEqual(cloud["transport"], "streamable-http")
+        self.assertEqual(cloud["url"], "https://mcp.yao1302.xyz/mcp")
+        self.assertEqual(cloud["legacy_transports"], [{"transport": "sse", "url": "https://mcp.yao1302.xyz/sse"}])
         self.assertEqual(cloud["runtime_files"], [])
         self.assertEqual(local["transport"], "stdio")
         self.assertEqual(local["python_min"], "3.9")

@@ -9,7 +9,7 @@ const node = (id, type = "evidence", metadata = {}) => ({ id, title: id, type, d
 const data = { nodes: {}, aliases: {}, raw_sources: [] };
 let fetched = [];
 let rawText = "one\ntwo\nthree\n";
-const sandbox = { inputData: data, console, Request, Response, URL, fetch: async url => { fetched.push(url); return new Response(rawText); } };
+const sandbox = { inputData: data, console, Request, Response, URL, crypto: globalThis.crypto, fetch: async url => { fetched.push(url); return new Response(rawText); } };
 let source = fs.readFileSync(path.join(__dirname, "src/index.ts"), "utf8")
   .replace('import wikiData from "./data/wiki_graph.json";', "const wikiData = globalThis.inputData;")
   .replace("export default {", "globalThis.worker = {");
@@ -175,5 +175,84 @@ async function call(name, args, expectError = false) {
     assert.equal(html.includes("明细查询日志已保护"), !authorized, label);
     assert.equal(html.includes("反馈明细已保护"), !authorized, label);
   }
-  console.log("Worker runtime regression checks passed: ranking, types, ambiguity, metadata, pinned sources, URL encoding, bounded pages, continuation, EOF boundaries and stats access protection.");
+
+  // Streamable HTTP (/mcp) regression checks for modern MCP clients (Antigravity, Claude Code, Codex, Cursor).
+  data.nodes.mcp_http_fact = node("mcp_http_fact", "evidence", { content: "| item | value |\n| --- | --- |\n| test | ok |" });
+  const optionsResp = await sandbox.worker.fetch(new Request("https://test.invalid/mcp", { method: "OPTIONS" }), {});
+  assert.equal(optionsResp.status, 200);
+  assert.ok(optionsResp.headers.get("Access-Control-Allow-Methods").includes("DELETE"));
+  assert.ok(optionsResp.headers.get("Access-Control-Allow-Headers").includes("Mcp-Session-Id"));
+  assert.ok(optionsResp.headers.get("Access-Control-Expose-Headers").includes("Mcp-Session-Id"));
+
+  const getMcpResp = await sandbox.worker.fetch(new Request("https://test.invalid/mcp", { method: "GET" }), {});
+  assert.equal(getMcpResp.status, 405);
+  assert.ok(getMcpResp.headers.get("Allow").includes("POST"));
+
+  const initMcpResp = await sandbox.worker.fetch(new Request("https://test.invalid/mcp", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
+    body: JSON.stringify({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "initialize",
+      params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "test", version: "1.0" } },
+    }),
+  }), {});
+  assert.equal(initMcpResp.status, 200);
+  const sessionId = initMcpResp.headers.get("Mcp-Session-Id");
+  assert.ok(sessionId && sessionId.length > 0, "POST /mcp initialize must return Mcp-Session-Id");
+  assert.equal(initMcpResp.headers.get("MCP-Protocol-Version"), "2025-06-18");
+  const initPayload = await initMcpResp.json();
+  assert.equal(initPayload.result.protocolVersion, "2025-06-18");
+
+  const initFallbackResp = await sandbox.worker.fetch(new Request("https://test.invalid/mcp", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      jsonrpc: "2.0",
+      id: 2,
+      method: "initialize",
+      params: { protocolVersion: "2099-01-01", capabilities: {}, clientInfo: { name: "test", version: "1.0" } },
+    }),
+  }), {});
+  assert.equal(initFallbackResp.status, 200);
+  const initFallbackPayload = await initFallbackResp.json();
+  assert.equal(initFallbackPayload.result.protocolVersion, "2025-03-26");
+
+  const notifyResp = await sandbox.worker.fetch(new Request("https://test.invalid/mcp", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Mcp-Session-Id": sessionId, "MCP-Protocol-Version": "2025-06-18" },
+    body: JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }),
+  }), {});
+  assert.equal(notifyResp.status, 202);
+  assert.equal(notifyResp.headers.get("Mcp-Session-Id"), sessionId);
+  assert.equal(notifyResp.headers.get("MCP-Protocol-Version"), "2025-06-18");
+
+  const batchResp = await sandbox.worker.fetch(new Request("https://test.invalid/mcp", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Mcp-Session-Id": sessionId, "MCP-Protocol-Version": "2025-06-18" },
+    body: JSON.stringify([
+      { jsonrpc: "2.0", id: 10, method: "tools/list", params: {} },
+      { jsonrpc: "2.0", id: 11, method: "tools/call", params: { name: "get_evidence_fact", arguments: { spec_name: "mcp_http_fact" } } },
+    ]),
+  }), {});
+  assert.equal(batchResp.status, 200);
+  const batchPayload = await batchResp.json();
+  assert.equal(Array.isArray(batchPayload), true);
+  assert.equal(batchPayload.length, 2);
+  const toolNames = new Set(batchPayload[0].result.tools.map(tool => tool.name));
+  for (const name of ["search_wiki", "get_developer_journey", "read_knowledge_atom", "get_evidence_fact", "get_graph_relations", "search_raw_sources", "read_raw_source_file", "report_wiki_issue"]) {
+    assert.ok(toolNames.has(name), `Missing tool: ${name}`);
+  }
+  assert.equal(batchPayload[0].result.tools.length, 8);
+  const batchFact = JSON.parse(batchPayload[1].result.content[0].text);
+  assert.ok(batchFact.full_table_content && batchFact.full_table_content.trim().length > 0);
+
+  const deleteResp = await sandbox.worker.fetch(new Request("https://test.invalid/mcp", {
+    method: "DELETE",
+    headers: { "Mcp-Session-Id": sessionId },
+  }), {});
+  assert.equal(deleteResp.status, 204);
+
+  console.log("Worker runtime regression checks passed: ranking, types, ambiguity, metadata, pinned sources, URL encoding, bounded pages, continuation, EOF boundaries, stats access protection and Streamable HTTP (/mcp).");
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -4,7 +4,7 @@
 
 | 方式 | 安装内容 | 运行条件 |
 | --- | --- | --- |
-| **云端 `cloud`（推荐）** | 完整 Skill＋远程 SSE MCP 配置 | 客户端支持 Skill 和远程 SSE MCP；查询需要联网 |
+| **云端 `cloud`（推荐）** | 完整 Skill＋远程 MCP 配置（Streamable HTTP / 兼容 SSE） | 客户端支持 Skill 和远程 Streamable HTTP（或 SSE）MCP；查询需要联网 |
 | **本地 `local`** | 完整 Skill＋`mcp/server.py`＋`mcp/data/wiki_graph.json`＋本地 stdio MCP 配置 | 客户端支持 Skill 和 stdio MCP；Python 3.9+，推荐 3.11+ |
 
 Skill 提供检索、核实和回答规则，MCP 提供知识查询工具。安装其中一个不会自动安装另一个。本地模式的精炼知识正文已包含在发布索引中；读取未安装的官方原文仍需联网，不能称为完整离线版。
@@ -29,7 +29,7 @@ Worker 是生产端，Python 本地服务是纯标准库的 7 核心工具契约
 - 使用用户指定的 `cloud` 或 `local`；未指定时默认 `cloud`。
 - 识别操作系统、AI 客户端及版本、Skill 安装目录和 MCP 配置方式。目录与格式以该客户端实际支持的方式为准，不把当前工作目录或任意新建目录当作 Skill 的可发现目录。
 - 当前环境不能确定目标客户端时，只询问这一必要信息；不要求用户重复选择已经指定的模式。
-- 检查 Skill 与所选 MCP transport 的支持。远程地址目前是 **SSE**，不能把 `/sse` 当作 Streamable HTTP 端点。云端客户端不支持 SSE 时，说明缺口并建议用户选择本地；不要默默安装额外桥接产品或切换模式。
+- 检查 Skill 与所选 MCP transport 的支持。云端默认提供 **Streamable HTTP**（`/mcp`，适用 Antigravity、Claude Code、Codex、Cursor 等现代客户端），同时保留 **Legacy SSE**（`/sse`）以兼容旧版客户端；不要把 `/sse` 当作 Streamable HTTP，也不要把 `/mcp` 当作 SSE。云端客户端两者都不支持时，说明缺口并建议用户选择 `local`；不要默默安装额外桥接产品或切换模式。
 - 具备相应权限时完成当前客户端的安装与配置。缺少本地操作权限、客户端需登录或需手工添加连接时，给出该客户端最少的剩余操作，不把下载完成等同于已经接入。
 
 ### 2. 固定一个版本，按清单下载
@@ -54,12 +54,32 @@ Worker 是生产端，Python 本地服务是纯标准库的 7 核心工具契约
 
 **云端 `cloud`**
 
-配置一个名为 `spacemit-wiki` 的远程 SSE MCP 连接，URL 为清单中的 `modes.cloud.url`：
+配置一个名为 `spacemit-wiki` 的远程 MCP 连接，优先使用清单中的 Streamable HTTP 地址 `modes.cloud.url`（兼容 Antigravity、Claude Code、Codex、Cursor 等现代 Agent 客户端）：
 
 ```text
 名称：spacemit-wiki
-传输方式：SSE
+传输方式：Streamable HTTP（首选）
+地址：https://mcp.yao1302.xyz/mcp
+```
+
+若客户端仅支持旧版 HTTP+SSE（MCP `2024-11-05`），再改用 `modes.cloud.legacy_transports` 中的兼容端点：
+
+```text
+名称：spacemit-wiki
+传输方式：SSE（旧版兼容）
 地址：https://mcp.yao1302.xyz/sse
+```
+
+常见客户端远程接入示意（合并到已有配置文件中，以客户端实际字段名为准，例如 Antigravity 使用 `serverUrl`、Claude/Cursor 使用 `url`）：
+
+```json
+{
+  "mcpServers": {
+    "spacemit-wiki": {
+      "serverUrl": "https://mcp.yao1302.xyz/mcp"
+    }
+  }
+}
 ```
 
 云端客户端只安装 Skill、保存远程连接配置。服务程序与知识索引由远端运行，不在用户电脑部署 Worker。云端查询使用已部署的数据版本，与本次下载 Skill 的 GitHub 提交不必相同；需要核实版本时保留工具返回的来源和 commit 信息。

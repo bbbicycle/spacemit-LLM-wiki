@@ -31,7 +31,7 @@
 
 | 方式 | 用户获取的内容 | 本地环境 |
 | --- | --- | --- |
-| **云端 `cloud`（推荐）** | 完整 Skill＋远程 MCP 连接配置 | 无需 Python、Git 或 Obsidian；客户端需支持远程 SSE |
+| **云端 `cloud`（推荐）** | 完整 Skill＋远程 MCP 连接配置 | 无需 Python、Git 或 Obsidian；客户端支持 Streamable HTTP（或 SSE）即可 |
 | **本地 `local`** | 完整 Skill＋MCP 服务脚本＋发布索引 | Python 3.9+，客户端需支持 stdio |
 
 两种方式均无需克隆项目或下载 Sources。客户端还需支持 Skill；具体配置方式以客户端当前版本为准。本地精炼知识可离线查询，官方原文仍可能需要联网。
@@ -47,7 +47,7 @@ Worker 是生产服务，提供 7 核心检索工具及 D1 日志、`/stats`、�
 请先读取 https://github.com/bbbicycle/spacemit-LLM-wiki/blob/main/INSTALL.md，按 install/manifest.json 仅获取完整 Skill 和所选模式需要的 MCP 文件或配置，合并已有配置，并验证实际查询。没有操作权限时请给出最少手动步骤。
 ```
 
-完整步骤及验收标准见 [INSTALL.md](INSTALL.md)。云端 SSE 地址为 `https://mcp.yao1302.xyz/sse`；连接 MCP 不会自动安装 Skill。普通网页聊天可能只能指导配置。
+完整步骤及验收标准见 [INSTALL.md](INSTALL.md)。云端首选 Streamable HTTP 地址为 `https://mcp.yao1302.xyz/mcp`（兼容 Antigravity、Claude Code、Codex、Cursor 等现代客户端），同时保留 `https://mcp.yao1302.xyz/sse` 向后兼容旧版 SSE 客户端；连接 MCP 不会自动安装 Skill。普通网页聊天可能只能指导配置。
 
 #### 2.2 核心 7 大零切片 MCP 工具
 
@@ -237,9 +237,9 @@ Built upon **Obsidian Wikilinks**, a **Three-Tier Topology (Journeys - Atoms - E
 
 ### 2. 🌐 Connect your AI assistant
 
-Choose **cloud** (recommended: complete Skill plus a remote SSE MCP connection) or **local** (complete Skill plus `mcp/server.py` and `mcp/data/wiki_graph.json`, Python 3.9+). Neither option requires cloning the repository or downloading Sources. Local refined knowledge is bundled; original upstream files may still require network access.
+Choose **cloud** (recommended: complete Skill plus a remote Streamable HTTP or legacy SSE MCP connection) or **local** (complete Skill plus `mcp/server.py` and `mcp/data/wiki_graph.json`, Python 3.9+). Neither option requires cloning the repository or downloading Sources. Local refined knowledge is bundled; original upstream files may still require network access.
 
-Follow [INSTALL.md](INSTALL.md), the shared user and AI installation guide, and [install/manifest.json](install/manifest.json) for the exact files. Install the complete Skill and use your client's supported configuration format. The cloud endpoint is `https://mcp.yao1302.xyz/sse`; Skill and SSE support depend on the client and version.
+Follow [INSTALL.md](INSTALL.md), the shared user and AI installation guide, and [install/manifest.json](install/manifest.json) for the exact files. Install the complete Skill and use your client's supported configuration format. The primary cloud Streamable HTTP endpoint is `https://mcp.yao1302.xyz/mcp` (for Antigravity, Claude Code, Codex, Cursor, etc.), with legacy SSE fallback at `https://mcp.yao1302.xyz/sse`; Skill and transport support depend on the client and version.
 
 The Worker is the production service; Python is a standard-library mirror of the 7 core tools for local refined queries and CI. See [project plan v2.0](docs/PROJECT_PLAN.md): P0/P1 and stage A are complete. Deterministic `build_meta`, Worker `/health`, matching response notices and lightweight Skill v1 have passed deployment validation, including redeployment of an explicit Git ref. Stage B has a first source review, query-driven fixes and a 20-case tool evaluation; B1 source-review and disposition acceptance is complete under the maintainer’s 2026-10-21 instruction; two K3 Strap corrections remain pending upstream and the disputed facts remain conflicted. See the [review record](docs/reviews/stage_b_2026-10-21/README.md). Check `/health` for the deployed version. Company hosting and RAG start only when their prerequisites are ready.
 

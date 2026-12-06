@@ -766,14 +766,37 @@ async function handleToolCall(name: string, args: any, env: Env, cfData?: any, c
   }
 }
 
+const SUPPORTED_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
+
+function negotiateProtocolVersion(requested: unknown): string {
+  if (typeof requested === "string" && SUPPORTED_PROTOCOL_VERSIONS.includes(requested)) {
+    return requested;
+  }
+  return "2025-03-26";
+}
+
+function generateSessionId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `stateless-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
 async function handleJsonRpc(body: any, env: Env, cfData?: any, ctx?: ExecutionContext): Promise<any> {
-  const { jsonrpc, id, method, params } = body;
+  if (!body || typeof body !== "object" || Array.isArray(body) || typeof body.method !== "string") {
+    return {
+      jsonrpc: "2.0",
+      id: body && typeof body === "object" && "id" in body ? body.id : null,
+      error: { code: -32600, message: "Invalid Request" }
+    };
+  }
+  const { id, method, params } = body;
   if (method === "initialize") {
     return {
       jsonrpc: "2.0",
       id,
       result: {
-        protocolVersion: "2024-11-05",
+        protocolVersion: negotiateProtocolVersion(params?.protocolVersion),
         capabilities: { tools: {} },
         serverInfo: { name: "spacemit-wiki-mcp", version: wikiData.version },
         instructions: SYSTEM_INSTRUCTIONS
@@ -975,8 +998,9 @@ export default {
 
     const corsHeaders = {
       "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type, Authorization",
+      "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type, Authorization, Accept, Mcp-Session-Id, MCP-Protocol-Version",
+      "Access-Control-Expose-Headers": "Mcp-Session-Id, MCP-Protocol-Version",
       "Access-Control-Max-Age": "86400"
     };
 
@@ -1011,10 +1035,65 @@ export default {
       return renderStatsDashboard(env, isAuthorized);
     }
 
-    // 1. GET /sse：建立标准 SSE 长连接
+    // 1. Streamable HTTP 端点 (/mcp)：面向现代 MCP 客户端 (2025-03-26 / 2025-06-18)
+    if (url.pathname === "/mcp") {
+      if (request.method === "GET") {
+        return new Response(JSON.stringify({
+          jsonrpc: "2.0",
+          error: { code: -32000, message: "Method Not Allowed: use POST /mcp for Streamable HTTP requests" }
+        }), {
+          status: 405,
+          headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8", Allow: "POST, DELETE, OPTIONS" }
+        });
+      }
+      if (request.method === "DELETE") {
+        return new Response(null, { status: 204, headers: corsHeaders });
+      }
+      if (request.method === "POST") {
+        let body: any;
+        try {
+          body = await request.json();
+        } catch {
+          return new Response(JSON.stringify({ jsonrpc: "2.0", error: { code: -32700, message: "Parse error" } }), {
+            status: 400,
+            headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8" }
+          });
+        }
+        const isBatch = Array.isArray(body);
+        if ((isBatch && body.length === 0) || (!isBatch && (!body || typeof body !== "object"))) {
+          return new Response(JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid Request" } }), {
+            status: 400,
+            headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8" }
+          });
+        }
+        const messages = isBatch ? body : [body];
+        const responses = (await Promise.all(messages.map(msg => handleJsonRpc(msg, env, cf, ctx)))).filter(Boolean);
+        const incomingSession = request.headers.get("Mcp-Session-Id");
+        const hasInitialize = messages.some(msg => msg && typeof msg === "object" && msg.method === "initialize");
+        const sessionHeaders: Record<string, string> = {};
+        if (incomingSession || hasInitialize) {
+          sessionHeaders["Mcp-Session-Id"] = incomingSession || generateSessionId();
+        }
+        const initResp = responses.find((r: any) => r?.result?.protocolVersion);
+        const protoHeader = initResp?.result?.protocolVersion || request.headers.get("MCP-Protocol-Version");
+        if (protoHeader) {
+          sessionHeaders["MCP-Protocol-Version"] = protoHeader;
+        }
+        if (responses.length === 0) {
+          return new Response(null, { status: 202, headers: { ...corsHeaders, ...sessionHeaders } });
+        }
+        const payload = isBatch ? responses : responses[0];
+        return new Response(JSON.stringify(payload), {
+          status: 200,
+          headers: { ...corsHeaders, ...sessionHeaders, "Content-Type": "application/json; charset=utf-8" }
+        });
+      }
+    }
+
+    // 2. Legacy HTTP+SSE 端点 (GET /sse 或 GET /)：向后兼容仅支持旧版 SSE 的客户端
     if (url.pathname === "/sse" || url.pathname === "/") {
       if (request.method === "GET") {
-        const sessionId = crypto.randomUUID();
+        const sessionId = generateSessionId();
         const { readable, writable } = new TransformStream();
         const writer = writable.getWriter();
         const encoder = new TextEncoder();
@@ -1053,7 +1132,7 @@ export default {
       }
     }
 
-    // 2. POST /messages 或 POST /：处理客户端发来的 JSON-RPC 请求
+    // 3. POST /messages 或 POST /：处理 Legacy SSE 客户端发来的 JSON-RPC 请求
     if (request.method === "POST") {
       const sessionId = url.searchParams.get("sessionId") || "";
       try {
@@ -1082,7 +1161,7 @@ export default {
       }
     }
 
-    return new Response(`Spacemit LLM Wiki MCP Server ${wikiData.version} is running! Health: /health, Stats: /stats, SSE: /sse`, {
+    return new Response(`Spacemit LLM Wiki MCP Server ${wikiData.version} is running! Health: /health, Stats: /stats, Streamable HTTP: /mcp, SSE: /sse`, {
       headers: { ...corsHeaders, "Content-Type": "text/plain; charset=utf-8" }
     });
   }

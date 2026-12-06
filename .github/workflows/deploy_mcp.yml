@@ -16,6 +16,7 @@ on:
       - 'Agent.md'
       - 'AGENTS.md'
       - 'skill/**'
+      - 'install/**'
       - 'docs/**'
       - '.github/workflows/deploy_mcp.yml'
   workflow_dispatch:

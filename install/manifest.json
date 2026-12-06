@@ -13,8 +13,14 @@
   },
   "modes": {
     "cloud": {
-      "transport": "sse",
-      "url": "https://mcp.yao1302.xyz/sse",
+      "transport": "streamable-http",
+      "url": "https://mcp.yao1302.xyz/mcp",
+      "legacy_transports": [
+        {
+          "transport": "sse",
+          "url": "https://mcp.yao1302.xyz/sse"
+        }
+      ],
       "runtime_files": []
     },
     "local": {

@@ -59,7 +59,8 @@ npx wrangler deploy
 ```
 
 部署成功后，终端会打印出你的专属公开 URL，例如：
-`https://spacemit-wiki-mcp.<你的子域名>.workers.dev/sse`
+- Streamable HTTP（首选）：`https://spacemit-wiki-mcp.<你的子域名>.workers.dev/mcp`
+- Legacy SSE（向后兼容）：`https://spacemit-wiki-mcp.<你的子域名>.workers.dev/sse`
 
 ---
 
@@ -67,10 +68,10 @@ npx wrangler deploy
 
 按 [统一安装流程](../INSTALL.md) 与 [安装清单](../install/manifest.json) 选择一种方式，同时安装完整 Skill：
 
-- **云端 `cloud`（推荐）**：配置 `https://mcp.yao1302.xyz/sse` 远程 SSE MCP；本地不安装服务程序、索引或 Python。
+- **云端 `cloud`（推荐）**：优先配置 `https://mcp.yao1302.xyz/mcp`（Streamable HTTP，兼容 Antigravity、Claude Code、Codex、Cursor 等现代客户端）；旧版客户端仍可使用 `https://mcp.yao1302.xyz/sse`（Legacy SSE）。本地不安装服务程序、索引或 Python。
 - **本地 `local`**：用 Python 3.9+ 运行 `mcp/server.py`，保留相邻的 `data/wiki_graph.json`；配置 stdio MCP，不需要部署 Worker。
 
-客户端的 Skill 支持、SSE/stdio 支持及配置格式以其当前版本为准。安装后需验证真实 MCP 查询及客户端 Skill 加载，不把文件下载或 HTTP 200 当作接入成功。
+客户端的 Skill 支持、Streamable HTTP/SSE/stdio 支持及配置格式以其当前版本为准。安装后需验证真实 MCP 查询及客户端 Skill 加载，不把文件下载或 HTTP 200 当作接入成功。
 
 ## 维护者测试
 

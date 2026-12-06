@@ -6,8 +6,8 @@
 
 按 [安装指南](https://github.com/bbbicycle/spacemit-LLM-wiki/blob/main/INSTALL.md) 和 [文件清单](https://github.com/bbbicycle/spacemit-LLM-wiki/blob/main/install/manifest.json) 选择模式、固定一个提交下载完整 Skill，合并已有配置。连接地址从清单获取，不写入行为规则。
 
-- 云端（默认）：完整 Skill + 远程 SSE 连接，客户端需支持 SSE；不能将 SSE 地址当作 Streamable HTTP。
-- 本地：完整 Skill + 清单所列 Python 服务和索引，使用 stdio，Python 3.9+ 且无需第三方包。精炼正文可离线查询，官方原文仍可能联网获取。
+- 云端（默认）：完整 Skill + 远程 MCP 连接。优先使用 Streamable HTTP（`modes.cloud.url`，即 `/mcp`，兼容 Antigravity、Claude Code、Codex、Cursor 等现代客户端）；仅支持旧版 HTTP+SSE 的客户端可使用 `modes.cloud.legacy_transports` 中的 `/sse` 端点。二者端点路径不可混用。
+- 本地：完整 Skill + 清单所列 Python 服务和索引，使用 stdio（Python 3.9+ 且无需第三方包）。精炼知识与图谱检索均在本地离线执行，不访问线上 MCP；若本地仓库含匹配 commit 的 `Sources/` 则直读本地原文，否则仍可能通过固定 commit 联网获取官方原文。
 
 配置格式以客户端实际版本为准；验证 Skill 发现、MCP 握手、`tools/list` 与实际查询，需要刷新/新会话时明确说明。维护与重建不属于用户安装步骤。
 

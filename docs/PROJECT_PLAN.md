@@ -17,7 +17,7 @@
 | **面向受众** | 所有接入知识库的 AI 客户端（Claude / Cursor / Gemini 等） | 终端开发者、FAE、商务与内部问答用户 | 仓库维护者及打开本仓库执行维护任务的编码 Agent |
 | **承载内容** | 精炼节点 + 官方原文索引 + 新鲜度/核验状态；阶段 A 增加内联提示 | **仅保留 4 件事**：触发范围、三级检索漏斗、代际隔离与诚实回答纪律、只读边界 | `source_commit` 维护规则、Lint 检查项、`stale` 复核 SOP、Git 提交流程 |
 | **更新频率** | Sources 与索引按现有 CI 自动同步；知识正文经维护者审阅后更新 | **极低频**，目标是不随知识内容更新而重装；协议或行为契约升级另行版本化 | 随仓库工程流演进按需调整 |
-| **部署形态** | **云端 SSE 为主力**（`https://mcp.yao1302.xyz/sse`，未来平滑切至公司服务器）；本地 Python stdio 作精炼知识离线查询与 CI 契约校验兜底，原文可能需联网 | 按 `install/manifest.json` 下发到客户端识别的 Skill 目录 | 仅存在于 Git 仓库内，不下发给普通问答用户 |
+| **部署形态** | **云端双栈服务为主力**（Streamable HTTP `https://mcp.yao1302.xyz/mcp` + Legacy SSE `https://mcp.yao1302.xyz/sse`，未来平滑切至公司服务器）；本地 Python stdio 作精炼知识离线查询与 CI 契约校验兜底，原文可能需联网 | 按 `install/manifest.json` 下发到客户端识别的 Skill 目录 | 仅存在于 Git 仓库内，不下发给普通问答用户 |
 
 #### 为什么要这样设计？
 1. **让 MCP 返回结果“自解释”（Self-Describing Response）**：

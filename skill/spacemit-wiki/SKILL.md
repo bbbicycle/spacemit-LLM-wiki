@@ -1,6 +1,6 @@
 ---
 name: spacemit-wiki
-description: "查询进迭时空（SpacemiT）K1/K3/V100、MUSE 系列与开发板、Bianbu OS、Buildroot BSP、SpaceAI 和 ROS 2 的规格、引脚、驱动与部署资料，通过 spacemit-wiki MCP 获取带来源和状态的证据。"
+description: "查询进迭时空（SpacemiT）K1/K3/V100、MUSE 系列与开发板、Bianbu OS、Bianbu Agentic、Buildroot BSP、SpaceAI 和 ROS 2 的规格、引脚、驱动与部署资料，通过 spacemit-wiki MCP 或本地知识库获取带来源和状态的证据。"
 ---
 
 # SpacemiT Wiki · 检索行为契约 v1
@@ -8,6 +8,10 @@ description: "查询进迭时空（SpacemiT）K1/K3/V100、MUSE 系列与开发�
 ## 1. 适用范围与接入
 
 涉及 SpacemiT 芯片、板卡、系统、工具链或端侧 AI 时，优先调用 `spacemit-wiki` MCP，不能用模型记忆猜测具体规格或命令。
+
+- **优先走本地路径**：若当前客户端的 `spacemit-wiki` 已配置为 `local`（stdio，指向本地 `mcp/server.py`），所有精炼知识与图谱检索均在本地执行；若本地同时存在与索引匹配的 `Sources/` 原文，`read_raw_source_file` 也会直读本地文件，不再访问线上 MCP。若已在本地打开完整仓库但未连上 MCP，按根目录 `AGENTS.md` 在 `Developer_Journeys/`、`Knowledge_Atoms/`、`Evidence/` 与 `Sources/` 定向查找。
+- **云端连接**：使用 `cloud` 模式（优先 Streamable HTTP `/mcp`，兼容 Legacy SSE `/sse`）按需获取证据。
+
 Skill 不等于 MCP 已连接；工具参数以实际 schema 为准。仅在用户要求安装或修复接入时读取 [接入说明](mcp.md)，普通问答不改配置。
 
 ## 2. 按需检索漏斗
