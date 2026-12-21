@@ -1,13 +1,13 @@
 {
   "version": "2.3.0",
-  "wiki_commit": "662013c703ed82ebaa3be96c60775543ac6fd562",
-  "generated_at": "2026-12-19T04:53:49+00:00",
+  "wiki_commit": "9e0385eef97249bda34a1c4a44512ca64e580c23",
+  "generated_at": "2026-12-20T04:43:04+00:00",
   "wiki_worktree_dirty": true,
   "source_versions": {
     "docs-chip": "ac1d1b2c32f9aa82131684c261f76d834a5ca408",
     "docs-buildroot": "b1645ed2b96f4c148e797421ab2d4d45297f915c",
     "docs-product": "f14d52197e7d24ee70efa02890e2387eda196463",
-    "docs-ai": "f6a57407f92723ec846f78d8d54426feda1fc306",
+    "docs-ai": "904c0cbc4457e91b780fe9384373e9436613affb",
     "docs-ros": "c11c1b35f8a0a91777e002156295071774878984"
   },
   "total_nodes": 73,
@@ -119,7 +119,7 @@
       "unknown_paths": [],
       "checked_against_commit": {
         "docs-chip": "ac1d1b2c32f9aa82131684c261f76d834a5ca408",
-        "docs-ai": "f6a57407f92723ec846f78d8d54426feda1fc306"
+        "docs-ai": "904c0cbc4457e91b780fe9384373e9436613affb"
       },
       "source_freshness": [
         {
@@ -146,7 +146,7 @@
         {
           "source_file": "Sources/docs-ai/zh/compute_stack/ai_compute_stack/llama.cpp.md",
           "source_commit": "2b3894e983a295ed0278bc625867e0c132e0e259",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "current",
           "reason": "source_file_unchanged"
         }
@@ -193,7 +193,7 @@
       "unknown_paths": [],
       "checked_against_commit": {
         "docs-product": "f14d52197e7d24ee70efa02890e2387eda196463",
-        "docs-ai": "f6a57407f92723ec846f78d8d54426feda1fc306",
+        "docs-ai": "904c0cbc4457e91b780fe9384373e9436613affb",
         "docs-chip": "ac1d1b2c32f9aa82131684c261f76d834a5ca408"
       },
       "source_freshness": [
@@ -207,7 +207,7 @@
         {
           "source_file": "Sources/docs-ai/zh/compute_stack/ai_compute_stack/llama.cpp.md",
           "source_commit": "2b3894e983a295ed0278bc625867e0c132e0e259",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "current",
           "reason": "source_file_unchanged"
         },
@@ -277,7 +277,7 @@
       "unknown_paths": [],
       "checked_against_commit": {
         "docs-chip": "ac1d1b2c32f9aa82131684c261f76d834a5ca408",
-        "docs-ai": "f6a57407f92723ec846f78d8d54426feda1fc306"
+        "docs-ai": "904c0cbc4457e91b780fe9384373e9436613affb"
       },
       "source_freshness": [
         {
@@ -311,7 +311,7 @@
         {
           "source_file": "Sources/docs-ai/zh/compute_stack/ai_compute_stack/llama.cpp.md",
           "source_commit": "2b3894e983a295ed0278bc625867e0c132e0e259",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "current",
           "reason": "source_file_unchanged"
         },
@@ -363,7 +363,7 @@
       "unknown_paths": [],
       "checked_against_commit": {
         "docs-product": "f14d52197e7d24ee70efa02890e2387eda196463",
-        "docs-ai": "f6a57407f92723ec846f78d8d54426feda1fc306"
+        "docs-ai": "904c0cbc4457e91b780fe9384373e9436613affb"
       },
       "source_freshness": [
         {
@@ -376,7 +376,7 @@
         {
           "source_file": "Sources/docs-ai/zh/compute_stack/ai_compute_stack/llama.cpp.md",
           "source_commit": "2b3894e983a295ed0278bc625867e0c132e0e259",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "current",
           "reason": "source_file_unchanged"
         }
@@ -499,20 +499,20 @@
       "stale_paths": [],
       "unknown_paths": [],
       "checked_against_commit": {
-        "docs-ai": "f6a57407f92723ec846f78d8d54426feda1fc306"
+        "docs-ai": "904c0cbc4457e91b780fe9384373e9436613affb"
       },
       "source_freshness": [
         {
           "source_file": "Sources/docs-ai/zh/compute_stack/ai_compute_stack/quick_start.md",
           "source_commit": "2b3894e983a295ed0278bc625867e0c132e0e259",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "current",
           "reason": "source_file_unchanged"
         },
         {
           "source_file": "Sources/docs-ai/zh/compute_stack/ai_compute_stack/xslim.md",
           "source_commit": "2b3894e983a295ed0278bc625867e0c132e0e259",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "current",
           "reason": "source_file_unchanged"
         }
@@ -586,76 +586,76 @@
       ],
       "unknown_paths": [],
       "checked_against_commit": {
-        "docs-ai": "f6a57407f92723ec846f78d8d54426feda1fc306"
+        "docs-ai": "904c0cbc4457e91b780fe9384373e9436613affb"
       },
       "source_freshness": [
         {
           "source_file": "Sources/docs-ai/zh/solutions/aicomputer_solution/agentic/index.md",
           "source_commit": "02a76423fd33bb0b45a0d2833a0153d7de8fefb8",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "stale",
           "reason": "source_file_changed"
         },
         {
           "source_file": "Sources/docs-ai/zh/solutions/aicomputer_solution/index.md",
           "source_commit": "02a76423fd33bb0b45a0d2833a0153d7de8fefb8",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "current",
           "reason": "source_file_unchanged"
         },
         {
           "source_file": "Sources/docs-ai/zh/solutions/aicomputer_solution/agentic/user_guide/quickstart.md",
           "source_commit": "02a76423fd33bb0b45a0d2833a0153d7de8fefb8",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "current",
           "reason": "source_file_unchanged"
         },
         {
           "source_file": "Sources/docs-ai/zh/solutions/aicomputer_solution/agentic/user_guide/agent-hub.md",
           "source_commit": "02a76423fd33bb0b45a0d2833a0153d7de8fefb8",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "current",
           "reason": "source_file_unchanged"
         },
         {
           "source_file": "Sources/docs-ai/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/index.md",
           "source_commit": "02a76423fd33bb0b45a0d2833a0153d7de8fefb8",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "current",
           "reason": "source_file_unchanged"
         },
         {
           "source_file": "Sources/docs-ai/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/models.md",
           "source_commit": "02a76423fd33bb0b45a0d2833a0153d7de8fefb8",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "current",
           "reason": "source_file_unchanged"
         },
         {
           "source_file": "Sources/docs-ai/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/mcp.md",
           "source_commit": "02a76423fd33bb0b45a0d2833a0153d7de8fefb8",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "current",
           "reason": "source_file_unchanged"
         },
         {
           "source_file": "Sources/docs-ai/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/security.md",
           "source_commit": "02a76423fd33bb0b45a0d2833a0153d7de8fefb8",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "current",
           "reason": "source_file_unchanged"
         },
         {
           "source_file": "Sources/docs-ai/zh/solutions/aicomputer_solution/agentic/user_guide/faq.md",
           "source_commit": "02a76423fd33bb0b45a0d2833a0153d7de8fefb8",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "current",
           "reason": "source_file_unchanged"
         },
         {
           "source_file": "Sources/docs-ai/zh/application_tools/index.md",
           "source_commit": "02a76423fd33bb0b45a0d2833a0153d7de8fefb8",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "stale",
           "reason": "source_file_changed"
         }
@@ -1270,7 +1270,7 @@
       "unknown_paths": [],
       "checked_against_commit": {
         "docs-chip": "ac1d1b2c32f9aa82131684c261f76d834a5ca408",
-        "docs-ai": "f6a57407f92723ec846f78d8d54426feda1fc306"
+        "docs-ai": "904c0cbc4457e91b780fe9384373e9436613affb"
       },
       "source_freshness": [
         {
@@ -1290,7 +1290,7 @@
         {
           "source_file": "Sources/docs-ai/zh/architecture/concept.md",
           "source_commit": "2b3894e983a295ed0278bc625867e0c132e0e259",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "current",
           "reason": "source_file_unchanged"
         }
@@ -2006,7 +2006,7 @@
       "unknown_paths": [],
       "checked_against_commit": {
         "docs-product": "f14d52197e7d24ee70efa02890e2387eda196463",
-        "docs-ai": "f6a57407f92723ec846f78d8d54426feda1fc306",
+        "docs-ai": "904c0cbc4457e91b780fe9384373e9436613affb",
         "docs-chip": "ac1d1b2c32f9aa82131684c261f76d834a5ca408"
       },
       "source_freshness": [
@@ -2041,7 +2041,7 @@
         {
           "source_file": "Sources/docs-ai/zh/compute_stack/ai_compute_stack/modelzoo.md",
           "source_commit": "2b3894e983a295ed0278bc625867e0c132e0e259",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "stale",
           "reason": "source_file_changed"
         },
@@ -2193,7 +2193,7 @@
       "unknown_paths": [],
       "checked_against_commit": {
         "docs-chip": "ac1d1b2c32f9aa82131684c261f76d834a5ca408",
-        "docs-ai": "f6a57407f92723ec846f78d8d54426feda1fc306"
+        "docs-ai": "904c0cbc4457e91b780fe9384373e9436613affb"
       },
       "source_freshness": [
         {
@@ -2213,7 +2213,7 @@
         {
           "source_file": "Sources/docs-ai/zh/compute_stack/ai_compute_stack/modelzoo.md",
           "source_commit": "2b3894e983a295ed0278bc625867e0c132e0e259",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "stale",
           "reason": "source_file_changed"
         }
@@ -2625,34 +2625,34 @@
       "stale_paths": [],
       "unknown_paths": [],
       "checked_against_commit": {
-        "docs-ai": "f6a57407f92723ec846f78d8d54426feda1fc306"
+        "docs-ai": "904c0cbc4457e91b780fe9384373e9436613affb"
       },
       "source_freshness": [
         {
           "source_file": "Sources/docs-ai/zh/architecture/concept.md",
           "source_commit": "2b3894e983a295ed0278bc625867e0c132e0e259",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "current",
           "reason": "source_file_unchanged"
         },
         {
           "source_file": "Sources/docs-ai/zh/compute_stack/ai_compute_stack.md",
           "source_commit": "2b3894e983a295ed0278bc625867e0c132e0e259",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "current",
           "reason": "source_file_unchanged"
         },
         {
           "source_file": "Sources/docs-ai/zh/compute_stack/ai_compute_stack/onnxruntime.md",
           "source_commit": "2b3894e983a295ed0278bc625867e0c132e0e259",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "current",
           "reason": "source_file_unchanged"
         },
         {
           "source_file": "Sources/docs-ai/zh/solutions/aicomputer_solution/index.md",
           "source_commit": "02a76423fd33bb0b45a0d2833a0153d7de8fefb8",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "current",
           "reason": "source_file_unchanged"
         }
@@ -3902,7 +3902,7 @@
       "unknown_paths": [],
       "checked_against_commit": {
         "docs-chip": "ac1d1b2c32f9aa82131684c261f76d834a5ca408",
-        "docs-ai": "f6a57407f92723ec846f78d8d54426feda1fc306"
+        "docs-ai": "904c0cbc4457e91b780fe9384373e9436613affb"
       },
       "source_freshness": [
         {
@@ -3915,7 +3915,7 @@
         {
           "source_file": "Sources/docs-ai/zh/architecture/concept.md",
           "source_commit": "2b3894e983a295ed0278bc625867e0c132e0e259",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "current",
           "reason": "source_file_unchanged"
         }
@@ -4542,14 +4542,14 @@
       ],
       "unknown_paths": [],
       "checked_against_commit": {
-        "docs-ai": "f6a57407f92723ec846f78d8d54426feda1fc306",
+        "docs-ai": "904c0cbc4457e91b780fe9384373e9436613affb",
         "docs-chip": "ac1d1b2c32f9aa82131684c261f76d834a5ca408"
       },
       "source_freshness": [
         {
           "source_file": "Sources/docs-ai/zh/compute_stack/ai_compute_stack/modelzoo.md",
           "source_commit": "2b3894e983a295ed0278bc625867e0c132e0e259",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "stale",
           "reason": "source_file_changed"
         },
@@ -5366,13 +5366,13 @@
       "stale_paths": [],
       "unknown_paths": [],
       "checked_against_commit": {
-        "docs-ai": "f6a57407f92723ec846f78d8d54426feda1fc306"
+        "docs-ai": "904c0cbc4457e91b780fe9384373e9436613affb"
       },
       "source_freshness": [
         {
           "source_file": "Sources/docs-ai/zh/architecture/concept.md",
           "source_commit": "2b3894e983a295ed0278bc625867e0c132e0e259",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "current",
           "reason": "source_file_unchanged"
         }
@@ -5421,20 +5421,20 @@
       "stale_paths": [],
       "unknown_paths": [],
       "checked_against_commit": {
-        "docs-ai": "f6a57407f92723ec846f78d8d54426feda1fc306"
+        "docs-ai": "904c0cbc4457e91b780fe9384373e9436613affb"
       },
       "source_freshness": [
         {
           "source_file": "Sources/docs-ai/zh/compute_stack/ai_compute_stack.md",
           "source_commit": "2b3894e983a295ed0278bc625867e0c132e0e259",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "current",
           "reason": "source_file_unchanged"
         },
         {
           "source_file": "Sources/docs-ai/zh/compute_stack/ai_compute_stack/onnxruntime.md",
           "source_commit": "2b3894e983a295ed0278bc625867e0c132e0e259",
-          "checked_against_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
+          "checked_against_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
           "freshness": "current",
           "reason": "source_file_unchanged"
         }
@@ -5853,8 +5853,8 @@
       "title": "AI",
       "headers": [],
       "summary": "",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/index.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/index.md"
     },
     {
       "submodule": "docs-ai",
@@ -5875,8 +5875,8 @@
         "3.3 TTS"
       ],
       "summary": "sidebar_position: 1",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/application_tools/ai-sdk.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/application_tools/ai-sdk.md"
     },
     {
       "submodule": "docs-ai",
@@ -5888,8 +5888,8 @@
         "AI SDK"
       ],
       "summary": "* Copyright 2022-2023 SPACEMIT. All rights reserved.",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/application_tools/index.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/application_tools/index.md"
     },
     {
       "submodule": "docs-ai",
@@ -5910,8 +5910,8 @@
         "POST `/api/models/download`"
       ],
       "summary": "sidebar_position: 2",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/application_tools/llmsdk.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/application_tools/llmsdk.md"
     },
     {
       "submodule": "docs-ai",
@@ -5932,8 +5932,8 @@
         "🚀 Quick Start"
       ],
       "summary": "sidebar_position: 3",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/application_tools/speechsdk.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/application_tools/speechsdk.md"
     },
     {
       "submodule": "docs-ai",
@@ -5946,8 +5946,8 @@
         "4.1.2 Architectural Practice"
       ],
       "summary": "sidebar_position: 1",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/architecture/concept.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/architecture/concept.md"
     },
     {
       "submodule": "docs-ai",
@@ -5968,8 +5968,8 @@
         "2.1.1 Implementation Parameters for A60"
       ],
       "summary": "sidebar_position: 3",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/architecture/ime_extension.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/architecture/ime_extension.md"
     },
     {
       "submodule": "docs-ai",
@@ -5979,8 +5979,8 @@
       "title": "Compute Architecture",
       "headers": [],
       "summary": "sidebar_position: 5",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/architecture/index.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/architecture/index.md"
     },
     {
       "submodule": "docs-ai",
@@ -5994,8 +5994,8 @@
         "4.2.3 Basic Usage"
       ],
       "summary": "sidebar_position: 2",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/architecture/instruction.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/architecture/instruction.md"
     },
     {
       "submodule": "docs-ai",
@@ -6012,8 +6012,8 @@
         "Examples"
       ],
       "summary": "sidebar_position: 1",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/compute_stack/ai_compute_stack.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/compute_stack/ai_compute_stack.md"
     },
     {
       "submodule": "docs-ai",
@@ -6031,8 +6031,8 @@
         "Current Support Status"
       ],
       "summary": "sidebar_position: 3",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/compute_stack/cv_library.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/compute_stack/cv_library.md"
     },
     {
       "submodule": "docs-ai",
@@ -6042,8 +6042,8 @@
       "title": "Compute Software Stack",
       "headers": [],
       "summary": "sidebar_position: 4",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/compute_stack/index.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/compute_stack/index.md"
     },
     {
       "submodule": "docs-ai",
@@ -6063,8 +6063,8 @@
         "Current Support Status"
       ],
       "summary": "sidebar_position: 4",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/compute_stack/math_library.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/compute_stack/math_library.md"
     },
     {
       "submodule": "docs-ai",
@@ -6074,8 +6074,8 @@
       "title": "AI Compute Stack List",
       "headers": [],
       "summary": "sidebar_position: 2",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/compute_stack/ai_compute_stack/index.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/compute_stack/ai_compute_stack/index.md"
     },
     {
       "submodule": "docs-ai",
@@ -6096,8 +6096,8 @@
         "3.3 Dual Inference"
       ],
       "summary": "sidebar_position: 5",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/compute_stack/ai_compute_stack/llama.cpp.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/compute_stack/ai_compute_stack/llama.cpp.md"
     },
     {
       "submodule": "docs-ai",
@@ -6118,8 +6118,8 @@
         "YOLOv8-Seg"
       ],
       "summary": "sidebar_position: 9",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/compute_stack/ai_compute_stack/modelzoo.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/compute_stack/ai_compute_stack/modelzoo.md"
     },
     {
       "submodule": "docs-ai",
@@ -6140,8 +6140,8 @@
         "`SPACEMIT_EP_DUMP_SUBGRAPHS`"
       ],
       "summary": "sidebar_position: 1",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/compute_stack/ai_compute_stack/onnxruntime.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/compute_stack/ai_compute_stack/onnxruntime.md"
     },
     {
       "submodule": "docs-ai",
@@ -6154,8 +6154,8 @@
         "Accuracy Issues"
       ],
       "summary": "sidebar_position: 3",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/compute_stack/ai_compute_stack/onnxruntime_ep_faq.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/compute_stack/ai_compute_stack/onnxruntime_ep_faq.md"
     },
     {
       "submodule": "docs-ai",
@@ -6176,8 +6176,8 @@
         "QuantizeLinear"
       ],
       "summary": "sidebar_position: 2",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/compute_stack/ai_compute_stack/onnxruntime_ep_ops.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/compute_stack/ai_compute_stack/onnxruntime_ep_ops.md"
     },
     {
       "submodule": "docs-ai",
@@ -6191,8 +6191,8 @@
         "Inference Application Integration"
       ],
       "summary": "sidebar_position: 8",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/compute_stack/ai_compute_stack/quick_start.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/compute_stack/ai_compute_stack/quick_start.md"
     },
     {
       "submodule": "docs-ai",
@@ -6213,8 +6213,8 @@
         "Development Guidelines"
       ],
       "summary": "sidebar_position: 7",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/compute_stack/ai_compute_stack/triton.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/compute_stack/ai_compute_stack/triton.md"
     },
     {
       "submodule": "docs-ai",
@@ -6224,8 +6224,8 @@
       "title": "vLLM",
       "headers": [],
       "summary": "sidebar_position: 6",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/compute_stack/ai_compute_stack/vllm.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/compute_stack/ai_compute_stack/vllm.md"
     },
     {
       "submodule": "docs-ai",
@@ -6240,8 +6240,8 @@
         "Changelog"
       ],
       "summary": "sidebar_position: 4",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/compute_stack/ai_compute_stack/xslim.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/compute_stack/ai_compute_stack/xslim.md"
     },
     {
       "submodule": "docs-ai",
@@ -6251,8 +6251,8 @@
       "title": "Introduction",
       "headers": [],
       "summary": "sidebar_position: 1",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/intro/index.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/intro/index.md"
     },
     {
       "submodule": "docs-ai",
@@ -6269,8 +6269,8 @@
         "4. Compute Architecture"
       ],
       "summary": "sidebar_position: 1",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/intro/root_overview.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/intro/root_overview.md"
     },
     {
       "submodule": "docs-ai",
@@ -6280,8 +6280,8 @@
       "title": "Solution Overview",
       "headers": [],
       "summary": "sidebar_position: 1",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/airobot_solution_list.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/airobot_solution_list.md"
     },
     {
       "submodule": "docs-ai",
@@ -6291,8 +6291,8 @@
       "title": "Solution",
       "headers": [],
       "summary": "sidebar_position: 2",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/index.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/index.md"
     },
     {
       "submodule": "docs-ai",
@@ -6313,8 +6313,8 @@
         "Environment Variables"
       ],
       "summary": "sidebar_position: 7",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/agentforce.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/agentforce.md"
     },
     {
       "submodule": "docs-ai",
@@ -6335,8 +6335,8 @@
         "Installation"
       ],
       "summary": "sidebar_position: 8",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/ailab.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/ailab.md"
     },
     {
       "submodule": "docs-ai",
@@ -6357,8 +6357,8 @@
         "GStreamer User Guide"
       ],
       "summary": "sidebar_position: 2",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/ainas.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/ainas.md"
     },
     {
       "submodule": "docs-ai",
@@ -6379,8 +6379,8 @@
         "5. Connecting to On-Device AI: Basic Trial"
       ],
       "summary": "sidebar_position: 9",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/claude.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/claude.md"
     },
     {
       "submodule": "docs-ai",
@@ -6400,8 +6400,8 @@
         "Create the `dsh` Command"
       ],
       "summary": "sidebar_position: 12",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/ds_harness.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/ds_harness.md"
     },
     {
       "submodule": "docs-ai",
@@ -6422,8 +6422,8 @@
         "2. Add Files or a Web Page"
       ],
       "summary": "sidebar_position: 5",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/file2md.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/file2md.md"
     },
     {
       "submodule": "docs-ai",
@@ -6444,8 +6444,8 @@
         "Unavailable Features"
       ],
       "summary": "sidebar_position: 11",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/hermes.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/hermes.md"
     },
     {
       "submodule": "docs-ai",
@@ -6466,8 +6466,8 @@
         "Claude Code"
       ],
       "summary": "sidebar_position: 2",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/index.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/index.md"
     },
     {
       "submodule": "docs-ai",
@@ -6488,8 +6488,8 @@
         "Method 1: Install the Bianbu DEB (Recommended)"
       ],
       "summary": "sidebar_position: 14",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/multi_stream_asr.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/multi_stream_asr.md"
     },
     {
       "submodule": "docs-ai",
@@ -6510,8 +6510,8 @@
         "Method 2: Build from Source (Developers)"
       ],
       "summary": "sidebar_position: 13",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/multi_stream_vision.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/multi_stream_vision.md"
     },
     {
       "submodule": "docs-ai",
@@ -6532,8 +6532,8 @@
         "Code Repository"
       ],
       "summary": "sidebar_position: 10",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/openclaw.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/openclaw.md"
     },
     {
       "submodule": "docs-ai",
@@ -6554,8 +6554,8 @@
         "Configure Parameters"
       ],
       "summary": "sidebar_position: 6",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/seewise.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/seewise.md"
     },
     {
       "submodule": "docs-ai",
@@ -6576,8 +6576,8 @@
         "1. Configure the `apt` Source"
       ],
       "summary": "sidebar_position: 4",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/yumeet.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/yumeet.md"
     },
     {
       "submodule": "docs-ai",
@@ -6598,8 +6598,8 @@
         "2. Download Models"
       ],
       "summary": "sidebar_position: 3",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/zenow.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/zenow.md"
     },
     {
       "submodule": "docs-ai",
@@ -6620,8 +6620,8 @@
         "2. Product Positioning"
       ],
       "summary": "title: Bianbu Agentic",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/agentic/index.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/agentic/index.md"
     },
     {
       "submodule": "docs-ai",
@@ -6637,8 +6637,8 @@
         "Upload an Existing Custom Resource"
       ],
       "summary": "sidebar_position: 6",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/agentic/user_guide/agent-hub.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/agentic/user_guide/agent-hub.md"
     },
     {
       "submodule": "docs-ai",
@@ -6659,8 +6659,8 @@
         "Rename, Pin, and Delete Conversations"
       ],
       "summary": "sidebar_position: 2",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/agentic/user_guide/chat.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/agentic/user_guide/chat.md"
     },
     {
       "submodule": "docs-ai",
@@ -6673,8 +6673,8 @@
         "Related Guides"
       ],
       "summary": "sidebar_position: 11",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/agentic/user_guide/faq.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/agentic/user_guide/faq.md"
     },
     {
       "submodule": "docs-ai",
@@ -6693,8 +6693,8 @@
         "Read Knowledge Base References"
       ],
       "summary": "sidebar_position: 5",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/agentic/user_guide/files.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/agentic/user_guide/files.md"
     },
     {
       "submodule": "docs-ai",
@@ -6715,8 +6715,8 @@
         "8. Quick Chat"
       ],
       "summary": "title: BiBit User Guide",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/agentic/user_guide/index.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/agentic/user_guide/index.md"
     },
     {
       "submodule": "docs-ai",
@@ -6737,8 +6737,8 @@
         "3.3 Web Searches and Complex Tasks"
       ],
       "summary": "sidebar_position: 4",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/agentic/user_guide/intent.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/agentic/user_guide/intent.md"
     },
     {
       "submodule": "docs-ai",
@@ -6752,8 +6752,8 @@
         "View and Adjust Settings"
       ],
       "summary": "sidebar_position: 7",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/agentic/user_guide/memory.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/agentic/user_guide/memory.md"
     },
     {
       "submodule": "docs-ai",
@@ -6769,8 +6769,8 @@
         "Pin the Window"
       ],
       "summary": "sidebar_position: 3",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/agentic/user_guide/quick-chat.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/agentic/user_guide/quick-chat.md"
     },
     {
       "submodule": "docs-ai",
@@ -6787,8 +6787,8 @@
         "What to Do Next"
       ],
       "summary": "sidebar_position: 1",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/agentic/user_guide/quickstart.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/agentic/user_guide/quickstart.md"
     },
     {
       "submodule": "docs-ai",
@@ -6807,8 +6807,8 @@
         "Shortcut Reference"
       ],
       "summary": "sidebar_position: 8",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/agentic/user_guide/settings.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/agentic/user_guide/settings.md"
     },
     {
       "submodule": "docs-ai",
@@ -6829,8 +6829,8 @@
         "10. Extensions Requiring Networking or Additional Execution Environments"
       ],
       "summary": "sidebar_position: 9",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/agentic/user_guide/tools.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/agentic/user_guide/tools.md"
     },
     {
       "submodule": "docs-ai",
@@ -6846,8 +6846,8 @@
         "Security Policies Are Managed Separately"
       ],
       "summary": "sidebar_position: 1",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/agentic/user_guide/runtime/experts.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/agentic/user_guide/runtime/experts.md"
     },
     {
       "submodule": "docs-ai",
@@ -6862,8 +6862,8 @@
         "Related Pages"
       ],
       "summary": "title: Runtime Management and Monitoring",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/agentic/user_guide/runtime/index.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/agentic/user_guide/runtime/index.md"
     },
     {
       "submodule": "docs-ai",
@@ -6879,8 +6879,8 @@
         "Notes"
       ],
       "summary": "sidebar_position: 6",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/agentic/user_guide/runtime/mcp.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/agentic/user_guide/runtime/mcp.md"
     },
     {
       "submodule": "docs-ai",
@@ -6894,8 +6894,8 @@
         "Note"
       ],
       "summary": "sidebar_position: 3",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/agentic/user_guide/runtime/models.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/agentic/user_guide/runtime/models.md"
     },
     {
       "submodule": "docs-ai",
@@ -6910,8 +6910,8 @@
         "Missing Pages or Empty Data"
       ],
       "summary": "sidebar_position: 9",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/agentic/user_guide/runtime/monitoring.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/agentic/user_guide/runtime/monitoring.md"
     },
     {
       "submodule": "docs-ai",
@@ -6927,8 +6927,8 @@
         "Notes"
       ],
       "summary": "sidebar_position: 7",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/agentic/user_guide/runtime/plugins.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/agentic/user_guide/runtime/plugins.md"
     },
     {
       "submodule": "docs-ai",
@@ -6944,8 +6944,8 @@
         "Notes"
       ],
       "summary": "sidebar_position: 2",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/agentic/user_guide/runtime/providers.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/agentic/user_guide/runtime/providers.md"
     },
     {
       "submodule": "docs-ai",
@@ -6964,8 +6964,8 @@
         "Before Changing Security Policies"
       ],
       "summary": "sidebar_position: 8",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/agentic/user_guide/runtime/security.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/agentic/user_guide/runtime/security.md"
     },
     {
       "submodule": "docs-ai",
@@ -6980,8 +6980,8 @@
         "Difference from Temporary Skills"
       ],
       "summary": "sidebar_position: 5",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/agentic/user_guide/runtime/skills.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/agentic/user_guide/runtime/skills.md"
     },
     {
       "submodule": "docs-ai",
@@ -6996,8 +6996,8 @@
         "Difference from the Local Tool List"
       ],
       "summary": "sidebar_position: 4",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/en/solutions/aicomputer_solution/agentic/user_guide/runtime/tools.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/en/solutions/aicomputer_solution/agentic/user_guide/runtime/tools.md"
     },
     {
       "submodule": "docs-ai",
@@ -7007,8 +7007,8 @@
       "title": "AI",
       "headers": [],
       "summary": "",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/index.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/index.md"
     },
     {
       "submodule": "docs-ai",
@@ -7029,8 +7029,8 @@
         "3.3 TTS"
       ],
       "summary": "sidebar_position: 2",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/application_tools/ai-sdk.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/application_tools/ai-sdk.md"
     },
     {
       "submodule": "docs-ai",
@@ -7043,8 +7043,8 @@
         "AI SDK"
       ],
       "summary": "* Copyright 2022-2023 SPACEMIT. All rights reserved.",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/application_tools/index.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/application_tools/index.md"
     },
     {
       "submodule": "docs-ai",
@@ -7059,8 +7059,8 @@
         "EP · 8 线程"
       ],
       "summary": "* Copyright 2022-2023 SPACEMIT. All rights reserved.",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/application_tools/ai-infra/index.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/application_tools/ai-infra/index.md"
     },
     {
       "submodule": "docs-ai",
@@ -7073,8 +7073,8 @@
         "4.1.2 架构实践"
       ],
       "summary": "sidebar_position: 1",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/architecture/concept.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/architecture/concept.md"
     },
     {
       "submodule": "docs-ai",
@@ -7095,8 +7095,8 @@
         "2.1.1 A60 采用的实现参数"
       ],
       "summary": "sidebar_position: 3",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/architecture/ime_extension.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/architecture/ime_extension.md"
     },
     {
       "submodule": "docs-ai",
@@ -7106,8 +7106,8 @@
       "title": "计算架构",
       "headers": [],
       "summary": "sidebar_position: 5",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/architecture/index.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/architecture/index.md"
     },
     {
       "submodule": "docs-ai",
@@ -7121,8 +7121,8 @@
         "4.2.3 简单使用"
       ],
       "summary": "sidebar_position: 2",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/architecture/instruction.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/architecture/instruction.md"
     },
     {
       "submodule": "docs-ai",
@@ -7139,8 +7139,8 @@
         "示例"
       ],
       "summary": "sidebar_position: 1",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/compute_stack/ai_compute_stack.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/compute_stack/ai_compute_stack.md"
     },
     {
       "submodule": "docs-ai",
@@ -7158,8 +7158,8 @@
         "当前支持状态"
       ],
       "summary": "sidebar_position: 3",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/compute_stack/cv_library.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/compute_stack/cv_library.md"
     },
     {
       "submodule": "docs-ai",
@@ -7169,8 +7169,8 @@
       "title": "计算软件栈",
       "headers": [],
       "summary": "sidebar_position: 4",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/compute_stack/index.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/compute_stack/index.md"
     },
     {
       "submodule": "docs-ai",
@@ -7190,8 +7190,8 @@
         "当前支持状态"
       ],
       "summary": "sidebar_position: 4",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/compute_stack/math_library.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/compute_stack/math_library.md"
     },
     {
       "submodule": "docs-ai",
@@ -7201,8 +7201,8 @@
       "title": "AI 计算软件栈列表",
       "headers": [],
       "summary": "sidebar_position: 2",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/compute_stack/ai_compute_stack/index.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/compute_stack/ai_compute_stack/index.md"
     },
     {
       "submodule": "docs-ai",
@@ -7223,8 +7223,8 @@
         "3.3. 双路推理"
       ],
       "summary": "sidebar_position: 5",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/compute_stack/ai_compute_stack/llama.cpp.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/compute_stack/ai_compute_stack/llama.cpp.md"
     },
     {
       "submodule": "docs-ai",
@@ -7245,8 +7245,8 @@
         "yolov8-seg"
       ],
       "summary": "sidebar_position: 9",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/compute_stack/ai_compute_stack/modelzoo.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/compute_stack/ai_compute_stack/modelzoo.md"
     },
     {
       "submodule": "docs-ai",
@@ -7266,8 +7266,8 @@
         "[FAQ](./onnxruntime_ep_faq.md)"
       ],
       "summary": "sidebar_position: 1",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/compute_stack/ai_compute_stack/onnxruntime.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/compute_stack/ai_compute_stack/onnxruntime.md"
     },
     {
       "submodule": "docs-ai",
@@ -7280,8 +7280,8 @@
         "精度问题"
       ],
       "summary": "sidebar_position: 3",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/compute_stack/ai_compute_stack/onnxruntime_ep_faq.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/compute_stack/ai_compute_stack/onnxruntime_ep_faq.md"
     },
     {
       "submodule": "docs-ai",
@@ -7302,8 +7302,8 @@
         "**QuantizeLinear**"
       ],
       "summary": "sidebar_position: 2",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/compute_stack/ai_compute_stack/onnxruntime_ep_ops.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/compute_stack/ai_compute_stack/onnxruntime_ep_ops.md"
     },
     {
       "submodule": "docs-ai",
@@ -7317,8 +7317,8 @@
         "推理应用集成"
       ],
       "summary": "sidebar_position: 8",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/compute_stack/ai_compute_stack/quick_start.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/compute_stack/ai_compute_stack/quick_start.md"
     },
     {
       "submodule": "docs-ai",
@@ -7339,8 +7339,8 @@
         "开发建议"
       ],
       "summary": "sidebar_position: 7",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/compute_stack/ai_compute_stack/triton.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/compute_stack/ai_compute_stack/triton.md"
     },
     {
       "submodule": "docs-ai",
@@ -7350,8 +7350,8 @@
       "title": "vLLM",
       "headers": [],
       "summary": "sidebar_position: 6",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/compute_stack/ai_compute_stack/vllm.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/compute_stack/ai_compute_stack/vllm.md"
     },
     {
       "submodule": "docs-ai",
@@ -7366,8 +7366,8 @@
         "ChangeLog"
       ],
       "summary": "sidebar_position: 4",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/compute_stack/ai_compute_stack/xslim.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/compute_stack/ai_compute_stack/xslim.md"
     },
     {
       "submodule": "docs-ai",
@@ -7377,8 +7377,8 @@
       "title": "简介",
       "headers": [],
       "summary": "sidebar_position: 1",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/intro/index.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/intro/index.md"
     },
     {
       "submodule": "docs-ai",
@@ -7395,8 +7395,8 @@
         "第四章 计算架构"
       ],
       "summary": "* Copyright 2022-2023 SPACEMIT. All rights reserved.",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/intro/root_overview.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/intro/root_overview.md"
     },
     {
       "submodule": "docs-ai",
@@ -7406,8 +7406,8 @@
       "title": "解决方案汇总",
       "headers": [],
       "summary": "sidebar_position: 1",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/airobot_solution_list.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/airobot_solution_list.md"
     },
     {
       "submodule": "docs-ai",
@@ -7417,8 +7417,8 @@
       "title": "解决方案",
       "headers": [],
       "summary": "sidebar_position: 2",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/index.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/index.md"
     },
     {
       "submodule": "docs-ai",
@@ -7439,8 +7439,8 @@
         "环境变量"
       ],
       "summary": "* Copyright 2022-2023 SPACEMIT. All rights reserved.",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/agentforce.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/agentforce.md"
     },
     {
       "submodule": "docs-ai",
@@ -7461,8 +7461,8 @@
         "安装步骤"
       ],
       "summary": "sidebar_position: 8",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/ailab.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/ailab.md"
     },
     {
       "submodule": "docs-ai",
@@ -7483,8 +7483,8 @@
         "Gstreamer用户使用指南"
       ],
       "summary": "sidebar_position: 2",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/ainas.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/ainas.md"
     },
     {
       "submodule": "docs-ai",
@@ -7505,8 +7505,8 @@
         "5. 对接端侧AI(简单尝试，无需关注)"
       ],
       "summary": "* Copyright 2022-2023 SPACEMIT. All rights reserved.",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/claude.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/claude.md"
     },
     {
       "submodule": "docs-ai",
@@ -7526,8 +7526,8 @@
         "创建`dsh` 命令"
       ],
       "summary": "sidebar_position: 12",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/ds_harness.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/ds_harness.md"
     },
     {
       "submodule": "docs-ai",
@@ -7548,8 +7548,8 @@
         "2. 添加文件或网页"
       ],
       "summary": "sidebar_position: 5",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/file2md.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/file2md.md"
     },
     {
       "submodule": "docs-ai",
@@ -7570,8 +7570,8 @@
         "不可用功能"
       ],
       "summary": "* Copyright 2022-2023 SPACEMIT. All rights reserved.",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/hermes.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/hermes.md"
     },
     {
       "submodule": "docs-ai",
@@ -7592,8 +7592,8 @@
         "Claude Code(云端算力)"
       ],
       "summary": "* Copyright 2022-2023 SPACEMIT. All rights reserved.",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/index.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/index.md"
     },
     {
       "submodule": "docs-ai",
@@ -7614,8 +7614,8 @@
         "方式一：安装 Bianbu DEB（推荐）"
       ],
       "summary": "sidebar_position: 14",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/multi_stream_asr.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/multi_stream_asr.md"
     },
     {
       "submodule": "docs-ai",
@@ -7636,8 +7636,8 @@
         "方式二：源码安装（开发者）"
       ],
       "summary": "sidebar_position: 13",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/multi_stream_vision.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/multi_stream_vision.md"
     },
     {
       "submodule": "docs-ai",
@@ -7658,8 +7658,8 @@
         "代码仓库"
       ],
       "summary": "sidebar_position: 10",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/openclaw.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/openclaw.md"
     },
     {
       "submodule": "docs-ai",
@@ -7680,8 +7680,8 @@
         "参数配置"
       ],
       "summary": "* Copyright 2022-2023 SPACEMIT. All rights reserved.",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/seewise.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/seewise.md"
     },
     {
       "submodule": "docs-ai",
@@ -7702,8 +7702,8 @@
         "2. 下载源码包"
       ],
       "summary": "sidebar_position: 4",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/yumeet.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/yumeet.md"
     },
     {
       "submodule": "docs-ai",
@@ -7724,8 +7724,8 @@
         "2. 下载模型"
       ],
       "summary": "sidebar_position: 3",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/zenow.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/zenow.md"
     },
     {
       "submodule": "docs-ai",
@@ -7746,8 +7746,8 @@
         "2. 产品定位"
       ],
       "summary": "title: Bianbu Agentic",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/agentic/index.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/agentic/index.md"
     },
     {
       "submodule": "docs-ai",
@@ -7763,8 +7763,8 @@
         "上传已有自定义资源"
       ],
       "summary": "sidebar_position: 6",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/agentic/user_guide/agent-hub.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/agentic/user_guide/agent-hub.md"
     },
     {
       "submodule": "docs-ai",
@@ -7785,8 +7785,8 @@
         "重命名、置顶与删除会话"
       ],
       "summary": "sidebar_position: 2",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/agentic/user_guide/chat.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/agentic/user_guide/chat.md"
     },
     {
       "submodule": "docs-ai",
@@ -7799,8 +7799,8 @@
         "相关操作指南"
       ],
       "summary": "sidebar_position: 11",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/agentic/user_guide/faq.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/agentic/user_guide/faq.md"
     },
     {
       "submodule": "docs-ai",
@@ -7819,8 +7819,8 @@
         "阅读知识库参考资料"
       ],
       "summary": "sidebar_position: 5",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/agentic/user_guide/files.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/agentic/user_guide/files.md"
     },
     {
       "submodule": "docs-ai",
@@ -7841,8 +7841,8 @@
         "8. 使用快速对话"
       ],
       "summary": "title: BiBit 用户指南",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/agentic/user_guide/index.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/agentic/user_guide/index.md"
     },
     {
       "submodule": "docs-ai",
@@ -7863,8 +7863,8 @@
         "3.3 网上搜索和复杂任务"
       ],
       "summary": "sidebar_position: 4",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/agentic/user_guide/intent.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/agentic/user_guide/intent.md"
     },
     {
       "submodule": "docs-ai",
@@ -7878,8 +7878,8 @@
         "查看和调整设置"
       ],
       "summary": "sidebar_position: 7",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/agentic/user_guide/memory.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/agentic/user_guide/memory.md"
     },
     {
       "submodule": "docs-ai",
@@ -7895,8 +7895,8 @@
         "置顶窗口"
       ],
       "summary": "sidebar_position: 3",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/agentic/user_guide/quick-chat.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/agentic/user_guide/quick-chat.md"
     },
     {
       "submodule": "docs-ai",
@@ -7913,8 +7913,8 @@
         "接下来可以做什么"
       ],
       "summary": "sidebar_position: 1",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/agentic/user_guide/quickstart.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/agentic/user_guide/quickstart.md"
     },
     {
       "submodule": "docs-ai",
@@ -7933,8 +7933,8 @@
         "常用快捷键速查"
       ],
       "summary": "sidebar_position: 8",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/agentic/user_guide/settings.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/agentic/user_guide/settings.md"
     },
     {
       "submodule": "docs-ai",
@@ -7955,8 +7955,8 @@
         "10. 需要联网或额外执行环境的扩展"
       ],
       "summary": "sidebar_position: 9",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/agentic/user_guide/tools.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/agentic/user_guide/tools.md"
     },
     {
       "submodule": "docs-ai",
@@ -7972,8 +7972,8 @@
         "安全策略不在专家页修改"
       ],
       "summary": "sidebar_position: 1",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/experts.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/experts.md"
     },
     {
       "submodule": "docs-ai",
@@ -7988,8 +7988,8 @@
         "相关文档"
       ],
       "summary": "title: Runtime 管理与监控",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/index.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/index.md"
     },
     {
       "submodule": "docs-ai",
@@ -8005,8 +8005,8 @@
         "注意事项"
       ],
       "summary": "sidebar_position: 6",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/mcp.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/mcp.md"
     },
     {
       "submodule": "docs-ai",
@@ -8020,8 +8020,8 @@
         "注意"
       ],
       "summary": "sidebar_position: 3",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/models.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/models.md"
     },
     {
       "submodule": "docs-ai",
@@ -8036,8 +8036,8 @@
         "看不到监控页面或数据为空"
       ],
       "summary": "sidebar_position: 9",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/monitoring.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/monitoring.md"
     },
     {
       "submodule": "docs-ai",
@@ -8053,8 +8053,8 @@
         "注意事项"
       ],
       "summary": "sidebar_position: 7",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/plugins.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/plugins.md"
     },
     {
       "submodule": "docs-ai",
@@ -8070,8 +8070,8 @@
         "注意事项"
       ],
       "summary": "sidebar_position: 2",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/providers.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/providers.md"
     },
     {
       "submodule": "docs-ai",
@@ -8090,8 +8090,8 @@
         "修改安全策略前"
       ],
       "summary": "sidebar_position: 8",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/security.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/security.md"
     },
     {
       "submodule": "docs-ai",
@@ -8106,8 +8106,8 @@
         "与临时技能的区别"
       ],
       "summary": "sidebar_position: 5",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/skills.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/skills.md"
     },
     {
       "submodule": "docs-ai",
@@ -8122,8 +8122,8 @@
         "与本地工具列表的区别"
       ],
       "summary": "sidebar_position: 4",
-      "source_commit": "f6a57407f92723ec846f78d8d54426feda1fc306",
-      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/f6a57407f92723ec846f78d8d54426feda1fc306/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/tools.md"
+      "source_commit": "904c0cbc4457e91b780fe9384373e9436613affb",
+      "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ai/904c0cbc4457e91b780fe9384373e9436613affb/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/tools.md"
     },
     {
       "submodule": "docs-buildroot",
@@ -29172,19 +29172,19 @@
       "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ros/c11c1b35f8a0a91777e002156295071774878984/zh/k3/07-%E7%89%88%E6%9C%AC%E8%AF%B4%E6%98%8E/index.md"
     }
   ],
-  "content_sha256": "5e9c99f217bc69f9b70dc46a44fe4fab5a33876d4da15a797150105e4e0248fe",
+  "content_sha256": "ed5a62b92138f251b1d5422a1cbec03001803f67640ea46381e3fc1bb58ee62e",
   "build_meta": {
-    "wiki_commit": "662013c703ed82ebaa3be96c60775543ac6fd562",
+    "wiki_commit": "9e0385eef97249bda34a1c4a44512ca64e580c23",
     "wiki_worktree_dirty": true,
-    "generated_at": "2026-12-19T04:53:49+00:00",
+    "generated_at": "2026-12-20T04:43:04+00:00",
     "sources_commits": {
       "docs-chip": "ac1d1b2c32f9aa82131684c261f76d834a5ca408",
       "docs-buildroot": "b1645ed2b96f4c148e797421ab2d4d45297f915c",
       "docs-product": "f14d52197e7d24ee70efa02890e2387eda196463",
-      "docs-ai": "f6a57407f92723ec846f78d8d54426feda1fc306",
+      "docs-ai": "904c0cbc4457e91b780fe9384373e9436613affb",
       "docs-ros": "c11c1b35f8a0a91777e002156295071774878984"
     },
-    "content_sha256": "5e9c99f217bc69f9b70dc46a44fe4fab5a33876d4da15a797150105e4e0248fe",
+    "content_sha256": "ed5a62b92138f251b1d5422a1cbec03001803f67640ea46381e3fc1bb58ee62e",
     "counts": {
       "total_nodes": 73,
       "developer_journeys": 7,
