@@ -7,14 +7,14 @@ verification_status: unverified
 external_use: false
 source_file: "Sources/docs-chip/zh/key_stone/k3/k3_docs/k3_ds.md"
 source_origin: "https://github.com/spacemit-com/docs-chip"
-source_commit: "1ea15a766287024a5bb7b548850826e3525a80dc"
+source_commit: "ac1d1b2c32f9aa82131684c261f76d834a5ca408"
 source_section: "5.2.2 封装参数；5.3 热特性"
 source_resolution: partial
 thermal_source_resolution: unresolved
-source_checked_at: 2026-10-13
-source_note: "温度范围和带散热盖热阻已定位；原 θJC/θJB/θJA、PL1/PL2 与时间窗口缺少对应来源和测量条件，不能作为已验证设计输入。"
+source_checked_at: 2026-12-23
+source_note: "2026-12-23 核对 k3_ds V1.12（仅主频调整）仍保留温度范围和带散热盖热阻；原 θJC/θJB/θJA、PL1/PL2 与时间窗口缺少对应来源和测量条件，不能作为已验证设计输入。"
 created: 2026-06-29
-updated: 2026-10-13
+updated: 2026-12-23
 aliases: ["K3热阻、功耗与结温参数", "K3 Thermal and Temperature Specs", "k3_thermal_specs"]
 domain: chip_product_specs
 target_audience: [热设计工程师, 系统工程师]

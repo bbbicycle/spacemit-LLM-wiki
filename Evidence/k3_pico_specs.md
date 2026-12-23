@@ -7,15 +7,15 @@ verification_status: unverified
 external_use: false
 source_file: "Sources/docs-product/zh/k3_series/k3_pico/root_overview.md"
 source_origin: "https://github.com/spacemit-com/docs-product"
-source_commit: "d250867773595a6cc9d72136222314c43cd60a70"
-source_section: "产品规格；电源与系统支持"
+source_commit: "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a"
+source_section: "产品规格；电源与系统支持（含可靠性/工作温度）"
 source_resolution: resolved
-source_checked_at: 2026-12-05
-source_note: "已同步 docs-product（d2508677）移除 Bianbu 3.0 版本号绑定及 K3 硬件 FAQ Q21 的 20V PD USB Hub 烧录要求；具体配置和接口复用仍需逐项复核。"
+source_checked_at: 2026-12-23
+source_note: "2026-12-23 同步 docs-product（92a9fd66）K3 Pico 简介：工作温度改为消费级 -20~40℃（工业级后续发布）；保留 d2508677 移除 Bianbu 3.0 绑定及 20V PD USB Hub 烧录要求。"
 source_related_file: ["Sources/docs-product/zh/k3_series/k3_pico/pico_hw_resources.md", "Sources/docs-chip/zh/key_stone/k3/k3_hw/k3_hw_faq.md"]
-source_related_commit: ["d250867773595a6cc9d72136222314c43cd60a70", "4879ed5dfb5415212099dd898906cd893b3fa286"]
+source_related_commit: ["92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a", "4879ed5dfb5415212099dd898906cd893b3fa286"]
 created: 2026-06-30
-updated: 2026-12-05
+updated: 2026-12-23
 aliases: ["K3 Pico板级核心参数", "K3 Pico Board Hardware Specs", "k3_pico_specs"]
 domain: chip_product_specs
 target_audience: [硬件工程师, 产品架构师]
@@ -45,4 +45,4 @@ target_audience: [硬件工程师, 产品架构师]
 | **操作系统支持** | 预装 Bianbu | 支持 Ubuntu 26.04、OpenHarmony 6.0、OpenKylin、Deepin、Fedora 等 |
 | **管理系统** | 板载 EC (Embedded Controller) | 负责电源管理、智能风扇散热策略、RTC 时钟管理及状态监控 |
 | **机械尺寸** | 100 mm × 86 mm | 2.5寸 Pico-ITX Plus 紧凑规格 |
-| **可靠性** | 接触防护 ±4kV，空气防护 ±8kV（单板） | 整机形态下接触防护提升至 ±6kV，空气 ±12kV |
+| **可靠性 / 温度** | 接触防护 ±4kV，空气防护 ±8kV（单板）；工作温度 **-20℃～40℃（消费级）** | 整机形态下接触防护提升至 ±6kV，空气 ±12kV；工业级版本请咨询业务，后续发布 |

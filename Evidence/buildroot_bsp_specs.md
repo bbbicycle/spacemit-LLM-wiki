@@ -9,12 +9,12 @@ source_origin: "https://github.com/spacemit-com/docs-buildroot"
 source_commit: "6d4c2a65989f0b61819bebfbc85f77d72732745e"
 source_section: "版本分支；目录结构；交叉编译"
 source_resolution: partial
-source_checked_at: 2026-10-13
-source_note: "K1 SDK 目录与构建入口已定位；组件职责及完整版本矩阵尚未逐项核验。"
-source_related_file: ["Sources/docs-buildroot/zh/k3_buildroot/source.md"]
-source_related_commit: ["6d4c2a65989f0b61819bebfbc85f77d72732745e"]
+source_checked_at: 2026-12-23
+source_note: "2026-10-13 定位 K1/K3 SDK 目录与构建入口；2026-12-23 同步 K3 source.md 新增的 bsp-src/optee_os 与 buildroot-ext/package/secure-firmware 说明，并关联 Buildroot v1.0.11 发布说明。"
+source_related_file: ["Sources/docs-buildroot/zh/k3_buildroot/source.md", "Sources/docs-buildroot/zh/k3_buildroot/release_notes/bl-v1.0.y.md"]
+source_related_commit: ["ca24811704b0d97012a7f8250807aff6b8157352", "ca24811704b0d97012a7f8250807aff6b8157352"]
 created: 2026-08-10
-updated: "2026-10-20"
+updated: "2026-12-23"
 aliases: [buildroot_bsp_specs, Buildroot SDK Specs, Buildroot Manifest Specs]
 domain: bsp_kernel_drivers
 target_audience: [BSP 工程师, 系统构建工程师]

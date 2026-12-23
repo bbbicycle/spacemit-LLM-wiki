@@ -3,7 +3,7 @@ type: knowledge_atom
 title: "K3 Pico-ITX 板级硬件设计与调试专题档案"
 status: "needs_review"
 created: 2026-06-30
-updated: "2026-12-05"
+updated: "2026-12-23"
 aliases: ["K3 Pico 板级硬件设计专题", "K3 Pico Board Hardware Design Topic", "k3_pico_hw_design", "K3 Pico产品特点", "K3 Pico单板计算机", "k3_pico_profile"]
 domain: hardware_schematic_design
 target_audience: [硬件电路工程师, 系统工程师, 产品经理]
@@ -12,11 +12,11 @@ source_commit: "15254b1cfe339c1863d8edf8137a337681fb2780"
 source_locator: "K3 Hardware Design Resources；Pin Configuration；Pin List and Pin Multiplexing；Pin Map；Timing Configuration"
 source_resolution: "partial"
 verification_status: "unverified"
-source_checked_at: "2026-12-05"
-source_note: "2026-12-05 同步 docs-product（d2508677）中的 Pico 用户指南 V1.4（移除 Bianbu 3.0 绑定）、硬件资源 V11 原理图/PCB 与新 BOM，以及 docs-chip k3_hw_faq Q21（20V PD USB Hub 烧录供电要求）；k3_hw_resources 保留既有基线。"
+source_checked_at: "2026-12-23"
+source_note: "2026-12-23 同步 docs-product@92a9fd66：K3 Pico 简介工作温度改为消费级 -20℃～40℃（工业级后续发布）；保留 d2508677 的 Pico 用户指南 V1.4、硬件资源 V11 与 docs-chip FAQ Q21 基线。"
 source_origin: "https://github.com/spacemit-com/docs-chip"
 source_related_file: ["Sources/docs-product/zh/k3_series/k3_pico/pico_user_guide.md", "Sources/docs-product/zh/k3_series/k3_pico/root_overview.md", "Sources/docs-chip/zh/key_stone/k1/k1_docs/root_overview.md", "Sources/docs-chip/zh/key_stone/k3/k3_docs/root_overview.md", "Sources/docs-product/zh/k3_series/k3_pico/pico_hw_resources.md", "Sources/docs-chip/zh/key_stone/k3/k3_hw/k3_hw_faq.md"]
-source_related_commit: ["d250867773595a6cc9d72136222314c43cd60a70", "d250867773595a6cc9d72136222314c43cd60a70", "1ea15a766287024a5bb7b548850826e3525a80dc", "1ea15a766287024a5bb7b548850826e3525a80dc", "d250867773595a6cc9d72136222314c43cd60a70", "4879ed5dfb5415212099dd898906cd893b3fa286"]
+source_related_commit: ["92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a", "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a", "1ea15a766287024a5bb7b548850826e3525a80dc", "ac1d1b2c32f9aa82131684c261f76d834a5ca408", "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a", "4879ed5dfb5415212099dd898906cd893b3fa286"]
 ---
 # K3 Pico-ITX 板级硬件设计与产品特点专题档案
 
@@ -31,6 +31,9 @@ source_related_commit: ["d250867773595a6cc9d72136222314c43cd60a70", "d2508677735
 
 ### 0.1 一句话产品定位
 > **K3 Pico-ITX** 是一款专为**具身机器人与边缘工业智算**打造的旗舰级迷你 AI 单板计算机（SBC），在 2.5 寸硬盘大小内融合了 60 TOPS AI 算力、统一内存架构与万兆光纤网络，支持全功能 Type-C 单线点亮。
+
+> [!NOTE]
+> **温度边界（root_overview，2026-12）**：官方工作温度为消费级 **-20℃～40℃**；工业级版本标注为“请咨询业务，后续发布”，不要按旧版更宽温度范围作工业承诺。
 
 ### 0.2 四大杀手级核心特点
 1. **全功能 Type-C 单线点亮 (Single-Cable Deployment)**：

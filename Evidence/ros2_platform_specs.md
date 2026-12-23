@@ -11,11 +11,11 @@ source_section: "ROS 2：平台支持列表；使用说明；Ubuntu 26.04 与 LX
 source_resolution: partial
 metric_source_resolution: unresolved
 source_checked_at: 2026-12-05
-source_note: "已定位官方 K1/K3 Humble、Jazzy 支持矩阵与安装指南（含 K3 Ubuntu 26.04 resolute-porting 与 K1 bianbu-desktop-lite Qt5 pinning），Lyrical 仅为 K3 规划支持；默认 DDS、micro-ROS 速率和 CPU/RAM/延迟实测出处仍未定位。"
+source_note: "2026-12-23 同步 K3 目标检测文档的 K3/K1 适用边界与素材路径更新；2026-12-05 定位的 K1/K3 Humble、Jazzy 支持矩阵及 K3 Ubuntu 26.04 / K1 Qt5 pinning 基线保留，Lyrical 仅为 K3 规划支持；默认 DDS、micro-ROS 速率和 CPU/RAM/延迟实测出处仍未定位。"
 source_related_file: ["Sources/docs-ros/zh/k3/06-系统与平台/6.6-ROS2/6.6.1-ROS2-INSTALL.md", "Sources/docs-ros/zh/k1/06_Robot_development/6.1_OS_Preparation/6.1.2_ROS2_Installation.md", "Sources/docs-ros/zh/k3/04-AI与算法/4.2-视觉/4.2.1-目标检测.md"]
-source_related_commit: ["b1e5800f7c23eb55da7fe192a84955cfb43076ae", "b1e5800f7c23eb55da7fe192a84955cfb43076ae", "122e396428947c89c2c475b24942062eb1ad2eee"]
+source_related_commit: ["b1e5800f7c23eb55da7fe192a84955cfb43076ae", "b1e5800f7c23eb55da7fe192a84955cfb43076ae", "ef907f2053b1d55757c82d573e84a41dcea12f0c"]
 created: 2026-08-10
-updated: "2026-12-05"
+updated: "2026-12-23"
 aliases: [ros2_platform_specs, ROS 2 Platform Specs, SpacemiT ROS2 Specs]
 domain: edge_ai_robotics
 target_audience: [机器人工程师, ROS 2 开发者]

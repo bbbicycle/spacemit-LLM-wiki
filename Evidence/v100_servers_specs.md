@@ -8,15 +8,14 @@ verified_at: "2026-12-05"
 external_use: false
 source_file: "Sources/docs-product/zh/v100_series/index.md"
 source_origin: "https://github.com/spacemit-com/docs-product"
-source_commit: "d250867773595a6cc9d72136222314c43cd60a70"
-source_related_file: ["Sources/docs-product/zh/v100_series/v100_c2201/root_overview.md", "Sources/docs-product/zh/v100_series/v100_s5236/root_overview.md", "Sources/docs-product/zh/v100_series/v100_g5201/root_overview.md"]
-source_related_commit: ["d250867773595a6cc9d72136222314c43cd60a70", "d250867773595a6cc9d72136222314c43cd60a70", "d250867773595a6cc9d72136222314c43cd60a70"]
-source_section: "产品规格；特性；概述"
+source_commit: "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a"
+source_related_file: ["Sources/docs-product/zh/v100_series/v100_c2201/root_overview.md", "Sources/docs-product/zh/v100_series/v100_s5236/root_overview.md", "Sources/docs-product/zh/v100_series/v100_g5201/root_overview.md", "Sources/docs-product/zh/v100_series/v100_c2201/white_paper.md", "Sources/docs-product/zh/v100_series/v100_s5236/white_paper.md", "Sources/docs-product/zh/v100_series/v100_g5201/white_paper.md"]
+source_related_commit: ["92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a", "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a", "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a", "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a", "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a", "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a"]
+source_section: "产品规格；特性；概述；白皮书"
 source_resolution: resolved
-source_checked_at: 2026-12-05
-source_note: "已严格对照 docs-product 官方 C2201、S5236、G5201 产品简介（d2508677）逐项核对，同步 S5236 后置 2×2.5 英寸 NVMe 系统盘、G5201 重量 70~90kg 及 C2201 网络描述更新。"
-created: 2026-10-21
-updated: 2026-12-05
+source_checked_at: 2026-12-23
+source_note: "2026-12-23 同步 docs-product@92a9fd66 新增的 C2201/G5201/S5236 整机白皮书引用；产品规格表沿用 d2508677 已逐项核对数据。"
+updated: 2026-12-23
 aliases: ["V100服务器规格对比表", "C2201_S5236_G5201规格参数", "v100_servers_specs", "V100系列整机规格", "V100 Server Specs"]
 domain: chip_product_specs
 target_audience: [系统架构师, 数据中心运维工程师, 服务器硬件工程师, 解决方案架构师]
@@ -46,3 +45,5 @@ target_audience: [系统架构师, 数据中心运维工程师, 服务器硬件�
 | **整机重量与噪声** | 重量：**≤ 35 kg**；噪声：**< 55 dB** | 重量：**55 kg**；噪声：**< 55 dB** | 重量：**70 ~ 90 kg**；噪声：**< 55 dB** |
 | **环境温湿度** | 工作：0℃～40℃，35%～80% 湿度<br>存储：-40℃～55℃，20%～93% 湿度 | 工作：0℃～40℃，35%～80% 湿度<br>存储：-40℃～55℃，20%～93% 湿度 | 工作：0℃～40℃，35%～80% 湿度<br>存储：-40℃～55℃，20%～93% 湿度 |
 | **机箱物理尺寸** | **820 × 447.4 × 87.8 mm**（深×宽×高，2U） | **820 × 447.4 × 176.9 mm**（深×宽×高，4U） | **895 × 447.4 × 176.8 mm**（深×宽×高，4U） |
+
+配套白皮书（docs-product@92a9fd66）：[C2201 整机白皮书](../Sources/docs-product/zh/v100_series/v100_c2201/white_paper.md) · [S5236 整机白皮书](../Sources/docs-product/zh/v100_series/v100_s5236/white_paper.md) · [G5201 整机白皮书](../Sources/docs-product/zh/v100_series/v100_g5201/white_paper.md)

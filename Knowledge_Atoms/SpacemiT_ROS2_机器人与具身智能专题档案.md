@@ -3,7 +3,7 @@ type: knowledge_atom
 title: "SpacemiT ROS 2 机器人与具身智能专题档案"
 status: "needs_review"
 created: 2026-08-10
-updated: "2026-12-05"
+updated: "2026-12-23"
 aliases: [SpacemiT_ROS2_机器人与具身智能专题档案, ROS 2 & Embodied AI Dossier, SpacemiT Robotics Guide]
 domain: edge_ai_robotics
 target_audience: [机器人工程师, 具身 AI 开发者]
@@ -12,11 +12,11 @@ source_commit: "b1e5800f7c23eb55da7fe192a84955cfb43076ae"
 source_locator: "简介；ROS 2；Robot SDK"
 source_resolution: "partial"
 verification_status: "unverified"
-source_checked_at: "2026-12-05"
-source_note: "2026-12-05 同步 docs-ros（b1e5800f）：补充 K3 Ubuntu 26.04（resolute-porting）ROS 2 源与 K1 bianbu-desktop-lite Qt5 pinning 要求，以及 Unitree Go2 四足、K3 人形机器人模块化 SDK 与 SpacemiT VSLAM 方案入口；未实机验证。"
+source_checked_at: "2026-12-23"
+source_note: "2026-12-23 同步 docs-ros@ef907f2：Unitree Go2 新增手动 SuperMimic（策略/模型增至 8 个，go2_ctrl 1ms 与推理 20ms 回调周期说明）、K3 目标检测补充 K1 适用边界与默认素材路径；此前 ROS 2 平台支持基线保留，未实机验证。"
 source_origin: "https://github.com/spacemit-com/docs-ros"
 source_related_file: ["Sources/docs-ros/zh/k3/06-系统与平台/6.6-ROS2/6.6.1-ROS2-INSTALL.md", "Sources/docs-ros/zh/k1/06_Robot_development/6.1_OS_Preparation/6.1.2_ROS2_Installation.md", "Sources/docs-ros/zh/k3/03-参考方案/3.1-桌面机器人Reachy-mini.md", "Sources/docs-ros/zh/k3/04-AI与算法/4.2-视觉/4.2.1-目标检测.md", "Sources/docs-ros/zh/k3/03-参考方案/3.6-四足机器人Unitree-Go2.md", "Sources/docs-ros/zh/k3/03-参考方案/3.4-人形机器人/index.md", "Sources/docs-ros/zh/k3/05-机器人开发/5.3-定位导航/5.3.5-spacemit-vslam.md"]
-source_related_commit: ["b1e5800f7c23eb55da7fe192a84955cfb43076ae", "b1e5800f7c23eb55da7fe192a84955cfb43076ae", "b1e5800f7c23eb55da7fe192a84955cfb43076ae", "122e396428947c89c2c475b24942062eb1ad2eee", "b1e5800f7c23eb55da7fe192a84955cfb43076ae", "b1e5800f7c23eb55da7fe192a84955cfb43076ae", "b1e5800f7c23eb55da7fe192a84955cfb43076ae"]
+source_related_commit: ["b1e5800f7c23eb55da7fe192a84955cfb43076ae", "b1e5800f7c23eb55da7fe192a84955cfb43076ae", "b1e5800f7c23eb55da7fe192a84955cfb43076ae", "ef907f2053b1d55757c82d573e84a41dcea12f0c", "ef907f2053b1d55757c82d573e84a41dcea12f0c", "b1e5800f7c23eb55da7fe192a84955cfb43076ae", "b1e5800f7c23eb55da7fe192a84955cfb43076ae"]
 ---
 
 # SpacemiT ROS 2 机器人与具身智能专题档案
@@ -139,7 +139,7 @@ SpacemiT 提供了从轻量级端侧抓取到多模态具身大模型的多层�
 * **多线程调优**：推荐通过配置 `SPACEMIT_EP_INTRA_THREAD_NUM`（如 2~8 线程）实现计算吞吐与延迟的最佳平衡，详见 [[Evidence/ros2_platform_specs]]。
 
 ### 4.5 四足机器人 Unitree Go2 与人形机器人（K3）
-* **Unitree Go2 四足控制（K3）**：应用包 `unitree_go2` 在 K3 大核 Linux 上以约 50 Hz 执行 ONNX 策略推理（1 ms 控制回调），读取 12 个关节电机与 IMU 反馈；硬件支持 **Go2 定制底板**（大核 UART 直连 `new_bigcore` 或 RPMsg 小核转发 `new_smallcore`）与 **K3/CoM260 USB 转四路 RS485**（`legacy_usb`）两种接入方式。
+* **Unitree Go2 四足控制（K3）**：应用包 `unitree_go2` 在 K3 大核 Linux 上运行 ROS 2 控制程序；运控线程 `go2_ctrl` 每 1 ms 检查状态并更新电机目标，策略推理回调组每 20 ms（约 50 Hz）更新动作。ONNX 策略覆盖平地行走/导航/AI/双目跟随、综合地形、手动 **SuperMimic**、招手、前跳、坐下、倒地自起、舞蹈等（下载脚本校验 8 个模型文件）；硬件支持 **Go2 定制底板**（大核 UART 直连 `new_bigcore` 或 RPMsg 小核转发 `new_smallcore`）与 **K3/CoM260 USB 转四路 RS485**（`legacy_usb`）两种接入方式。
 * **人形机器人模块化 SDK（K3）**：覆盖 Unitree G1/H1_2/R1/Go1、青龙、天工 2 与灵龙 L1 V1.4 共 7 款机型；采用“应用层 + 共享运行时（`driver_runtime`/`control_runtime`/`hmi_runtime`）+ 组件层”三层架构，同一框架通过 `--sim`/`--real` 切换 MuJoCo 仿真或 `whole_body` 实机控制，进程通信支持 `shm`（同机）与 `udp`（跨机）。
 
 ### 4.6 SpacemiT VSLAM 双目定位与建图（K3）

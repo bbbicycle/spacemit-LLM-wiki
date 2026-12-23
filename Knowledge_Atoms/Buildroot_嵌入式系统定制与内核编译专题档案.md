@@ -3,7 +3,7 @@ type: knowledge_atom
 title: "Buildroot 嵌入式系统定制与内核编译专题档案"
 status: "needs_review"
 created: 2026-08-10
-updated: "2026-12-05"
+updated: "2026-12-23"
 aliases: [Buildroot_嵌入式系统定制与内核编译专题档案, Buildroot SDK 编译与内核定制专题, SpacemiT Buildroot Guide]
 domain: bsp_kernel_drivers
 target_audience: [BSP 工程师, 驱动工程师]
@@ -12,11 +12,11 @@ source_commit: "163a8fccf8e7071f3177753d2e86e482e97970fe"
 source_locator: "源码；开发环境；硬件配置；操作系统；安装依赖"
 source_resolution: "partial"
 verification_status: "unverified"
-source_checked_at: "2026-12-05"
-source_note: "2026-10-21 定向复核 K1/K3 source.md 镜像输出段落；2026-12-05 同步 K3 source.md（a45778b0）新增的 optee_os/secure-firmware 目录与 esos_power.md（K3 AMP 双 RCPU RPMI 五类电源服务）；其他章节未全文复核，引用的 Evidence 保留各自核验状态。"
+source_checked_at: "2026-12-23"
+source_note: "2026-12-23 同步 Buildroot K3 v1.0.11 发布说明（DVFS/CPPC、ACPI 外设、OP-TEE RPMB、RVV/CCIC 修复等）与 tlv.md DCDC 型号/SSD devnum 更新；此前 2026-12-05 的 optee_os/secure-firmware 与 esos_power 基线保留。"
 source_origin: "https://github.com/spacemit-com/docs-buildroot"
-source_related_file: ["Sources/docs-buildroot/zh/k3_buildroot/source.md", "Sources/docs-buildroot/zh/k1_buildroot/faqs.md", "Sources/docs-buildroot/zh/k3_buildroot/faqs.md", "Sources/docs-buildroot/zh/k3_buildroot/esos/esos_power.md"]
-source_related_commit: ["a45778b0117b8fa52f88f936049df063359dfc10", "6d4c2a65989f0b61819bebfbc85f77d72732745e", "6d4c2a65989f0b61819bebfbc85f77d72732745e", "a45778b0117b8fa52f88f936049df063359dfc10"]
+source_related_file: ["Sources/docs-buildroot/zh/k3_buildroot/source.md", "Sources/docs-buildroot/zh/k1_buildroot/faqs.md", "Sources/docs-buildroot/zh/k3_buildroot/faqs.md", "Sources/docs-buildroot/zh/k3_buildroot/esos/esos_power.md", "Sources/docs-buildroot/zh/k3_buildroot/release_notes/bl-v1.0.y.md", "Sources/docs-buildroot/zh/k3_buildroot/device/tlv.md"]
+source_related_commit: ["ca24811704b0d97012a7f8250807aff6b8157352", "6d4c2a65989f0b61819bebfbc85f77d72732745e", "6d4c2a65989f0b61819bebfbc85f77d72732745e", "a45778b0117b8fa52f88f936049df063359dfc10", "ca24811704b0d97012a7f8250807aff6b8157352", "ca24811704b0d97012a7f8250807aff6b8157352"]
 ---
 
 # Buildroot 嵌入式系统定制与内核编译专题档案
@@ -145,3 +145,9 @@ K1 当前官方示例的最终产物位于 `output/k1_v2/images/`：线刷用 `b
 K3 示例输出为 `/k3/images/Buildroot-k3-20260425142457-sdcard.img` 及对应 ZIP；时间戳、大小写和输出目录以所选 SDK 的实际日志为准，不将 K1 的目录模板强套到 K3。烧录前先确认板型、镜像版本和目标存储设备。
 
 开发板板级硬件与 Strap 拨码开关设计请参考 [[Knowledge_Atoms/Muse_Pi_板级硬件设计专题|Muse Pi 板级硬件设计专题]] 及 [[Knowledge_Atoms/K1启动模式与Strap管脚配置专题档案|K1 启动模式与 Strap 管脚配置专题]]。
+
+---
+
+## 7. 近期版本更新 (K3 Buildroot v1.0.11)
+
+官方 `bl-v1.0.y.md` 的 **v1.0.11（2026-12-08）** 主要更新包括：支持 K3 CPU DVFS 调频与 A100 集群 CPPC 驱动（新增 `ai_cpus` 启动参数）、支持 ACPI 下 GPU/VPU/DPU/GMAC/eSPI/PS2 等外设枚举、支持 OP-TEE UFS RPMB 安全存储读写及 fastboot 烧写 EC 固件、修复 RVV 部分存储问题与 CCIC 摄像头采集异常、修复 stmmac 休眠唤醒丢包和 UFS 未等待落盘问题，并优化启动速度与电源树。另按 `device/tlv.md`，TLV 的 DCDC 型号表新增 `tda38740` 板型与 `au4562_2p0`，并支持通过 `tlv_eeprom set 0x83 SSD2` 指定多个 SSD 的 devnum。具体以对应版本说明与板型配置为准。

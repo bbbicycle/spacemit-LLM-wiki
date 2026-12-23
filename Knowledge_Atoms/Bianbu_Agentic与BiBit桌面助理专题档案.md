@@ -3,20 +3,20 @@ type: knowledge_atom
 title: "Bianbu Agentic 与 BiBit 桌面助理专题档案"
 status: "needs_review"
 created: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-23"
 aliases: ["Bianbu_Agentic与BiBit桌面助理专题档案", "Bianbu Agentic", "BiBit", "BiBit桌面助理", "AI Computer解决方案", "bi-bit"]
 domain: edge_ai_robotics
 target_audience: [AI应用开发者, Bianbu桌面用户, 系统集成工程师]
-source_file: "Sources/docs-ai/zh/solutions/aicomputer_solution/agentic/index.md"
-source_commit: "02a76423fd33bb0b45a0d2833a0153d7de8fefb8"
-source_locator: "Bianbu Agentic；BiBit 桌面助理；快速开始；Runtime 管理与监控；安全；能力中心"
+source_file: "Sources/docs-ai/zh/solutions/aicomputer_solution/solutions/agent_harness/agentic/index.md"
+source_commit: "04c85790b21e0cb0af4799203856f11f64896cce"
+source_locator: "Bianbu Agentic；BiBit 桌面助理；快速开始；Runtime 管理与监控；安全；能力中心；AI Computer 解决方案与 AI Infra"
 source_resolution: "resolved"
 verification_status: "unverified"
-source_checked_at: "2026-12-05"
-source_note: "2026-12-05 基于 docs-ai@02a76423 的 agentic/、aicomputer_solution/index.md 与 application_tools/index.md 提炼新建；未在物理 K1/K3 Bianbu 桌面环境实机运行验证。"
+source_checked_at: "2026-12-23"
+source_note: "2026-12-23 按 docs-ai@04c85790 复核：agentic 路径已迁移至 solutions/agent_harness/agentic；新增 AI Infra 测试页；llmsdk.md、speechsdk.md 已删除；未在物理 K1/K3 Bianbu 桌面环境实机运行验证。"
 source_origin: "https://github.com/spacemit-com/docs-ai"
-source_related_file: ["Sources/docs-ai/zh/solutions/aicomputer_solution/index.md", "Sources/docs-ai/zh/solutions/aicomputer_solution/agentic/user_guide/quickstart.md", "Sources/docs-ai/zh/solutions/aicomputer_solution/agentic/user_guide/agent-hub.md", "Sources/docs-ai/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/index.md", "Sources/docs-ai/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/models.md", "Sources/docs-ai/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/mcp.md", "Sources/docs-ai/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/security.md", "Sources/docs-ai/zh/solutions/aicomputer_solution/agentic/user_guide/faq.md", "Sources/docs-ai/zh/application_tools/index.md"]
-source_related_commit: ["02a76423fd33bb0b45a0d2833a0153d7de8fefb8", "02a76423fd33bb0b45a0d2833a0153d7de8fefb8", "02a76423fd33bb0b45a0d2833a0153d7de8fefb8", "02a76423fd33bb0b45a0d2833a0153d7de8fefb8", "02a76423fd33bb0b45a0d2833a0153d7de8fefb8", "02a76423fd33bb0b45a0d2833a0153d7de8fefb8", "02a76423fd33bb0b45a0d2833a0153d7de8fefb8", "02a76423fd33bb0b45a0d2833a0153d7de8fefb8", "02a76423fd33bb0b45a0d2833a0153d7de8fefb8"]
+source_related_file: ["Sources/docs-ai/zh/solutions/aicomputer_solution/index.md", "Sources/docs-ai/zh/solutions/aicomputer_solution/solutions/index.md", "Sources/docs-ai/zh/solutions/aicomputer_solution/solutions/agent_harness/agentic/user_guide/quickstart.md", "Sources/docs-ai/zh/solutions/aicomputer_solution/solutions/agent_harness/agentic/user_guide/agent-hub.md", "Sources/docs-ai/zh/solutions/aicomputer_solution/solutions/agent_harness/agentic/user_guide/runtime/index.md", "Sources/docs-ai/zh/solutions/aicomputer_solution/solutions/agent_harness/agentic/user_guide/runtime/models.md", "Sources/docs-ai/zh/solutions/aicomputer_solution/solutions/agent_harness/agentic/user_guide/runtime/mcp.md", "Sources/docs-ai/zh/solutions/aicomputer_solution/solutions/agent_harness/agentic/user_guide/runtime/security.md", "Sources/docs-ai/zh/solutions/aicomputer_solution/solutions/agent_harness/agentic/user_guide/faq.md", "Sources/docs-ai/zh/application_tools/index.md", "Sources/docs-ai/zh/application_tools/ai-infra/index.md", "Sources/docs-ai/zh/solutions/aicomputer_solution/demos/index.md"]
+source_related_commit: ["04c85790b21e0cb0af4799203856f11f64896cce", "04c85790b21e0cb0af4799203856f11f64896cce", "04c85790b21e0cb0af4799203856f11f64896cce", "04c85790b21e0cb0af4799203856f11f64896cce", "04c85790b21e0cb0af4799203856f11f64896cce", "04c85790b21e0cb0af4799203856f11f64896cce", "04c85790b21e0cb0af4799203856f11f64896cce", "04c85790b21e0cb0af4799203856f11f64896cce", "04c85790b21e0cb0af4799203856f11f64896cce", "04c85790b21e0cb0af4799203856f11f64896cce", "04c85790b21e0cb0af4799203856f11f64896cce", "04c85790b21e0cb0af4799203856f11f64896cce"]
 ---
 # Bianbu Agentic 与 BiBit 桌面助理专题档案
 
@@ -96,33 +96,34 @@ sudo apt install './bi-bit_<版本>_riscv64.deb'
 
 ## 5. AI Computer 生态全景与旧版应用工具文档调整
 
-根据 `Sources/docs-ai/zh/solutions/aicomputer_solution/index.md` 与 `zh/application_tools/index.md`（commit `02a76423`）：
+根据 `Sources/docs-ai/zh/solutions/aicomputer_solution/index.md`、`solutions/index.md`、`demos/index.md` 与 `zh/application_tools/index.md`（commit `04c85790`）：
 
 ### 5.1 AI Computer 解决方案矩阵
 | 类别 / 方案 | 定位与主要能力（详见 `docs-ai` 对应页面） |
 | :--- | :--- |
-| **Bianbu Agentic / BiBit** | 面向 K 系列设备的 Agent OS 底座与原生系统级桌面助理 |
-| **AI NAS** | 在传统 NAS 存储基础上融合本地 AI 推理能力的新型存储设备 |
-| **点将 (Agentforce)** | 基于 **Hermes Agent** 与 **OpenClaw** 的可视化 AI 数字员工管理平台 |
-| **File2MD** | 面向 K3 Bianbu 的本地文档转 Markdown 工具（版面分析/OCR/公式表格） |
-| **与会 (Yumeet)** & **多路语音识别** | 基于 VAD / ASR / Diarization / Translation / TTS 的离线会议助手与 1～8 路实时 ASR（Zipformer + Qwen3-ASR） |
-| **知了 (Zenow)** | 本地运行的 AI 知识助手桌面应用（多模型/知识库问答/语音交互） |
-| **见智 (Seewise)** & **多路视频分析** | 支持本地视频与 RTSP 摄像头的自然语言视频搜索，以及 4/9/12 路实时 YOLO 视频分析 |
-| **SpacemiT AI Lab** | 基于 Web 的云端 K3 实例在线评估平台 |
-| **第三方/开源智能体适配** | 覆盖 **Claude Code**、**OpenClaw**、**Hermes** 与 **DeepSeek Harness** 在进迭 K 系列平台上的运行方案 |
+| **Agent Harness（Bianbu Agentic / BiBit）** | 面向 K 系列设备的 Agent OS 底座与原生系统级桌面助理，提供运行时、记忆、安全与 MCP/Skill 扩展 |
+| **边缘视觉智能** | **见智 (Seewise)** 自然语言视频检索，以及 4/9/12 路实时 YOLO 视频分析（K3 12 路 YOLOv5n 实测 135.35 FPS） |
+| **语音智能** | **与会 (Yumeet)** 本地会议助手与 1～8 路实时 ASR（在线 Zipformer + 离线 Qwen3-ASR） |
+| **本地知识库** | **File2MD** 文档转 Markdown 与 **知了 (Zenow)** 本地知识库检索问答 |
+| **AI NAS** | 面向 K1/K3 的网络存储 + 本地 AI 索引、检索与问答，支持 Buildroot 或 Debian 环境 |
+| **数字人** | 运行在 Agent Harness 上的语音交互虚拟接待，支持本地或云端模式（使用指南待补充） |
+| **应用 Demo** | `demos/ai_agent/` 覆盖 Claude Code、OpenClaw、Hermes、DeepSeek Harness；`demos/other/` 覆盖点将 (Agentforce) 与 SpacemiT AI Lab |
 
 ### 5.2 应用软件栈整合与旧文档下线说明
-*   **应用软件栈收口**：`zh/application_tools/index.md` 现统一以 **AI SDK**（临时过渡包含 LLM SDK、Speech SDK）承接 Agent、AI Robot、AI Computer 应用能力封装。
-*   **已下线旧文档**：官方已于近期提交中从 `zh/application_tools/` **删除** 旧版 `langchain.md`、`llamaindex.md`、`localai.md`、`ollama.md`、`openwebui.md` 5 篇独立应用工具文档；端侧模型推理与本地智能体集成应改查 [[Knowledge_Atoms/SpaceAI_端侧大模型量化与部署专题档案|SpaceAI 专题]]、[[Knowledge_Atoms/K3大模型本地推理与AI算力专题档案|K3 大模型推理专题]] 及本专题的 **Bianbu Agentic** 体系。
+*   **应用软件栈分层**：`zh/application_tools/index.md` 现分为 **AI INFRA**（新增 `ai-infra/index.md`，含 2026-12-15 的 K3/Bianbu 4.0.9 模型测试结果 306 条）与 **AI SDK**；AI SDK 承接 Agent、AI Robot、AI Computer 应用能力封装。
+*   **已下线旧文档**：`zh/application_tools/` 已删除 `llmsdk.md`、`speechsdk.md`（临时版本并入 AI SDK），此前还删除了 `langchain.md`、`llamaindex.md`、`localai.md`、`ollama.md`、`openwebui.md`；端侧模型推理与本地智能体集成应改查 [[Knowledge_Atoms/SpaceAI_端侧大模型量化与部署专题档案|SpaceAI 专题]]、[[Knowledge_Atoms/K3大模型本地推理与AI算力专题档案|K3 大模型推理专题]] 及本专题的 **Bianbu Agentic** 体系。
 
 ---
 
 ## 6. 关联知识节点与原始出处
 
 *   底层模型量化与引擎：[[Knowledge_Atoms/SpaceAI_端侧大模型量化与部署专题档案|SpaceAI 端侧大模型量化与部署专题档案]]
+*   AI Infra 基准：[[Evidence/k3_ai_infra_benchmark_specs|K3 AI Infra 模型基准数据]]
 *   芯片级大模型推理：[[Knowledge_Atoms/K3大模型本地推理与AI算力专题档案|K3 大模型本地推理与 AI 算力专题档案]] · [[Evidence/k3_ai_performance_data|K3 AI 性能数据]]
-*   [Bianbu Agentic 与 BiBit 概览（原始文档）](../Sources/docs-ai/zh/solutions/aicomputer_solution/agentic/index.md)
-*   [BiBit 快速开始与安装（原始文档）](../Sources/docs-ai/zh/solutions/aicomputer_solution/agentic/user_guide/quickstart.md)
-*   [BiBit Runtime 管理与监控（原始文档）](../Sources/docs-ai/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/index.md)
-*   [BiBit Runtime 安全控制中心（原始文档）](../Sources/docs-ai/zh/solutions/aicomputer_solution/agentic/user_guide/runtime/security.md)
+*   [Bianbu Agentic 与 BiBit 概览（原始文档）](../Sources/docs-ai/zh/solutions/aicomputer_solution/solutions/agent_harness/agentic/index.md)
+*   [BiBit 快速开始与安装（原始文档）](../Sources/docs-ai/zh/solutions/aicomputer_solution/solutions/agent_harness/agentic/user_guide/quickstart.md)
+*   [BiBit Runtime 管理与监控（原始文档）](../Sources/docs-ai/zh/solutions/aicomputer_solution/solutions/agent_harness/agentic/user_guide/runtime/index.md)
+*   [BiBit Runtime 安全控制中心（原始文档）](../Sources/docs-ai/zh/solutions/aicomputer_solution/solutions/agent_harness/agentic/user_guide/runtime/security.md)
 *   [AI Computer 解决方案汇总（原始文档）](../Sources/docs-ai/zh/solutions/aicomputer_solution/index.md)
+*   [AI Computer 解决方案导航（原始文档）](../Sources/docs-ai/zh/solutions/aicomputer_solution/solutions/index.md)
+*   [AI Infra 性能数据（原始文档）](../Sources/docs-ai/zh/application_tools/ai-infra/index.md)

@@ -7,15 +7,15 @@ verification_status: unverified
 external_use: false
 source_file: "Sources/docs-product/zh/k3_series/k3_com260/root_overview.md"
 source_origin: "https://github.com/spacemit-com/docs-product"
-source_commit: "d250867773595a6cc9d72136222314c43cd60a70"
-source_section: "产品规格；硬件设计资源"
+source_commit: "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a"
+source_section: "产品规格；硬件设计资源；com260_ds 概述/电气参数"
 source_resolution: resolved
-source_checked_at: 2026-12-05
-source_note: "已同步 docs-product（d2508677）最新产品规格与 com260_hw_resources.md 中的更新 PCB 文件链接及电源按键管理 MCU（EFM8SB10F2G）固件烧录资源。"
-source_related_file: ["Sources/docs-product/zh/k3_series/k3_com260/com260_hw_resources.md"]
-source_related_commit: ["d250867773595a6cc9d72136222314c43cd60a70"]
+source_checked_at: 2026-12-23
+source_note: "2026-12-23 同步 docs-product（92a9fd66）com260_ds V1.4/V1.5：工作温度改为消费级 -20~40℃（工业级后续发布）、MIPI_CSI 时钟方向改为 I、新增 5V 供电硬件改装说明；保留 d2508677 的硬件资源与 MCU 烧录信息。"
+source_related_file: ["Sources/docs-product/zh/k3_series/k3_com260/com260_hw_resources.md", "Sources/docs-product/zh/k3_series/k3_com260/com260_ds.md"]
+source_related_commit: ["92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a", "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a"]
 created: 2026-06-30
-updated: 2026-12-05
+updated: 2026-12-23
 aliases: ["K3 COM260板级核心参数", "K3 COM260 Board Hardware Specs", "k3_com260_specs"]
 domain: chip_product_specs
 target_audience: [核心板选型工程师, 硬件工程师]
@@ -40,7 +40,11 @@ target_audience: [核心板选型工程师, 硬件工程师]
 | **视频编码** | 4K @ 60Hz (H.264 / H.265) | 满足机器人多路高清行车记录与推流 |
 | **视频解码** | 4K @ 120Hz (单路) 或 1080p @ 60Hz (8路) | 支持多路摄像头并发画面的实时解码与视觉处理 |
 | **典型功耗** | 18W ~ 35W | 视算力负载动态调压与变频 |
+| **工作温度** | 消费级 **-20°C ~ 40°C**（工业级版本请咨询业务，后续发布） | com260_ds V1.4 调整；`TOP` 绝对最大额定值同为 -20~40°C |
 | **安全方案** | 基于 HW-RoT 的可信引导，PMP/IOPMP 隔离 | 支持 OP-TEE 安全可信操作系统，集成硬件加解密引擎（AES/SM4/RSA等） |
+
+> **供电限制（com260_ds）**：核心板当前仅支持 12 V～20 V 输入供电，MODULE_ID（Pin 217）须上拉至 3.3 V 且上拉电源先于 VDD_IN 建立。如需 5 V 供电，须按官方说明对核心板进行硬件改装（R8012 0Ω、Q8004 BSS138DW-7-F、Q8003 AONR21357 等，见 `com260_welding.png`），并明确由具备硬件调试经验的专业人员操作；改装损坏不提供售后。
+> **接口方向（com260_ds V1.5）**：`MIPI_CSIx_CLKN/CLKP[3:0]` 方向更正为输入（I）。
 
 ## 2. 参考载板 (Carrier Board) 外设接口
 

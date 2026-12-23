@@ -5,7 +5,7 @@ domain: chip_product_specs
 target_audience: [系统架构师, 产品经理, 硬件工程师, 市场销售, 生态开发者]
 status: "needs_review"
 created: 2026-10-07
-updated: "2026-12-05"
+updated: "2026-12-23"
 aliases: [Spacemit产品全景, 进迭时空硬件矩阵, Spacemit硬件谱系, 产品生态全景, spacemit_product_matrix, 产品家族谱系, Vital_Stone_V100, V100服务器矩阵]
 source_file: "Sources/docs-chip/zh/key_stone/k1/k1_docs/root_overview.md"
 source_commit: "15254b1cfe339c1863d8edf8137a337681fb2780"
@@ -13,11 +13,11 @@ source_locator: "K1 产品简介；概述；特性；框图"
 source_resolution: "partial"
 verification_status: "verified"
 verified_at: "2026-12-05"
-source_checked_at: "2026-12-05"
-source_note: "已更新 V100 处理器与三款机架式服务器（C2201/S5236/G5201）的双链引用与规格绑定，移除已被官方于 3ea42a6 撤回的 p1s_ds.md 直接来源依赖并刷新 V100/K3 系列产品索引基线。"
+source_checked_at: "2026-12-23"
+source_note: "2026-12-23 标注 K3 主频芯片手册(2.2GHz)/产品文档(2.4GHz)口径冲突，并同步 K3/Pico/CoM260/V100 产品引用版本；保留 V100 服务器绑定与 P1S 撤回说明。"
 source_origin: "https://github.com/spacemit-com/docs-chip"
 source_related_file: ["Sources/docs-chip/zh/key_stone/k3/k3_docs/root_overview.md", "Sources/docs-product/zh/v100_series/index.md", "Sources/docs-chip/zh/vital_stone/v100/v100_docs/root_overview.md", "Sources/docs-chip/zh/power_stone/p1/p1_docs/p1_ds.md", "Sources/docs-chip/zh/power_stone/p3/p3_docs/p3_ds.md", "Sources/docs-product/zh/k1_series/k1_muse_pi/root_overview.md", "Sources/docs-product/zh/k1_series/k1_muse_pi_pro/root_overview.md", "Sources/docs-product/zh/k3_series/k3_pico/root_overview.md", "Sources/docs-product/zh/k3_series/k3_com260/root_overview.md", "Sources/docs-product/zh/k1_series/k1_muse_paper/root_overview.md", "Sources/docs-product/zh/k1_series/k1_muse_book/root_overview.md", "Sources/docs-product/zh/k1_series/k1_muse_box/root_overview.md", "Sources/docs-product/zh/k1_series/k1_muse_card/root_overview.md", "Sources/docs-product/zh/k1_series/k1_muse_shelf/root_overview.md", "Sources/docs-product/zh/k1_series/k1_riscv_labkit/root_overview.md"]
-source_related_commit: ["15254b1cfe339c1863d8edf8137a337681fb2780", "d250867773595a6cc9d72136222314c43cd60a70", "2525ee3b68e0f4864f1bf12c8a59df040bf27e84", "1ea15a766287024a5bb7b548850826e3525a80dc", "1ea15a766287024a5bb7b548850826e3525a80dc", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "d250867773595a6cc9d72136222314c43cd60a70", "d250867773595a6cc9d72136222314c43cd60a70", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777"]
+source_related_commit: ["ac1d1b2c32f9aa82131684c261f76d834a5ca408", "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a", "2525ee3b68e0f4864f1bf12c8a59df040bf27e84", "1ea15a766287024a5bb7b548850826e3525a80dc", "1ea15a766287024a5bb7b548850826e3525a80dc", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a", "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777"]
 ---
 
 # Spacemit 产品矩阵与硬件生态全景档案
@@ -42,7 +42,7 @@ graph TD
     end
 
     subgraph K3_Era [K3 高性能智算与高密集群底座 (Key Stone 3)]
-        K3_Chip["K3 十六核高能效 SoC<br>(8×X100 + 8×A100 @ 2.4GHz | 60 TOPS | 15~25W TDP)"]
+        K3_Chip["K3 十六核高能效 SoC<br>(8×X100 + 8×A100 @ 主频口径见注 | 60 TOPS | 15~25W TDP)"]
         PMIC_P3["伴随电源: P3 PMIC (P1S 官方文档已撤回)"]
         K3_Chip --- PMIC_P3
     end
@@ -50,7 +50,7 @@ graph TD
 
 | 核心维度 | K1 普惠平台 (Key Stone 1) | K3 高性能智算平台 (Key Stone 3) |
 | :--- | :--- | :--- |
-| **CPU 架构** | 8 核自研 X60 @ 1.6GHz (50 KDMIPS)，支持 RVV 1.0 | 8 计算核 X100 + 8 智算核 A100 @ 2.4GHz (130 KDMIPS) |
+| **CPU 架构** | 8 核自研 X60 @ 1.6GHz (50 KDMIPS)，支持 RVV 1.0 | 8 计算核 X100 + 8 智算核 A100 (130 KDMIPS) — 主频口径见下方注 |
 | **通用 AI 算力** | **2.0 TOPS** (同构 A60 智算核，cpufp 实测 2.046 TOPS) | **60 TOPS** 通用 AI 算力 (符合 RVA23 标准，支持 IME 向量扩展) |
 | **内存与带宽** | 32-bit LPDDR4/4x @ 2400MT/s | 双通道 64-bit LPDDR5 @ 6400MT/s (计算与智算统一内存) |
 | **本地存储基线** | eMMC 5.1 / SPI Flash | **板载 UFS 2.2** (读取速率比同类 eMMC 提升 3.4 倍) |
@@ -58,6 +58,9 @@ graph TD
 | **大模型推理上限**| 0.5B ~ 1B (TinyLlama, Qwen2.5-0.5B) | **30B MoE 稀疏大模型** (如 Qwen3-30B-A3B) 或 8B 稠密大模型 |
 | **伴随电源方案** | [[Evidence/p1_pmic_specs|Power Stone P1 PMIC]] | [[Evidence/p3_pmic_specs|Power Stone P3 四相 32A PMIC]]（~~[[Evidence/p1s_pmic_specs|P1S]]~~ 文档已于 2026-10 撤回） |
 | **网络能力** | 双路千兆 GMAC (支持 RMII/RGMII) | 千兆电口 + **板载万兆 SFP+ 光口** (10G BASE-R) |
+
+> [!WARNING]
+> **K3 主频口径冲突（2026-12 待上游确认）**：docs-chip 的 K3 芯片简介与数据手册 V1.12 已改为 X100 最高主频 **2.2 GHz**；docs-product 的 K3 Pico、K3 Shelf、K3 RV2768、CoM260 产品文档仍标 **2.4 GHz**。当前节点不将任一版本跨产品套用，涉及性能/选型时须按对应来源注明版本差异并复核。
 
 ---
 

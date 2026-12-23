@@ -62,3 +62,4 @@ K3 芯片作为高性能 RISC-V AI CPU，具备强大的端侧推理能力（底
 关于具体的 AI 编译器使用、SDK 依赖库安装以及模型量化命令，请进一步参阅：
 *   [K3 产品简介 - 原始文档](../Sources/docs-chip/zh/key_stone/k3/k3_docs/root_overview.md)
 *   [K3 SDK 使用指南 - 原始文档](../Sources/docs-chip/zh/key_stone/k3/k3_sw/k3_sdk_user_guide.md)
+*   AI Infra 2026-12-15 模型测试结果：[[Evidence/k3_ai_infra_benchmark_specs|K3 AI Infra 模型基准数据]]

@@ -6,18 +6,18 @@ verification_status: verified
 verified_at: "2026-12-05"
 source_origin: "https://github.com/spacemit-com/docs-product"
 source_file: "Sources/docs-product/zh/v100_series/index.md"
-source_commit: "d250867773595a6cc9d72136222314c43cd60a70"
-source_section: "V100 系列索引；C2201、S5236、G5201 产品简介"
+source_commit: "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a"
+source_section: "V100 系列索引；C2201、S5236、G5201 产品简介与白皮书"
 source_resolution: resolved
-source_checked_at: 2026-12-05
-source_note: "已严格对照 docs-product 最新提交（d2508677）核验 C2201 计算、S5236 存储、G5201 智算三款机架式服务器整机配置与物理参数，同步 S5236 后置 2×2.5 寸 NVMe 系统盘与 G5201 重量 70~90kg 勘误。"
+source_checked_at: 2026-12-23
+source_note: "2026-12-23 同步 docs-product@92a9fd66 新增的 C2201/G5201/S5236 整机白皮书引用；整机配置与物理参数沿用 d2508677 已核对内容。"
 created: 2026-10-16
-updated: 2026-12-05
+updated: 2026-12-23
 aliases: ["V100系列服务器档案", "V100服务器专题", "SpacemiT V100 Servers", "v100_servers", "C2201计算服务器", "S5236存储服务器", "G5201智算服务器", "SpacemiT_V100系列机架式服务器专题档案", "SpacemiT_V100系列工业与边缘计算硬件专题档案", "V100计算存储智算服务器"]
 domain: chip_product_specs
 target_audience: [系统架构师, 服务器硬件工程师, 数据中心运维工程师, 解决方案架构师]
-source_related_file: ["Sources/docs-product/zh/v100_series/v100_c2201/root_overview.md", "Sources/docs-product/zh/v100_series/v100_s5236/root_overview.md", "Sources/docs-product/zh/v100_series/v100_g5201/root_overview.md", "Sources/docs-chip/zh/vital_stone/v100/v100_docs/root_overview.md"]
-source_related_commit: ["d250867773595a6cc9d72136222314c43cd60a70", "d250867773595a6cc9d72136222314c43cd60a70", "d250867773595a6cc9d72136222314c43cd60a70", "2525ee3b68e0f4864f1bf12c8a59df040bf27e84"]
+source_related_file: ["Sources/docs-product/zh/v100_series/v100_c2201/root_overview.md", "Sources/docs-product/zh/v100_series/v100_s5236/root_overview.md", "Sources/docs-product/zh/v100_series/v100_g5201/root_overview.md", "Sources/docs-chip/zh/vital_stone/v100/v100_docs/root_overview.md", "Sources/docs-product/zh/v100_series/v100_c2201/white_paper.md", "Sources/docs-product/zh/v100_series/v100_s5236/white_paper.md", "Sources/docs-product/zh/v100_series/v100_g5201/white_paper.md"]
+source_related_commit: ["92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a", "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a", "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a", "2525ee3b68e0f4864f1bf12c8a59df040bf27e84", "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a", "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a", "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a"]
 ---
 
 # SpacemiT V100 系列机架式服务器专题档案
@@ -87,6 +87,6 @@ graph TD
 * **芯片技术指标证据**：[[Evidence/v100_chip_specs|Vital Stone V100 服务器级 CPU 核心技术规格参数]]
 * **全局硬件图谱**：[[Knowledge_Atoms/Spacemit_产品矩阵与硬件生态全景档案]]
 * **官方原始出处**：
-  * [C2201 计算服务器官方简介](https://github.com/spacemit-com/docs-product/blob/main/zh/v100_series/v100_c2201/root_overview.md)
-  * [S5236 存储服务器官方简介](https://github.com/spacemit-com/docs-product/blob/main/zh/v100_series/v100_s5236/root_overview.md)
-  * [G5201 智算服务器官方简介](https://github.com/spacemit-com/docs-product/blob/main/zh/v100_series/v100_g5201/root_overview.md)
+  * [C2201 计算服务器官方简介](https://github.com/spacemit-com/docs-product/blob/main/zh/v100_series/v100_c2201/root_overview.md) · [白皮书](../Sources/docs-product/zh/v100_series/v100_c2201/white_paper.md)
+  * [S5236 存储服务器官方简介](https://github.com/spacemit-com/docs-product/blob/main/zh/v100_series/v100_s5236/root_overview.md) · [白皮书](../Sources/docs-product/zh/v100_series/v100_s5236/white_paper.md)
+  * [G5201 智算服务器官方简介](https://github.com/spacemit-com/docs-product/blob/main/zh/v100_series/v100_g5201/root_overview.md) · [白皮书](../Sources/docs-product/zh/v100_series/v100_g5201/white_paper.md)

@@ -5,18 +5,18 @@ domain: edge_ai_robotics
 target_audience: [AI算法工程师, 软件开发工程师]
 status: "needs_review"
 created: 2026-08-10
-updated: "2026-12-05"
+updated: "2026-12-23"
 aliases: [SpaceAI_端侧大模型量化与部署专题档案, SpaceAI Deployment Dossier, SpaceAI SDK Guide]
 source_file: "Sources/docs-ai/zh/architecture/concept.md"
 source_commit: "2b3894e983a295ed0278bc625867e0c132e0e259"
 source_locator: "4.1 设计理念；4.1.1 概述；4.1.2 架构实践"
 source_resolution: "partial"
 verification_status: "unverified"
-source_checked_at: "2026-12-05"
-source_note: "本次同步 AI Computer 解决方案矩阵与 Bianbu Agentic / BiBit 专题入口（aicomputer_solution/index.md@02a76423），保留底层量化与芯片算力章节既有基线与核验状态。"
+source_checked_at: "2026-12-23"
+source_note: "2026-12-23 同步 docs-ai@04c85790 的 AI Computer 解决方案目录重构与 AI Infra 入口（新增 ai-infra/index.md，llmsdk/speechsdk 已并入 AI SDK）；保留底层量化与芯片算力章节既有基线及核验状态。"
 source_origin: "https://github.com/spacemit-com/docs-ai"
-source_related_file: ["Sources/docs-ai/zh/compute_stack/ai_compute_stack.md", "Sources/docs-ai/zh/compute_stack/ai_compute_stack/onnxruntime.md", "Sources/docs-ai/zh/solutions/aicomputer_solution/index.md"]
-source_related_commit: ["2b3894e983a295ed0278bc625867e0c132e0e259", "2b3894e983a295ed0278bc625867e0c132e0e259", "02a76423fd33bb0b45a0d2833a0153d7de8fefb8"]
+source_related_file: ["Sources/docs-ai/zh/compute_stack/ai_compute_stack.md", "Sources/docs-ai/zh/compute_stack/ai_compute_stack/onnxruntime.md", "Sources/docs-ai/zh/solutions/aicomputer_solution/index.md", "Sources/docs-ai/zh/application_tools/ai-infra/index.md"]
+source_related_commit: ["2b3894e983a295ed0278bc625867e0c132e0e259", "2b3894e983a295ed0278bc625867e0c132e0e259", "04c85790b21e0cb0af4799203856f11f64896cce", "04c85790b21e0cb0af4799203856f11f64896cce"]
 ---
 
 # SpaceAI 端侧大模型量化与部署专题档案
