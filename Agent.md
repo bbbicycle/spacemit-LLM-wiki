@@ -3,7 +3,7 @@ type: vault_agent
 title: "Spacemit LLM Wiki Agent 入口"
 status: needs_review
 created: 2026-06-29
-updated: 2026-10-21
+updated: 2026-12-23
 aliases: [Agent, Agent.md, AGENTS, AGENTS.md, 运行与协作规范]
 ---
 
@@ -19,6 +19,7 @@ aliases: [Agent, Agent.md, AGENTS, AGENTS.md, 运行与协作规范]
 4. 原文默认返回 200 行，显式 `start_line`、`end_line` 范围最多 500 行；按 `has_more`、`next_start_line` 按需续读。本地大专题按章节读取，MCP 按实际参数调用。不得一次读取全部 `Sources/`、整个 JSON 索引或递归输出全库正文。
 5. 本地兜底先在 `Developer_Journeys/`、`Knowledge_Atoms/`、`Evidence/` 定向查找；先列文件、再限范围读取。Sources 只读，限定子模块和文件。联网兜底只用官方同源公开资料。
 6. 核心结论和关键参数得到支持即停止；普通问答以 1～3 次调用为目标，证据不足可继续必要核实。无记录时说明未知，不猜测。
+7. 文档/规格审计按芯片代际和板型分组核查，先 evidence 后原文；不跨代际合并查询；同一节点不重复搜索；已有 evidence 且来源章节对得上时不再额外读原文。
 
 ## 回答
 

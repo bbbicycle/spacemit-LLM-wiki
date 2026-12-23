@@ -9,7 +9,7 @@ description: "查询进迭时空（SpacemiT）K1/K3/V100、MUSE 系列与开发�
 
 涉及 SpacemiT 芯片、板卡、系统、工具链或端侧 AI 时，优先调用 `spacemit-wiki` MCP，不能用模型记忆猜测具体规格或命令。
 
-- **优先走本地路径**：若当前客户端的 `spacemit-wiki` 已配置为 `local`（stdio，指向本地 `mcp/server.py`），所有精炼知识与图谱检索均在本地执行；若本地同时存在与索引匹配的 `Sources/` 原文，`read_raw_source_file` 也会直读本地文件，不再访问线上 MCP。若已在本地打开完整仓库但未连上 MCP，按根目录 `AGENTS.md` 在 `Developer_Journeys/`、`Knowledge_Atoms/`、`Evidence/` 与 `Sources/` 定向查找。
+- **优先走本地路径**：若当前客户端的 `spacemit-wiki` 已配置为 `local`（stdio，指向本地 `mcp/server.py`），所有精炼知识与图谱检索均在本地执行；若本地同时存在与索引匹配的 `Sources/` 原文（默认 `<运行目录>/Sources/`，可用 `SPACEMIT_WIKI_SOURCES` 指定），`read_raw_source_file` 也会直读本地文件，不再访问线上 MCP。若已在本地打开完整仓库但未连上 MCP，按根目录 `AGENTS.md` 在 `Developer_Journeys/`、`Knowledge_Atoms/`、`Evidence/` 与 `Sources/` 定向查找。
 - **云端连接**：使用 `cloud` 模式（优先 Streamable HTTP `/mcp`，兼容 Legacy SSE `/sse`）按需获取证据。
 
 Skill 不等于 MCP 已连接；工具参数以实际 schema 为准。仅在用户要求安装或修复接入时读取 [接入说明](mcp.md)，普通问答不改配置。
@@ -21,6 +21,17 @@ Skill 不等于 MCP 已连接；工具参数以实际 schema 为准。仅在用�
 3. 精炼证据缺失、冲突、`stale/unknown` 或用户要求核实原文时，用 `search_raw_sources` 定位，再用 `read_raw_source_file` 定向读取。默认 200 行、显式范围最多 500 行，按 `has_more / next_start_line` 续读。原文固定于索引版本，不保证实时上游。
 
 复用已加载且仍适用的证据。普通问题以 1～3 次调用为目标，证据不足继续必要核实；核心结论已获支持即停止。不读取整库或完整索引来回答单个问题。
+
+### 文档/规格审计
+
+审计产品介绍、规格表或对外材料时，不套用普通问答的 1～3 次调用预算，但必须控制重复查询：
+
+1. 先抽取待核 claim 表，按芯片代际和板型分组（K1/M1、K3、V100 分开；K3 Pico-ITX、K3 Shelf、RV2768 分开）。
+2. 每组先用 `search_wiki` 定位，再用精确 ID 调 `get_evidence_fact` / `read_knowledge_atom`；同一节点、同一问题不重复搜索。
+3. 只有知识库无对应 evidence/atom、结果冲突或 `stale/unknown/unverified` 且影响结论、文档说法与 evidence 不一致、或用户要求核实上游时，才 `search_raw_sources` + `read_raw_source_file`；已有 evidence 且 `source_file`/`source_section` 对得上时直接采信，不再额外读原文。
+4. 原文带 `start_line`/`end_line`，按 `has_more` 续读；不一次读整篇或整库。
+5. 不跨代际/板型合并查询；合并只用于同一节点、同一问题的重复查询。合并结果必须核对 `id`、`chip`、`product`、`source_file`。
+6. 输出按“已核对 / 需复核 / 无出处”分类，保留来源、适用条件、审核状态与 `external_use` 限制。
 
 ## 3. 回答与证据纪律
 

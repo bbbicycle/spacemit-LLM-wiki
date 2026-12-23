@@ -154,6 +154,22 @@ class RuntimeTests(unittest.TestCase):
             with patch.object(server.os.path, "isfile", return_value=True), patch.object(server.subprocess, "run", side_effect=results):
                 self.assertEqual(self.wiki.local_source_matches(item, "/fake/source"), expected)
 
+    def test_sources_dir_default_and_env_override(self):
+        with patch.dict(server.os.environ, {}, clear=True):
+            self.assertEqual(server.resolve_sources_dir(), str(ROOT / "Sources"))
+        with patch.dict(server.os.environ, {"SPACEMIT_WIKI_SOURCES": "/fake/sources"}):
+            self.assertEqual(server.resolve_sources_dir(), "/fake/sources")
+
+    def test_read_raw_uses_custom_sources_dir(self):
+        item = self.raw_fixture()
+        with patch.dict(server.os.environ, {"SPACEMIT_WIKI_SOURCES": "/fake/sources"}), \
+                patch.object(self.wiki, "local_source_matches", return_value=True), \
+                patch("builtins.open", mock_open(read_data="one\ntwo\n")) as opened:
+            result = self.call("read_raw_source_file", {"file_path_or_url": item["rel_path"]})
+            opened.assert_called_once_with("/fake/sources/docs-ros/zh/平台 概览.md", "r", encoding="utf-8", errors="ignore")
+        self.assertEqual(result["origin"], "local")
+        self.assertEqual(result["content"], "one\ntwo")
+
     def test_default_page_and_continuation(self):
         item = self.raw_fixture()
         body = "\n".join(str(i) for i in range(1, 451)).encode()

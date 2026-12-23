@@ -16,6 +16,13 @@ import urllib.request
 
 INDEX_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "wiki_graph.json")
 
+
+def resolve_sources_dir():
+    override = os.environ.get("SPACEMIT_WIKI_SOURCES")
+    if override:
+        return os.path.abspath(os.path.expanduser(override))
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Sources")
+
 SYSTEM_INSTRUCTIONS = """
 你是 Spacemit 芯片与产品知识库专家，严格遵守以下规范：
 1. 知识库采用【线-面-点】三层拓扑：
@@ -313,7 +320,7 @@ class SpacemitMCPServer:
         expected_commit = item.get("source_commit")
         if not expected_commit:
             return True  # Compatibility with older indexes without a pinned revision.
-        module_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Sources", item["submodule"])
+        module_path = os.path.join(resolve_sources_dir(), item["submodule"])
         try:
             revision = subprocess.run(["git", "-C", module_path, "rev-parse", "HEAD"], capture_output=True, text=True, timeout=5, check=True).stdout.strip()
             dirty = subprocess.run(["git", "-C", module_path, "status", "--porcelain", "--", item["repo_path"]], capture_output=True, text=True, timeout=5, check=True).stdout.strip()
@@ -479,7 +486,7 @@ class SpacemitMCPServer:
             target = required_text(args.get("file_path_or_url"), "file_path_or_url")
             options = raw_read_options(args)
             item = self.resolve_raw_source(target)
-            local_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Sources", item["rel_path"])
+            local_path = os.path.join(resolve_sources_dir(), item["rel_path"])
             origin = "local"
             if self.local_source_matches(item, local_path):
                 with open(local_path, "r", encoding="utf-8", errors="ignore") as f:

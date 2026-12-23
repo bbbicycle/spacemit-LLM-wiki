@@ -96,6 +96,8 @@ Worker 是生产端，Python 本地服务是纯标准库的 7 核心工具契约
         └── wiki_graph.json
 ```
 
+如需让 `read_raw_source_file` 直读本地原文，可把完整仓库的 `Sources/` 软链到 `<运行目录>/Sources`，或设置环境变量 `SPACEMIT_WIKI_SOURCES` 指向该目录。仅当本地子模块 commit 与索引记录的 `source_commit` 一致且工作区干净时才会命中；否则仍按固定 commit 联网读取。返回 `origin: local` 表示命中本地，`origin: github` 表示联网回退。
+
 配置一个名为 `spacemit-wiki` 的 stdio MCP 连接：用已确认可运行的 Python **绝对路径**作为命令，以 `server.py` 的**绝对路径**作为参数。下列是使用 `mcpServers` 格式的客户端配置示意，路径需按当前电脑替换；其他客户端需转换为其实际格式：
 
 ```json
