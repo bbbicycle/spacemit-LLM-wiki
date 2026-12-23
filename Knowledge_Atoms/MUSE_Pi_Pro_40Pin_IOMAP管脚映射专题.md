@@ -3,19 +3,19 @@ type: knowledge_atom
 title: "MUSE Pi Pro 40-Pin IOMAP 与外设管脚复用专题档案"
 status: "needs_review"
 created: 2026-08-10
-updated: "2026-10-21"
+updated: "2026-12-23"
 aliases: ["Muse Pi Pro 40Pin IOMAP", "Muse Pi Pro Pinout", "Muse Pi Pro 管脚映射表", "muse_pi_pro_40pin_iomap"]
 domain: hardware_schematic_design
 target_audience: [硬件调试工程师, 驱动开发工程师, AI-Agent]
 source_file: "Sources/docs-product/en/k1_series/k1_muse_pi_pro/pi_pro_user_guide.md"
-source_commit: "bc640755145625cc20745f49861f82588863fca3"
-source_locator: "7.3 40pin Header，行 454–482"
+source_commit: "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a"
+source_locator: "7.3 40pin Header，行 417–444"
 source_resolution: "partial"
 verification_status: "unverified"
-source_checked_at: "2026-10-21"
-source_note: "2026-10-21 定向复核中英文用户指南 7.3 与 I2C3 反馈；仅确认 Pin 27/28 信号及板级时序资料缺口，其他复用待核验。"
+source_checked_at: "2026-12-23"
+source_note: "2026-12-23 按 docs-product@92a9fd66（上游 f14d5219 润色）复核中英文用户指南 7.3：Pin 27/28 信号与 I2C3 时序资料缺口不变；仅修正措辞与 GPI0→GPIO_74 拼写。"
 source_related_file: ["Sources/docs-product/zh/k1_series/k1_muse_pi_pro/pi_pro_user_guide.md"]
-source_related_commit: ["bc640755145625cc20745f49861f82588863fca3"]
+source_related_commit: ["92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a"]
 source_origin: "https://github.com/spacemit-com/docs-product"
 ---
 
@@ -23,7 +23,7 @@ source_origin: "https://github.com/spacemit-com/docs-product"
 
 > [!TIP]
 > **💡 工程师与 AI-Agent 导读**：本专题汇总了基于 SpacemiT K1 芯片的升级版生态开发板 **MUSE Pi Pro** 的 40-Pin 扩展双排插针定义。
-> * **原始数据源**：[pi_pro_user_guide.md:L450-L485](../Sources/docs-product/en/k1_series/k1_muse_pi_pro/pi_pro_user_guide.md#L450-L485)
+> * **原始数据源**：[pi_pro_user_guide.md:L417-L444](../Sources/docs-product/en/k1_series/k1_muse_pi_pro/pi_pro_user_guide.md#L417-L444)
 > * **板级设计关联**：[[Knowledge_Atoms/Muse_Pi_板级硬件设计专题|Muse Pi / Pro 板级硬件设计专题]]
 
 ### 板卡物理排针与彩色功能映射图

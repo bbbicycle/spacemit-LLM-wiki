@@ -1,7 +1,7 @@
 {
   "version": "2.3.0",
-  "wiki_commit": "ab3adbbf0216f2eefc286e7e261d1306c64289af",
-  "generated_at": "2026-12-22T06:29:49+00:00",
+  "wiki_commit": "d84e9a57de8d1e105c073634f122e7cbda2a81e9",
+  "generated_at": "2026-12-23T05:47:38+00:00",
   "wiki_worktree_dirty": true,
   "source_versions": {
     "docs-chip": "ac1d1b2c32f9aa82131684c261f76d834a5ca408",
@@ -2174,16 +2174,16 @@
         "SpaceAI_端侧大模型量化与部署专题档案"
       ],
       "summary": "# K3 大模型本地推理与 AI 算力专题档案  > [!TIP] > **💡 工程师导读与排坑焦点**：详解 K3 大模型本地运行吞吐、统一内存共享与多线程推理加速。 > **目标读者**：`AI 算法工程师 / 系统优化` | **技术领域**：`edge_ai_robotics`  本主题档案汇总了 K3 芯片在本地端侧部署大语言模型（LLM）与多模态模型（VLM）的软硬件架构、实测速度与部署流程。  ---  ## 1. 核心 AI 性能指标  K3 芯片作为高性能 RISC-V AI CPU，具备强大的端侧推理能力（底层数据参见 [[Evidence/k3_ai_performanc",
-      "content": "# K3 大模型本地推理与 AI 算力专题档案\n\n> [!TIP]\n> **💡 工程师导读与排坑焦点**：详解 K3 大模型本地运行吞吐、统一内存共享与多线程推理加速。\n> **目标读者**：`AI 算法工程师 / 系统优化` | **技术领域**：`edge_ai_robotics`\n\n本主题档案汇总了 K3 芯片在本地端侧部署大语言模型（LLM）与多模态模型（VLM）的软硬件架构、实测速度与部署流程。\n\n---\n\n## 1. 核心 AI 性能指标\n\nK3 芯片作为高性能 RISC-V AI CPU，具备强大的端侧推理能力（底层数据参见 [[Evidence/k3_ai_performance_data]]）：\n*   **智算算力保障**：搭载 8 核高性能 A100 智算核，提供 **60 TOPS** 的通用 AI 算力，支持高达 **1024-bit** 的超宽并行向量计算。\n*   **计算大核与数学加速**：搭载 8 核高性能 X100 计算大核（最大主频 2.4 GHz，130 KDMIPS 算力），支持标准 256-bit RVV 1.0 指令集，为 OpenCV-RVV / Eigen-RVV 提供加速。\n*   **本地大模型支持 (MoE 架构)**：最高流畅支持 **300 亿 (30B) 参数级别的 MoE 稀疏大模型**（如 `Qwen3-30B-A3B`，单 Token 实际激活参数约 3B；固定版本 Q4_0 基准的 TG128 / TG1280 分别为 12.32 / 11.17 token/s，环境与待核验历史口径见事实表）。对于稠密（Dense）大模型，端侧推荐部署 0.5B ~ 8B 规模。\n*   **端侧多模态 (VLM) 支持**：支持通过优化版 llama.cpp 部署 **0.5B ~ 4B 级别的轻量级多模态视觉模型**（如 `fastvlm-0.5B`、`Qwen3.5-0.8B/2B/4B`）。\n*   **硬件首创**：全球首颗支持 **FP8 原生推理** 的 RISC-V 芯片，显著降低模型量化后的精度损失。\n\n---\n\n## 2. 本地部署软硬件融合设计\n\n为了在端侧将 60 TOPS 算力完全榨干，K3 采用了软硬件同构融合的设计：\n\n### 2.1 硬件加速核心：TCM 缓存与 1024-bit RVV\n*   A100 智算核配备 **3MB 专用加速缓存 TCM**（紧耦合内存）。\n*   在运行神经网络推理时，TCM 作为智算核心的超高速草稿纸，使高频数据读写性能直接提升 **3 倍**，大幅降低了对外部 DDR 内存带宽的依赖。\n\n### 2.2 内存配置与物理带宽\n*   运行 30B MoE 级别大模型，系统内存建议配置为最大支持的 **32GB LPDDR5**，以防止大上下文 KV Cache 溢出。\n*   内存带宽最高可达 **51.2GB/s**（LPDDR5-6400Mbps，双通道 64-bit），为大模型的 Token 持续生成提供数据吞吐物理保障。\n\n### 2.3 软件部署流与工具链\n*   开发者可以通过 SpacemiT 提供的 AI 工具链（`spacemit-onnxruntime`、SpacemiT 加速版 `llama.cpp`），将 HuggingFace 上的开源模型量化编译并部署到板端。\n*   当前 SDK 完整支持 FP16, BF16, FP8, INT8, INT4 格式（目前暂不支持 FP4/FP6 格式）。\n\n---\n\n## 3. 关联原始参考文档\n\n关于具体的 AI 编译器使用、SDK 依赖库安装以及模型量化命令，请进一步参阅：\n*   [K3 产品简介 - 原始文档](../Sources/docs-chip/zh/key_stone/k3/k3_docs/root_overview.md)\n*   [K3 SDK 使用指南 - 原始文档](../Sources/docs-chip/zh/key_stone/k3/k3_sw/k3_sdk_user_guide.md)",
+      "content": "# K3 大模型本地推理与 AI 算力专题档案\n\n> [!TIP]\n> **💡 工程师导读与排坑焦点**：详解 K3 大模型本地运行吞吐、统一内存共享与多线程推理加速。\n> **目标读者**：`AI 算法工程师 / 系统优化` | **技术领域**：`edge_ai_robotics`\n\n本主题档案汇总了 K3 芯片在本地端侧部署大语言模型（LLM）与多模态模型（VLM）的软硬件架构、实测速度与部署流程。\n\n---\n\n## 1. 核心 AI 性能指标\n\nK3 芯片作为高性能 RISC-V AI CPU，具备强大的端侧推理能力（底层数据参见 [[Evidence/k3_ai_performance_data]]）：\n*   **智算算力保障**：搭载 8 核高性能 A100 智算核，提供 **60 TOPS** 的通用 AI 算力，支持高达 **1024-bit** 的超宽并行向量计算。\n*   **计算大核与数学加速**：搭载 8 核高性能 X100 计算大核（最大主频 2.2 GHz，130 KDMIPS 算力），支持标准 256-bit RVV 1.0 指令集，为 OpenCV-RVV / Eigen-RVV 提供加速。\n*   **本地大模型支持 (MoE 架构)**：最高流畅支持 **300 亿 (30B) 参数级别的 MoE 稀疏大模型**（如 `Qwen3-30B-A3B`，单 Token 实际激活参数约 3B；固定版本 llama.cpp 0.2.6 / bianbu-4.0.8 的 Q4_0 基准 TG128 为 11.53 token/s、TG128（10K 上下文）为 4.89 token/s，环境与待核验历史口径见事实表）。对于稠密（Dense）大模型，端侧推荐部署 0.5B ~ 8B 规模。\n*   **端侧多模态 (VLM) 支持**：支持通过优化版 llama.cpp 部署 **0.5B ~ 4B 级别的轻量级多模态视觉模型**（如 `fastvlm-0.5B`、`Qwen3.5-0.8B/2B/4B`）。\n*   **硬件首创**：全球首颗支持 **FP8 原生推理** 的 RISC-V 芯片，显著降低模型量化后的精度损失。\n\n---\n\n## 2. 本地部署软硬件融合设计\n\n为了在端侧将 60 TOPS 算力完全榨干，K3 采用了软硬件同构融合的设计：\n\n### 2.1 硬件加速核心：TCM 缓存与 1024-bit RVV\n*   A100 智算核配备 **3MB 专用加速缓存 TCM**（紧耦合内存）。\n*   在运行神经网络推理时，TCM 作为智算核心的超高速草稿纸，使高频数据读写性能直接提升 **3 倍**，大幅降低了对外部 DDR 内存带宽的依赖。\n\n### 2.2 内存配置与物理带宽\n*   运行 30B MoE 级别大模型，系统内存建议配置为最大支持的 **32GB LPDDR5**，以防止大上下文 KV Cache 溢出。\n*   内存带宽最高可达 **51.2GB/s**（LPDDR5-6400Mbps，双通道 64-bit），为大模型的 Token 持续生成提供数据吞吐物理保障。\n\n### 2.3 软件部署流与工具链\n*   开发者可以通过 SpacemiT 提供的 AI 工具链（`spacemit-onnxruntime`、SpacemiT 加速版 `llama.cpp`），将 HuggingFace 上的开源模型量化编译并部署到板端。\n*   当前 SDK 完整支持 FP16, BF16, FP8, INT8, INT4 格式（目前暂不支持 FP4/FP6 格式）。\n\n---\n\n## 3. 关联原始参考文档\n\n关于具体的 AI 编译器使用、SDK 依赖库安装以及模型量化命令，请进一步参阅：\n*   [K3 产品简介 - 原始文档](../Sources/docs-chip/zh/key_stone/k3/k3_docs/root_overview.md)\n*   [K3 SDK 使用指南 - 原始文档](../Sources/docs-chip/zh/key_stone/k3/k3_sw/k3_sdk_user_guide.md)",
       "created": "2026-06-29",
-      "updated": "2026-10-20",
+      "updated": "2026-12-23",
       "source_file": "Sources/docs-chip/zh/key_stone/k3/k3_docs/root_overview.md",
-      "source_commit": "1ea15a766287024a5bb7b548850826e3525a80dc",
+      "source_commit": "ac1d1b2c32f9aa82131684c261f76d834a5ca408",
       "source_locator": "K3 产品简介；概述；产品特性；框图",
       "source_resolution": "partial",
       "verification_status": "unverified",
-      "source_checked_at": "2026-10-20",
-      "source_note": "本次仅定位已有引用对应的文件与章节，未对正文全部事实逐项复核；引用的 Evidence 保留各自历史版本与核验状态。",
+      "source_checked_at": "2026-12-23",
+      "source_note": "2026-12-23 按 docs-chip@ac1d1b2 与 docs-ai@04c85790 复核 X100 主频 2.2 GHz 及 llama.cpp 0.2.6 基准表；其余正文未逐项复核。",
       "source_origin": "https://github.com/spacemit-com/docs-chip",
       "source_related_file": [
         "Sources/docs-chip/zh/key_stone/k3/k3_sw/k3_sdk_user_guide.md",
@@ -2191,13 +2191,10 @@
       ],
       "source_related_commit": [
         "15254b1cfe339c1863d8edf8137a337681fb2780",
-        "2b3894e983a295ed0278bc625867e0c132e0e259"
+        "04c85790b21e0cb0af4799203856f11f64896cce"
       ],
-      "freshness": "stale",
-      "stale_paths": [
-        "Sources/docs-ai/zh/compute_stack/ai_compute_stack/modelzoo.md",
-        "Sources/docs-chip/zh/key_stone/k3/k3_docs/root_overview.md"
-      ],
+      "freshness": "current",
+      "stale_paths": [],
       "unknown_paths": [],
       "checked_against_commit": {
         "docs-chip": "ac1d1b2c32f9aa82131684c261f76d834a5ca408",
@@ -2206,10 +2203,10 @@
       "source_freshness": [
         {
           "source_file": "Sources/docs-chip/zh/key_stone/k3/k3_docs/root_overview.md",
-          "source_commit": "1ea15a766287024a5bb7b548850826e3525a80dc",
+          "source_commit": "ac1d1b2c32f9aa82131684c261f76d834a5ca408",
           "checked_against_commit": "ac1d1b2c32f9aa82131684c261f76d834a5ca408",
-          "freshness": "stale",
-          "reason": "source_file_changed"
+          "freshness": "current",
+          "reason": "source_file_unchanged"
         },
         {
           "source_file": "Sources/docs-chip/zh/key_stone/k3/k3_sw/k3_sdk_user_guide.md",
@@ -2220,10 +2217,10 @@
         },
         {
           "source_file": "Sources/docs-ai/zh/compute_stack/ai_compute_stack/modelzoo.md",
-          "source_commit": "2b3894e983a295ed0278bc625867e0c132e0e259",
+          "source_commit": "04c85790b21e0cb0af4799203856f11f64896cce",
           "checked_against_commit": "04c85790b21e0cb0af4799203856f11f64896cce",
-          "freshness": "stale",
-          "reason": "source_file_changed"
+          "freshness": "current",
+          "reason": "source_file_unchanged"
         }
       ]
     },
@@ -2438,29 +2435,26 @@
       "backlinks": [
         "Spacemit_产品矩阵与硬件生态全景档案"
       ],
-      "summary": "# MUSE Pi Pro 40-Pin IOMAP 与外设管脚复用专题档案  > [!TIP] > **💡 工程师与 AI-Agent 导读**：本专题汇总了基于 SpacemiT K1 芯片的升级版生态开发板 **MUSE Pi Pro** 的 40-Pin 扩展双排插针定义。 > * **原始数据源**：[pi_pro_user_guide.md:L450-L485](../Sources/docs-product/en/k1_series/k1_muse_pi_pro/pi_pro_user_guide.md#L450-L485) > * **板级设计关联**：[[Knowledge_",
-      "content": "# MUSE Pi Pro 40-Pin IOMAP 与外设管脚复用专题档案\n\n> [!TIP]\n> **💡 工程师与 AI-Agent 导读**：本专题汇总了基于 SpacemiT K1 芯片的升级版生态开发板 **MUSE Pi Pro** 的 40-Pin 扩展双排插针定义。\n> * **原始数据源**：[pi_pro_user_guide.md:L450-L485](../Sources/docs-product/en/k1_series/k1_muse_pi_pro/pi_pro_user_guide.md#L450-L485)\n> * **板级设计关联**：[[Knowledge_Atoms/Muse_Pi_板级硬件设计专题|Muse Pi / Pro 板级硬件设计专题]]\n\n### 板卡物理排针与彩色功能映射图\n![MUSE Pi Pro 40-Pin 物理排针与彩色功能示意图](../static/k1_muse_pi_pro_40pin.png)\n\n---\n\n## 1. 40-Pin 扩展插针结构化映射总表\n\nMUSE Pi Pro 开发板将扩展排针升级为 40-Pin 兼容规范：\n\n| Pin (左) | 信号名称 / 默认功能 | Pin (右) | 信号名称 / 默认功能 | 复用与模块说明 | 电压等级 |\n| :---: | :--- | :---: | :--- | :--- | :---: |\n| **1** | `VCC3V3_SYS` (3.3V电源) | **2** | `VCC5V0_OUT` (5.0V电源) | 系统主电源输出 | 3.3V / 5.0V |\n| **3** | `AP_I2C4_SDA_3V3` | **4** | `VCC5V0_OUT` (5.0V电源) | I2C4 数据线 (Alt: PWM11) / 5V电源 | 3.3V / 5.0V |\n| **5** | `AP_I2C4_SCL_3V3` | **6** | `GND` (电源地) | I2C4 时钟线 (Alt: PWM10) / 参考地 | 3.3V / 0V |\n| **7** | `GPIO_70_3V3` | **8** | `UART0_TXD_3V3` | GPIO_70 (Alt: UART5_TXD) / X60 Debug TX | 3.3V |\n| **9** | `GND` (电源地) | **10** | `UART0_RXD_3V3` | 参考地 / X60 Debug RX | 0V / 3.3V |\n| **11** | `GPIO_71_3V3` | **12** | `GPIO_74_3V3` | GPIO_71 (Alt: UART5_RXD) / GPIO_74 | 3.3V |\n| **13** | `GPIO_72_3V3` | **14** | `GND` (电源地) | GPIO_72 (Alt: UART5_CTS_N) / 参考地 | 3.3V / 0V |\n| **15** | `GPIO_73_3V3` | **16** | `GPIO_91_3V3` | GPIO_73 (Alt: UART5_RTS_N) / GPIO_91 | 3.3V |\n| **17** | `VCC3V3_SYS` (3.3V电源) | **18** | `GPIO_92_3V3` | 3.3V电源 / GPIO_92 | 3.3V |\n| **19** | `SPI3_MOSI_3V3` | **20** | `GND` (电源地) | SPI3 MOSI (Alt: I2C3_SCL, UART8_CTS, R_PWM0) | 3.3V / 0V |\n| **21** | `SPI3_MISO_3V3` | **22** | `GPIO_49_3V3` | SPI3 MISO (Alt: I2C3_SDA, UART8_RTS) / R_SPI_SCLK | 3.3V |\n| **23** | `SPI3_SCLK_3V3` | **24** | `SPI3_CS_3V3` | SPI3 SCLK (Alt: CAN_TX0, SPI2_SCLK) / SPI3 CS | 3.3V |\n| **25** | `GND` (电源地) | **26** | `GPIO_50_3V3` | 参考地 / GPIO_50 (Alt: R_SPI_CS, R_PWM5) | 0V / 3.3V |\n| **27** | `AP_I2C3_SDA_3V3` | **28** | `AP_I2C3_SCL_3V3` | I2C3 数据线 (Alt: PWM9) / I2C3 时钟线 (Alt: PWM8) | 3.3V |\n| **29** | `GPIO_51_3V3` | **30** | `GND` (电源地) | GPIO_51 (Alt: R_SPI_TXD, R_PWM6) / 参考地 | 3.3V / 0V |\n| **31** | `GPIO_52_3V3` | **32** | `GPIO_34_3V3` | GPIO_52 (Alt: R_SPI_RXD) / GPIO_34 (Alt: UART4_RXD) | 3.3V |\n| **33** | `GPIO_47_3V3` | **34** | `GND` (电源地) | RCPU UART0 TX (Alt: R_CAN_TX0) / 参考地 | 3.3V / 0V |\n| **35** | `GPIO_48_3V3` | **36** | `GPIO_35_3V3` | RCPU UART0 RX (Alt: R_CAN_RX0) / GPIO_35 (Alt: PWM5) | 3.3V |\n| **37** | `GPIO_33_3V3` | **38** | `GPIO_46_3V3` | GPIO_33 (Alt: UART4_TXD, PWM3) / GPIO_46 (Alt: PWM16) | 3.3V |\n| **39** | `GND` (电源地) | **40** | `GPIO_37_3V3` | 参考地 / GPIO_37 (Alt: PWM7) | 0V / 3.3V |\n\n---\n\n## 2. 调试与多总线通道速查\n\n> [!WARNING]\n> **I2C3 电气时序资料缺口（2026-10-21 反馈复核）**：当前中英文用户指南 7.3 仅给出排针表与示意图：Pin 27 为 `AP_I2C3_SDA_3V3`，Pin 28 为 `AP_I2C3_SCL_3V3`。该节没有板级上升/下降时间、建立/保持时间、上拉与总线电容测试条件，不能由排针名称推导时序图。连接前核对板卡硬件版本、原理图及对应 I2C 控制器规范；需官方补充资料或实测后再给板级时序结论。表中其他复用功能仍待逐项核验。\n\n* **X60 主核 Console 调试串口**：Pin 8 (`UART0_TXD`), Pin 10 (`UART0_RXD`), Pin 6 (`GND`)。\n* **RCPU 实时核调试串口**：Pin 33 (`GPIO_47 / R_UART0_TX`), Pin 35 (`GPIO_48 / R_UART0_RX`)。\n* **SPI3 扩展接口**：Pin 19 (`MOSI`), Pin 21 (`MISO`), Pin 23 (`SCLK`), Pin 24 (`CS`)。\n* **CAN0 总线通道**：Pin 23 (`CAN_TX0`), Pin 24 (`CAN_RX0`)。\n\n---\n\n## 3. 关联知识节点\n\n* 板级硬件综合：[[Knowledge_Atoms/Muse_Pi_板级硬件设计专题|Muse Pi / Pro 板级硬件设计专题]]\n* Muse Pi 标准版：[[Knowledge_Atoms/MUSE_Pi_26Pin_IOMAP管脚映射专题|Muse Pi 26-Pin IOMAP 管脚映射专题]]",
+      "summary": "# MUSE Pi Pro 40-Pin IOMAP 与外设管脚复用专题档案  > [!TIP] > **💡 工程师与 AI-Agent 导读**：本专题汇总了基于 SpacemiT K1 芯片的升级版生态开发板 **MUSE Pi Pro** 的 40-Pin 扩展双排插针定义。 > * **原始数据源**：[pi_pro_user_guide.md:L417-L444](../Sources/docs-product/en/k1_series/k1_muse_pi_pro/pi_pro_user_guide.md#L417-L444) > * **板级设计关联**：[[Knowledge_",
+      "content": "# MUSE Pi Pro 40-Pin IOMAP 与外设管脚复用专题档案\n\n> [!TIP]\n> **💡 工程师与 AI-Agent 导读**：本专题汇总了基于 SpacemiT K1 芯片的升级版生态开发板 **MUSE Pi Pro** 的 40-Pin 扩展双排插针定义。\n> * **原始数据源**：[pi_pro_user_guide.md:L417-L444](../Sources/docs-product/en/k1_series/k1_muse_pi_pro/pi_pro_user_guide.md#L417-L444)\n> * **板级设计关联**：[[Knowledge_Atoms/Muse_Pi_板级硬件设计专题|Muse Pi / Pro 板级硬件设计专题]]\n\n### 板卡物理排针与彩色功能映射图\n![MUSE Pi Pro 40-Pin 物理排针与彩色功能示意图](../static/k1_muse_pi_pro_40pin.png)\n\n---\n\n## 1. 40-Pin 扩展插针结构化映射总表\n\nMUSE Pi Pro 开发板将扩展排针升级为 40-Pin 兼容规范：\n\n| Pin (左) | 信号名称 / 默认功能 | Pin (右) | 信号名称 / 默认功能 | 复用与模块说明 | 电压等级 |\n| :---: | :--- | :---: | :--- | :--- | :---: |\n| **1** | `VCC3V3_SYS` (3.3V电源) | **2** | `VCC5V0_OUT` (5.0V电源) | 系统主电源输出 | 3.3V / 5.0V |\n| **3** | `AP_I2C4_SDA_3V3` | **4** | `VCC5V0_OUT` (5.0V电源) | I2C4 数据线 (Alt: PWM11) / 5V电源 | 3.3V / 5.0V |\n| **5** | `AP_I2C4_SCL_3V3` | **6** | `GND` (电源地) | I2C4 时钟线 (Alt: PWM10) / 参考地 | 3.3V / 0V |\n| **7** | `GPIO_70_3V3` | **8** | `UART0_TXD_3V3` | GPIO_70 (Alt: UART5_TXD) / X60 Debug TX | 3.3V |\n| **9** | `GND` (电源地) | **10** | `UART0_RXD_3V3` | 参考地 / X60 Debug RX | 0V / 3.3V |\n| **11** | `GPIO_71_3V3` | **12** | `GPIO_74_3V3` | GPIO_71 (Alt: UART5_RXD) / GPIO_74 | 3.3V |\n| **13** | `GPIO_72_3V3` | **14** | `GND` (电源地) | GPIO_72 (Alt: UART5_CTS_N) / 参考地 | 3.3V / 0V |\n| **15** | `GPIO_73_3V3` | **16** | `GPIO_91_3V3` | GPIO_73 (Alt: UART5_RTS_N) / GPIO_91 | 3.3V |\n| **17** | `VCC3V3_SYS` (3.3V电源) | **18** | `GPIO_92_3V3` | 3.3V电源 / GPIO_92 | 3.3V |\n| **19** | `SPI3_MOSI_3V3` | **20** | `GND` (电源地) | SPI3 MOSI (Alt: I2C3_SCL, UART8_CTS, R_PWM0) | 3.3V / 0V |\n| **21** | `SPI3_MISO_3V3` | **22** | `GPIO_49_3V3` | SPI3 MISO (Alt: I2C3_SDA, UART8_RTS) / R_SPI_SCLK | 3.3V |\n| **23** | `SPI3_SCLK_3V3` | **24** | `SPI3_CS_3V3` | SPI3 SCLK (Alt: CAN_TX0, SPI2_SCLK) / SPI3 CS | 3.3V |\n| **25** | `GND` (电源地) | **26** | `GPIO_50_3V3` | 参考地 / GPIO_50 (Alt: R_SPI_CS, R_PWM5) | 0V / 3.3V |\n| **27** | `AP_I2C3_SDA_3V3` | **28** | `AP_I2C3_SCL_3V3` | I2C3 数据线 (Alt: PWM9) / I2C3 时钟线 (Alt: PWM8) | 3.3V |\n| **29** | `GPIO_51_3V3` | **30** | `GND` (电源地) | GPIO_51 (Alt: R_SPI_TXD, R_PWM6) / 参考地 | 3.3V / 0V |\n| **31** | `GPIO_52_3V3` | **32** | `GPIO_34_3V3` | GPIO_52 (Alt: R_SPI_RXD) / GPIO_34 (Alt: UART4_RXD) | 3.3V |\n| **33** | `GPIO_47_3V3` | **34** | `GND` (电源地) | RCPU UART0 TX (Alt: R_CAN_TX0) / 参考地 | 3.3V / 0V |\n| **35** | `GPIO_48_3V3` | **36** | `GPIO_35_3V3` | RCPU UART0 RX (Alt: R_CAN_RX0) / GPIO_35 (Alt: PWM5) | 3.3V |\n| **37** | `GPIO_33_3V3` | **38** | `GPIO_46_3V3` | GPIO_33 (Alt: UART4_TXD, PWM3) / GPIO_46 (Alt: PWM16) | 3.3V |\n| **39** | `GND` (电源地) | **40** | `GPIO_37_3V3` | 参考地 / GPIO_37 (Alt: PWM7) | 0V / 3.3V |\n\n---\n\n## 2. 调试与多总线通道速查\n\n> [!WARNING]\n> **I2C3 电气时序资料缺口（2026-10-21 反馈复核）**：当前中英文用户指南 7.3 仅给出排针表与示意图：Pin 27 为 `AP_I2C3_SDA_3V3`，Pin 28 为 `AP_I2C3_SCL_3V3`。该节没有板级上升/下降时间、建立/保持时间、上拉与总线电容测试条件，不能由排针名称推导时序图。连接前核对板卡硬件版本、原理图及对应 I2C 控制器规范；需官方补充资料或实测后再给板级时序结论。表中其他复用功能仍待逐项核验。\n\n* **X60 主核 Console 调试串口**：Pin 8 (`UART0_TXD`), Pin 10 (`UART0_RXD`), Pin 6 (`GND`)。\n* **RCPU 实时核调试串口**：Pin 33 (`GPIO_47 / R_UART0_TX`), Pin 35 (`GPIO_48 / R_UART0_RX`)。\n* **SPI3 扩展接口**：Pin 19 (`MOSI`), Pin 21 (`MISO`), Pin 23 (`SCLK`), Pin 24 (`CS`)。\n* **CAN0 总线通道**：Pin 23 (`CAN_TX0`), Pin 24 (`CAN_RX0`)。\n\n---\n\n## 3. 关联知识节点\n\n* 板级硬件综合：[[Knowledge_Atoms/Muse_Pi_板级硬件设计专题|Muse Pi / Pro 板级硬件设计专题]]\n* Muse Pi 标准版：[[Knowledge_Atoms/MUSE_Pi_26Pin_IOMAP管脚映射专题|Muse Pi 26-Pin IOMAP 管脚映射专题]]",
       "created": "2026-08-10",
-      "updated": "2026-10-21",
+      "updated": "2026-12-23",
       "source_file": "Sources/docs-product/en/k1_series/k1_muse_pi_pro/pi_pro_user_guide.md",
-      "source_commit": "bc640755145625cc20745f49861f82588863fca3",
-      "source_locator": "7.3 40pin Header，行 454–482",
+      "source_commit": "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a",
+      "source_locator": "7.3 40pin Header，行 417–444",
       "source_resolution": "partial",
       "verification_status": "unverified",
-      "source_checked_at": "2026-10-21",
-      "source_note": "2026-10-21 定向复核中英文用户指南 7.3 与 I2C3 反馈；仅确认 Pin 27/28 信号及板级时序资料缺口，其他复用待核验。",
+      "source_checked_at": "2026-12-23",
+      "source_note": "2026-12-23 按 docs-product@92a9fd66（上游 f14d5219 润色）复核中英文用户指南 7.3：Pin 27/28 信号与 I2C3 时序资料缺口不变；仅修正措辞与 GPI0→GPIO_74 拼写。",
       "source_related_file": [
         "Sources/docs-product/zh/k1_series/k1_muse_pi_pro/pi_pro_user_guide.md"
       ],
       "source_related_commit": [
-        "bc640755145625cc20745f49861f82588863fca3"
+        "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a"
       ],
       "source_origin": "https://github.com/spacemit-com/docs-product",
-      "freshness": "stale",
-      "stale_paths": [
-        "Sources/docs-product/en/k1_series/k1_muse_pi_pro/pi_pro_user_guide.md",
-        "Sources/docs-product/zh/k1_series/k1_muse_pi_pro/pi_pro_user_guide.md"
-      ],
+      "freshness": "current",
+      "stale_paths": [],
       "unknown_paths": [],
       "checked_against_commit": {
         "docs-product": "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a"
@@ -2468,17 +2462,17 @@
       "source_freshness": [
         {
           "source_file": "Sources/docs-product/en/k1_series/k1_muse_pi_pro/pi_pro_user_guide.md",
-          "source_commit": "bc640755145625cc20745f49861f82588863fca3",
+          "source_commit": "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a",
           "checked_against_commit": "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a",
-          "freshness": "stale",
-          "reason": "source_file_changed"
+          "freshness": "current",
+          "reason": "source_file_unchanged"
         },
         {
           "source_file": "Sources/docs-product/zh/k1_series/k1_muse_pi_pro/pi_pro_user_guide.md",
-          "source_commit": "bc640755145625cc20745f49861f82588863fca3",
+          "source_commit": "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a",
           "checked_against_commit": "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a",
-          "freshness": "stale",
-          "reason": "source_file_changed"
+          "freshness": "current",
+          "reason": "source_file_unchanged"
         }
       ]
     },
@@ -4523,33 +4517,31 @@
         "K3大模型本地推理与AI算力专题档案"
       ],
       "summary": "# K3 芯片 AI 算力与大模型推理数据  > [!TIP] > **💡 工程师导读与排坑焦点**：存放 K3 芯片在 AI 算力与主流 8B / 30B MoE 稀疏大模型本地推理的实测数据。 > **目标读者**：`AI 算法工程师 / 系统架构师` | **技术领域**：`edge_ai_robotics`  本文件包含 K3 芯片的本地 AI 算力及大模型推理的实测与指标数据。  ## 1. 算力指标 *   **通用 AI 算力**: **60 TOPS** (由 8 个 A100 智算核提供，支持 1024-bit 智算并行) *   **通用计算算力**: **130 KDMI",
-      "content": "# K3 芯片 AI 算力与大模型推理数据\n\n> [!TIP]\n> **💡 工程师导读与排坑焦点**：存放 K3 芯片在 AI 算力与主流 8B / 30B MoE 稀疏大模型本地推理的实测数据。\n> **目标读者**：`AI 算法工程师 / 系统架构师` | **技术领域**：`edge_ai_robotics`\n\n本文件包含 K3 芯片的本地 AI 算力及大模型推理的实测与指标数据。\n\n## 1. 算力指标\n*   **通用 AI 算力**: **60 TOPS** (由 8 个 A100 智算核提供，支持 1024-bit 智算并行)\n*   **通用计算算力**: **130 KDMIPS** (由 8 个高性能 X100 大核提供，支持 256-bit RVV 1.0)\n*   **专用加速缓存**: 智算核配备 **3MB 专用 TCM** 紧耦合存储\n\n## 2. 大模型本地推理性能\n\n### 可复核的官方基准\n\n出处：[官方模型表](../Sources/docs-ai/zh/compute_stack/ai_compute_stack/modelzoo.md)，固定版本 `spacemit-com/docs-ai@2b3894e983a295ed0278bc625867e0c132e0e259`，行 265–299，「大模型 / Qwen」。测试环境：K3，SpacemiT llama.cpp **0.1.1**，**bianbu-4.0rc3**，日期 **2026-05-26**；测试命令与示例记录见同章节，示例使用 8 个线程。不要把示例日志直接认定为每一个模型的完整硬件配置。\n\n| 模型 | 量化 | PP128 token/s | TG128 token/s | PP1280 token/s | TG1280 token/s |\n| :--- | :--- | ---: | ---: | ---: | ---: |\n| Qwen3-MoE-30B-A3B | Q4_0 | 55.67 | 12.32 | 44.03 | 11.17 |\n\n30B-A3B 是 MoE 稀疏模型，单 token 激活约 3B 参数，不能推论为 30B Dense 性能。PP 与 TG 是不同测试项，以上吞吐不能直接换算成首词延迟。它们是固定环境下的历史测试，不保证其他内存配置、量化、上下文长度或软件版本结果一致。\n\n### 保留的历史待核验口径\n\n旧 Wiki 写 Qwen3-30B-A3B 首词 **0.9 秒**、输出 **15 / 18 token/s**，以及 FastVLM-1.5B 首词 **0.5 秒**、输出 **40 token/s**。这些记录没有完整可追溯的测量条件与出处，**不能作为对外性能承诺或评测标准答案**。同样，旧 VIT_b_16「90 fps」缺少输入尺寸、精度和环境，仍待复核。它们不能仅因数值不同就与上述 llama-bench 表格判定同条件冲突。\n\n硬件字段出处：[K3 产品简介](../Sources/docs-chip/zh/key_stone/k3/k3_docs/root_overview.md)，`spacemit-com/docs-chip@1ea15a766287024a5bb7b548850826e3525a80dc`，「概述 / 产品特性」。本次核对模型表不等于本文件所有架构、缓存、模型边界断言已完成逐条核验，因此整体保持 `unverified / needs_review / external_use:false`。\n\n## 3. 部署与数据格式\n*   **格式支持**: 支持 FP16, BF16, FP8, INT8, INT4。\n*   **硬件首创**: 全球首颗支持 **FP8 原生推理** 的 RISC-V AI 芯片。\n*   **模型部署边界**: 支持通过 `spacemit-onnxruntime` 及 SpacemiT 优化版 `llama.cpp` 部署主流量化模型；受 32GB 物理内存与算子适配限制，超大模型（>30B MoE 规模或 >8B Dense 规模）或未适配算子模型需通过集群服务器或云端协同运行。",
+      "content": "# K3 芯片 AI 算力与大模型推理数据\n\n> [!TIP]\n> **💡 工程师导读与排坑焦点**：存放 K3 芯片在 AI 算力与主流 8B / 30B MoE 稀疏大模型本地推理的实测数据。\n> **目标读者**：`AI 算法工程师 / 系统架构师` | **技术领域**：`edge_ai_robotics`\n\n本文件包含 K3 芯片的本地 AI 算力及大模型推理的实测与指标数据。\n\n## 1. 算力指标\n*   **通用 AI 算力**: **60 TOPS** (由 8 个 A100 智算核提供，支持 1024-bit 智算并行)\n*   **通用计算算力**: **130 KDMIPS** (由 8 个高性能 X100 大核提供，支持 256-bit RVV 1.0)\n*   **专用加速缓存**: 智算核配备 **3MB 专用 TCM** 紧耦合存储\n\n## 2. 大模型本地推理性能\n\n### 可复核的官方基准\n\n出处：[官方模型表](../Sources/docs-ai/zh/compute_stack/ai_compute_stack/modelzoo.md)，固定版本 `spacemit-com/docs-ai@04c85790b21e0cb0af4799203856f11f64896cce`，行 268–315，「大模型 / K3 / Qwen」。测试环境：K3，SpacemiT llama.cpp **0.2.6**，**bianbu-4.0.8**，日期 **2026-12-07**；短测 PP128/TG128 预热后各计时 3 次取均值，长测 PP10240/10K 上下文 TG128 各计时 1 次，测试命令见同章节，示例使用 8 个线程和 `-lm none`。\n\n| 模型 | 量化 | PP128 token/s | TG128 token/s | PP10240 token/s | TG128（10K 上下文）token/s |\n| :--- | :--- | ---: | ---: | ---: | ---: |\n| Qwen3-30B-A3B-Instruct-2507 | Q4_0 | 114.35 | 11.53 | 41.66 | 4.89 |\n\n上游 2026-12-11（`4a11e7c6`）已用 0.2.6 / 10K 上下文的新表替换 2026-05-26 的 llama.cpp 0.1.1 表（旧值 PP128 55.67 / TG128 12.32 / PP1280 44.03 / TG1280 11.17），旧值不再作为当前基准。\n\n30B-A3B 是 MoE 稀疏模型，单 token 激活约 3B 参数，不能推论为 30B Dense 性能。PP 与 TG 是不同测试项，以上吞吐不能直接换算成首词延迟。它们是固定环境下的历史测试，不保证其他内存配置、量化、上下文长度或软件版本结果一致。\n\n### 保留的历史待核验口径\n\n旧 Wiki 写 Qwen3-30B-A3B 首词 **0.9 秒**、输出 **15 / 18 token/s**，以及 FastVLM-1.5B 首词 **0.5 秒**、输出 **40 token/s**。这些记录没有完整可追溯的测量条件与出处，**不能作为对外性能承诺或评测标准答案**。同样，旧 VIT_b_16「90 fps」缺少输入尺寸、精度和环境，仍待复核。它们不能仅因数值不同就与上述 llama-bench 表格判定同条件冲突。\n\n硬件字段出处：[K3 产品简介](../Sources/docs-chip/zh/key_stone/k3/k3_docs/root_overview.md)，`spacemit-com/docs-chip@ac1d1b2c32f9aa82131684c261f76d834a5ca408`，「概述 / 产品特性」；最新简介标注 X100 最大主频 2.2 GHz（旧版为 2.4 GHz）。本次核对模型表不等于本文件所有架构、缓存、模型边界断言已完成逐条核验，因此整体保持 `unverified / needs_review / external_use:false`。\n\n## 3. 部署与数据格式\n*   **格式支持**: 支持 FP16, BF16, FP8, INT8, INT4。\n*   **硬件首创**: 全球首颗支持 **FP8 原生推理** 的 RISC-V AI 芯片。\n*   **模型部署边界**: 支持通过 `spacemit-onnxruntime` 及 SpacemiT 优化版 `llama.cpp` 部署主流量化模型；受 32GB 物理内存与算子适配限制，超大模型（>30B MoE 规模或 >8B Dense 规模）或未适配算子模型需通过集群服务器或云端协同运行。",
       "claim_type": "metric",
       "verification_status": "unverified",
       "external_use": false,
       "source_tier": "tier_1_github_upstream",
       "source_origin": "https://github.com/spacemit-com/docs-ai",
       "source_file": "Sources/docs-ai/zh/compute_stack/ai_compute_stack/modelzoo.md",
-      "source_commit": "2b3894e983a295ed0278bc625867e0c132e0e259",
-      "source_section": "大模型 / Qwen；硬件规格的独立出处见正文",
-      "source_locator": "modelzoo.md:265–299",
+      "source_commit": "04c85790b21e0cb0af4799203856f11f64896cce",
+      "source_section": "大模型 / K3 / Qwen；硬件规格的独立出处见正文",
+      "source_locator": "modelzoo.md:268–315",
       "source_resolution": "partial",
       "conflicts": "旧0.9s、15–18 token/s及FastVLM指标无可复核测试条件，不能作为性能保证",
+      "source_note": "2026-12-23 按 docs-ai@04c85790 复核 K3 llama.cpp 0.2.6 / bianbu-4.0.8 基准表；旧 0.1.1 表已被上游替换。",
       "verified_at": "2026-10-13",
       "created": "2026-06-29",
-      "updated": "2026-10-20",
+      "updated": "2026-12-23",
       "source_related_file": [
         "Sources/docs-chip/zh/key_stone/k3/k3_docs/root_overview.md"
       ],
       "source_related_commit": [
-        "1ea15a766287024a5bb7b548850826e3525a80dc"
+        "ac1d1b2c32f9aa82131684c261f76d834a5ca408"
       ],
-      "source_checked_at": "2026-10-20",
-      "freshness": "stale",
-      "stale_paths": [
-        "Sources/docs-ai/zh/compute_stack/ai_compute_stack/modelzoo.md",
-        "Sources/docs-chip/zh/key_stone/k3/k3_docs/root_overview.md"
-      ],
+      "source_checked_at": "2026-12-23",
+      "freshness": "current",
+      "stale_paths": [],
       "unknown_paths": [],
       "checked_against_commit": {
         "docs-ai": "04c85790b21e0cb0af4799203856f11f64896cce",
@@ -4558,17 +4550,17 @@
       "source_freshness": [
         {
           "source_file": "Sources/docs-ai/zh/compute_stack/ai_compute_stack/modelzoo.md",
-          "source_commit": "2b3894e983a295ed0278bc625867e0c132e0e259",
+          "source_commit": "04c85790b21e0cb0af4799203856f11f64896cce",
           "checked_against_commit": "04c85790b21e0cb0af4799203856f11f64896cce",
-          "freshness": "stale",
-          "reason": "source_file_changed"
+          "freshness": "current",
+          "reason": "source_file_unchanged"
         },
         {
           "source_file": "Sources/docs-chip/zh/key_stone/k3/k3_docs/root_overview.md",
-          "source_commit": "1ea15a766287024a5bb7b548850826e3525a80dc",
+          "source_commit": "ac1d1b2c32f9aa82131684c261f76d834a5ca408",
           "checked_against_commit": "ac1d1b2c32f9aa82131684c261f76d834a5ca408",
-          "freshness": "stale",
-          "reason": "source_file_changed"
+          "freshness": "current",
+          "reason": "source_file_unchanged"
         }
       ]
     },
@@ -29344,11 +29336,11 @@
       "raw_url": "https://raw.githubusercontent.com/spacemit-com/docs-ros/ef907f2053b1d55757c82d573e84a41dcea12f0c/zh/k3/07-%E7%89%88%E6%9C%AC%E8%AF%B4%E6%98%8E/index.md"
     }
   ],
-  "content_sha256": "df1fdc99f4b29a4e17cd78815d36dd8e395925bb4f0f86b339b0b09a5b542c1e",
+  "content_sha256": "490264ae55899bc05a1046a0d457828f5708939fb0f6f1e7329b6a10d2e4aa95",
   "build_meta": {
-    "wiki_commit": "ab3adbbf0216f2eefc286e7e261d1306c64289af",
+    "wiki_commit": "d84e9a57de8d1e105c073634f122e7cbda2a81e9",
     "wiki_worktree_dirty": true,
-    "generated_at": "2026-12-22T06:29:49+00:00",
+    "generated_at": "2026-12-23T05:47:38+00:00",
     "sources_commits": {
       "docs-chip": "ac1d1b2c32f9aa82131684c261f76d834a5ca408",
       "docs-buildroot": "ca24811704b0d97012a7f8250807aff6b8157352",
@@ -29356,7 +29348,7 @@
       "docs-ai": "04c85790b21e0cb0af4799203856f11f64896cce",
       "docs-ros": "ef907f2053b1d55757c82d573e84a41dcea12f0c"
     },
-    "content_sha256": "df1fdc99f4b29a4e17cd78815d36dd8e395925bb4f0f86b339b0b09a5b542c1e",
+    "content_sha256": "490264ae55899bc05a1046a0d457828f5708939fb0f6f1e7329b6a10d2e4aa95",
     "counts": {
       "total_nodes": 73,
       "developer_journeys": 7,
@@ -29365,8 +29357,8 @@
       "raw_sources": 1321
     },
     "freshness_summary": {
-      "current": 39,
-      "stale": 34,
+      "current": 42,
+      "stale": 31,
       "unknown": 0
     }
   }

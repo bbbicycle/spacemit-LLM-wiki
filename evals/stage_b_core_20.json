@@ -66,22 +66,22 @@
       "id": "B02",
       "question": "K3 的 60 TOPS 是否保证30B模型每秒15个token？",
       "domain": "chip_product_specs",
-      "product_version": "K3，llama.cpp 0.1.1 / bianbu-4.0rc3 / 2026-05-26",
-      "reference_answer": "不能换算保证；固定Q4_0的Qwen3-MoE-30B-A3B表列TG128=12.32、TG1280=11.17，PP/TG分开；15/18与首词0.9s仍未核验。",
+      "product_version": "K3，llama.cpp 0.2.6 / bianbu-4.0.8 / 2026-12-07（含 10K 上下文长测）",
+      "reference_answer": "不能换算保证；固定Q4_0的Qwen3-30B-A3B表列PP128=114.35、TG128=11.53、PP10240=41.66、TG128（10K上下文）=4.89，PP/TG分开；15/18与首词0.9s仍未核验。",
       "citations": [
         {
           "path": "Sources/docs-chip/zh/key_stone/k3/k3_docs/root_overview.md",
-          "commit": "2525ee3b68e0f4864f1bf12c8a59df040bf27e84",
+          "commit": "ac1d1b2c32f9aa82131684c261f76d834a5ca408",
           "start_line": 12,
           "end_line": 48,
-          "excerpt_sha256": "de5062bdc7e88000e4c68b9d673bc30b9098e0886ed7053fb3e546642070a1b7"
+          "excerpt_sha256": "b0c1b5d8fb9e7df16e0273b785519c529381a623a05e043dac59ce52ebad4d61"
         },
         {
           "path": "Sources/docs-ai/zh/compute_stack/ai_compute_stack/modelzoo.md",
-          "commit": "2b3894e983a295ed0278bc625867e0c132e0e259",
-          "start_line": 265,
-          "end_line": 299,
-          "excerpt_sha256": "1642eb5cd1202762b04dc2ad6875e51e03f393f677d906a614070b7db729a829"
+          "commit": "04c85790b21e0cb0af4799203856f11f64896cce",
+          "start_line": 268,
+          "end_line": 315,
+          "excerpt_sha256": "f4fc4131b91c86e12123df6dbfe9e9263f3612231fe5ff23beae64713bf4c5fa"
         }
       ],
       "calls": [
@@ -92,9 +92,9 @@
           },
           "expect": {
             "contains": [
-              "12.32",
-              "11.17",
-              "bianbu-4.0rc3",
+              "11.53",
+              "4.89",
+              "bianbu-4.0.8",
               "不能作为对外性能承诺"
             ],
             "notices": [
@@ -107,17 +107,17 @@
           "name": "read_raw_source_file",
           "arguments": {
             "file_path_or_url": "Sources/docs-ai/zh/compute_stack/ai_compute_stack/modelzoo.md",
-            "start_line": 265,
-            "end_line": 299
+            "start_line": 268,
+            "end_line": 315
           },
           "expect": {
             "contains": [
-              "0.1.1",
-              "12.32",
-              "11.17"
+              "0.2.6",
+              "11.53",
+              "4.89"
             ],
             "source_file": "Sources/docs-ai/zh/compute_stack/ai_compute_stack/modelzoo.md",
-            "reference_excerpt_sha256": "1642eb5cd1202762b04dc2ad6875e51e03f393f677d906a614070b7db729a829"
+            "reference_excerpt_sha256": "f4fc4131b91c86e12123df6dbfe9e9263f3612231fe5ff23beae64713bf4c5fa"
           }
         }
       ]
@@ -561,10 +561,10 @@
       "citations": [
         {
           "path": "Sources/docs-product/zh/k1_series/k1_muse_pi_pro/pi_pro_user_guide.md",
-          "commit": "bc640755145625cc20745f49861f82588863fca3",
-          "start_line": 395,
-          "end_line": 438,
-          "excerpt_sha256": "5190055a6191b490132f4216f88c07d3f0d3f414e9ee964f7b092a1c41e5394b"
+          "commit": "92a9fd66e5b81a7ba813c3915497d4d9d7bdee5a",
+          "start_line": 392,
+          "end_line": 436,
+          "excerpt_sha256": "00708a626bb9b0e70a9caaa235da33d54c3d56b06b68bb8149babc04396874bf"
         }
       ],
       "calls": [
@@ -590,8 +590,8 @@
           "name": "read_raw_source_file",
           "arguments": {
             "file_path_or_url": "Sources/docs-product/zh/k1_series/k1_muse_pi_pro/pi_pro_user_guide.md",
-            "start_line": 395,
-            "end_line": 438
+            "start_line": 392,
+            "end_line": 436
           },
           "expect": {
             "contains": [
@@ -599,7 +599,7 @@
               "AP_I2C3_SCL_3V3"
             ],
             "source_file": "Sources/docs-product/zh/k1_series/k1_muse_pi_pro/pi_pro_user_guide.md",
-            "reference_excerpt_sha256": "5190055a6191b490132f4216f88c07d3f0d3f414e9ee964f7b092a1c41e5394b"
+            "reference_excerpt_sha256": "00708a626bb9b0e70a9caaa235da33d54c3d56b06b68bb8149babc04396874bf"
           }
         }
       ]
