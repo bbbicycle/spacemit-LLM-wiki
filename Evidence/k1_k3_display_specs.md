@@ -10,12 +10,12 @@ source_origin: "https://github.com/spacemit-com/docs-chip"
 source_commit: "1ea15a766287024a5bb7b548850826e3525a80dc"
 source_section: "特性；K3 数据手册 V1.11 §2.5.1/§2.5.3"
 source_resolution: partial
-source_checked_at: 2026-12-05
-source_note: "已定位两代产品简介并同步 K3 数据手册 V1.11（06f141f）§2.5.1/§2.5.3 的 DPU0/DPU1 组合及单路 DP/eDP 分辨率限制；接口细节、引脚互斥和编解码能力仍需核对设计指南。"
+source_checked_at: 2026-12-23
+source_note: "2026-12-23 复核 K3 数据手册 V1.12：仅主频改为 2.2 GHz，V1.11 的 DPU0/DPU1 组合与单路 DP/eDP 分辨率限制不变；接口细节、引脚互斥和编解码能力仍需核对设计指南。"
 source_related_file: ["Sources/docs-chip/zh/key_stone/k3/k3_docs/root_overview.md", "Sources/docs-chip/zh/key_stone/k3/k3_docs/k3_ds.md"]
-source_related_commit: ["1ea15a766287024a5bb7b548850826e3525a80dc", "06f141f49e02003f18c607056233822a7b1665fc"]
+source_related_commit: ["ac1d1b2c32f9aa82131684c261f76d834a5ca408", "ac1d1b2c32f9aa82131684c261f76d834a5ca408"]
 created: 2026-06-29
-updated: "2026-12-05"
+updated: 2026-12-23
 aliases: ["K1/K3显示规格参数", "K1 K3 Display Resolution and Codec Specs", "k1_k3_display_specs"]
 domain: chip_product_specs
 target_audience: [显示驱动工程师, 硬件工程师]

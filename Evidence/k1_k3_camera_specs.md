@@ -10,12 +10,12 @@ source_origin: "https://github.com/spacemit-com/docs-chip"
 source_commit: "1ea15a766287024a5bb7b548850826e3525a80dc"
 source_section: "1.3.3 MIPI CSI RX 配置接口设计"
 source_resolution: partial
-source_checked_at: 2026-10-21
-source_note: "2026-10-21 阶段 B：K3 指南 1.3.2 的 12 Lane 组合；修正物理输入与 ISP 软件并发的混用，不承诺未定位的降噪/低延迟指标。 保持 unverified/needs_review；不表示全文事实通过。"
+source_checked_at: 2026-12-23
+source_note: "2026-12-23 复核 K3 硬件指南 V1.2/V1.3：修订集中于 Strap 与 CPU/DDR 供电，不改变 1.3.2 摄像头章节；2026-10-21 阶段 B 结论保留。"
 source_related_file: ["Sources/docs-chip/zh/key_stone/k3/k3_hw/k3_hw_design_guide.md"]
-source_related_commit: ["2525ee3b68e0f4864f1bf12c8a59df040bf27e84"]
+source_related_commit: ["ac1d1b2c32f9aa82131684c261f76d834a5ca408"]
 created: 2026-06-29
-updated: 2026-10-21
+updated: 2026-12-23
 aliases: ["K1/K3摄像与ISP规格参数", "K1 K3 Camera and ISP Specs", "k1_k3_camera_specs"]
 domain: chip_product_specs
 target_audience: [ISP图像工程师, 硬件工程师]

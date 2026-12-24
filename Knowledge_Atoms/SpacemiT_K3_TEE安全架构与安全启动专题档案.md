@@ -6,15 +6,15 @@ verification_status: verified
 verified_at: "2026-10-27"
 source_file: "Sources/docs-buildroot/zh/k3_buildroot/security/tee_architecture.md"
 source_origin: "https://github.com/spacemit-com/docs-buildroot"
-source_commit: "c67b37b8a4a90408b95e5532c2df3ab800d80ffe"
+source_commit: ca24811704b0d97012a7f8250807aff6b8157352
 source_locator: "TEE在系统中的位置；启动流程；内存布局；安全存储；BSP集成"
 source_resolution: resolved
-source_checked_at: "2026-10-27"
-source_note: "基于 Buildroot 安全文档体系（commit c67b37b），详解 K3 平台 OP-TEE 4.5.0 在 RISC-V 架构下的三域模型、MPXY 通信机制、保留式内存与设备树注入规范、TA/CA 开发及 RPMB 密钥生命周期。"
+source_checked_at: 2026-12-23
+source_note: "2026-12-23 复核 docs-buildroot@ca248117 安全文档：white_paper 主要为目录锚点与交叉链接修正，ta_guide 为侧栏位置调整，技术结论不变；保留 2026-10-27 基线。"
 source_related_file: ["Sources/docs-buildroot/zh/k3_buildroot/security/white_paper.md", "Sources/docs-buildroot/zh/k3_buildroot/security/ta_guide.md", "Sources/docs-buildroot/zh/k3_buildroot/security/key_management_lifecycle.md"]
-source_related_commit: ["c67b37b8a4a90408b95e5532c2df3ab800d80ffe", "c67b37b8a4a90408b95e5532c2df3ab800d80ffe", "c67b37b8a4a90408b95e5532c2df3ab800d80ffe"]
+source_related_commit: ["ca24811704b0d97012a7f8250807aff6b8157352", "ca24811704b0d97012a7f8250807aff6b8157352", "ca24811704b0d97012a7f8250807aff6b8157352"]
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-23
 aliases: ["K3 TEE安全架构专题", "SpacemiT K3 OP-TEE Topic", "k3_tee_security_architecture", "K3安全启动"]
 domain: bsp_kernel_drivers
 target_audience: [嵌入式安全工程师, 驱动工程师, 固件工程师]

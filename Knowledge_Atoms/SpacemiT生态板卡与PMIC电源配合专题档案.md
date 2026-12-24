@@ -3,21 +3,21 @@ type: knowledge_atom
 title: "SpacemiT 生态板卡与 PMIC 电源配合专题档案"
 status: "needs_review"
 created: 2026-06-29
-updated: 2026-12-05
+updated: 2026-12-23
 aliases: ["SpacemiT生态板卡与PMIC电源配合专题", "SpacemiT Board and PMIC Power Matching Topic", "spacemit_pmic_matching", "P1 P3 PMIC"]
 domain: hardware_schematic_design
 target_audience: [电源电路工程师, PCB Layout]
 source_file: Sources/docs-chip/zh/key_stone/k3/k3_hw/k3_hw_design_guide.md
-source_commit: 4879ed5dfb5415212099dd898906cd893b3fa286
+source_commit: ac1d1b2c32f9aa82131684c261f76d834a5ca408
 source_section: "1.2.5 CPU 电源设计；1.2.6 DDR 电源设计；数据手册 V1.10 §5.1 / §5.2.1"
 source_resolution: partial
 verification_status: unverified
-source_checked_at: 2026-12-05
-source_note: "2026-10-21 定向复核K1 FAQ链接迁移、K3指南1.2.5/1.2.6与Buglist1.2.2/2.2，补合并供电及共平面勘误；2026-12-05 定向复核K3指南V1.3 §1.2.5（合并供电推荐0.95V、FB推荐接入N17/M16 ball）与数据手册V1.10 §5.1/§5.2.1（0.95V Typ、Note 1 V_RIPPLE/V_NOISE及绝对最大额定值），并与Buglist V1.0纹波口径并列保留；同时移除已被官方在 3ea42a6 撤回的 p1s_ds.md 直接依赖；其余PMIC/布局历史断言未全文核验。"
+source_checked_at: 2026-12-23
+source_note: "2026-12-23 复核 K3 数据手册 V1.12（仅主频改 2.2 GHz）与硬件指南 V1.3 供电章节；此前 2026-12-05 的 0.95V/FB N17/M16、Buglist 与撤回 p1s_ds.md 说明保留，其他历史断言未全文核验。"
 conflicts: "旧同步稿称 X100/A100 独立供电，与官方 V1.1+ 合并供电修订冲突；Buglist V1.0 写 Vripple-pp ≤ 70 mV，而 Datasheet V1.10 Note 1 写 V_RIPPLE ±30 mV（60 mV p-p，20 MHz 带宽），均保留并待人工审核。"
 source_origin: "https://github.com/spacemit-com/docs-chip"
 source_related_file: ["Sources/docs-chip/zh/key_stone/k1/k1_hw/k1_hw_faq.md", "Sources/docs-chip/zh/power_stone/p1/p1_docs/root_overview.md", "Sources/docs-chip/zh/power_stone/p1/p1_hw/p1_pcb_guide.md", "Sources/docs-chip/zh/power_stone/p3/p3_docs/root_overview.md", "Sources/docs-product/zh/k1_series/k1_muse_pi/root_overview.md", "Sources/docs-product/zh/k1_series/k1_muse_pi_pro/root_overview.md", "Sources/docs-chip/zh/power_stone/p1/p1_docs/p1_ds.md", "Sources/docs-chip/zh/key_stone/k3/k3_hw/k3_hw_design_buglist.md", "Sources/docs-chip/zh/key_stone/k3/k3_docs/k3_ds.md"]
-source_related_commit: ["2525ee3b68e0f4864f1bf12c8a59df040bf27e84", "15254b1cfe339c1863d8edf8137a337681fb2780", "15254b1cfe339c1863d8edf8137a337681fb2780", "15254b1cfe339c1863d8edf8137a337681fb2780", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "1ea15a766287024a5bb7b548850826e3525a80dc", "2525ee3b68e0f4864f1bf12c8a59df040bf27e84", "4879ed5dfb5415212099dd898906cd893b3fa286"]
+source_related_commit: ["2525ee3b68e0f4864f1bf12c8a59df040bf27e84", "15254b1cfe339c1863d8edf8137a337681fb2780", "15254b1cfe339c1863d8edf8137a337681fb2780", "15254b1cfe339c1863d8edf8137a337681fb2780", "8c851807f2c54e8ba54d568b268100ca727d0777", "8c851807f2c54e8ba54d568b268100ca727d0777", "1ea15a766287024a5bb7b548850826e3525a80dc", "2525ee3b68e0f4864f1bf12c8a59df040bf27e84", "ac1d1b2c32f9aa82131684c261f76d834a5ca408"]
 ---
 # SpacemiT 生态板卡与 PMIC 电源配合专题档案
 

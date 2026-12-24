@@ -8,15 +8,15 @@ verified_at: "2026-10-27"
 external_use: true
 source_file: "Sources/docs-buildroot/zh/k3_buildroot/security/tee_architecture.md"
 source_origin: "https://github.com/spacemit-com/docs-buildroot"
-source_commit: "c67b37b8a4a90408b95e5532c2df3ab800d80ffe"
+source_commit: ca24811704b0d97012a7f8250807aff6b8157352
 source_section: "TEE在系统中的位置；组件清单；启动流程；内存布局；安全存储"
 source_resolution: resolved
-source_checked_at: "2026-10-27"
-source_note: "基于 Buildroot 安全文档体系（commit c67b37b），系统梳理 OP-TEE 4.5.0 在 K3 上的内存划分、OpenSBI PMP 隔离基址、固件加载顺序、MPXY 通信与 LCS 生命周期规格。"
+source_checked_at: 2026-12-23
+source_note: "2026-12-23 复核 docs-buildroot@ca248117 安全文档：white_paper 主要为目录锚点与交叉链接修正，技术结论不变；保留 2026-10-27 基线。"
 source_related_file: ["Sources/docs-buildroot/zh/k3_buildroot/security/white_paper.md", "Sources/docs-buildroot/zh/k3_buildroot/security/key_management_lifecycle.md"]
-source_related_commit: ["c67b37b8a4a90408b95e5532c2df3ab800d80ffe", "c67b37b8a4a90408b95e5532c2df3ab800d80ffe"]
+source_related_commit: ["ca24811704b0d97012a7f8250807aff6b8157352", "ca24811704b0d97012a7f8250807aff6b8157352"]
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-23
 aliases: ["K3 TEE安全架构参数", "K3 OP-TEE Specs", "k3_tee_security_specs", "K3安全启动与固件分区"]
 domain: bsp_kernel_drivers
 target_audience: [安全工程师, 驱动工程师, 系统架构师]

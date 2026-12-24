@@ -10,12 +10,12 @@ source_origin: "https://github.com/spacemit-com/docs-chip"
 source_commit: "2525ee3b68e0f4864f1bf12c8a59df040bf27e84"
 source_section: "网络系统"
 source_resolution: partial
-source_checked_at: 2026-10-21
-source_note: "2026-10-21 阶段 B：K1 FAQ 网络系统与 K3 指南 1.4.5：修正 K3 四路 GMAC，RMII/RGMII/MII 不沿用 K1 限制。无线/卸载结论证据不足。 保持 unverified/needs_review；不表示全文事实通过。"
+source_checked_at: 2026-12-23
+source_note: "2026-12-23 复核 K3 硬件指南 V1.2/V1.3：修订集中于 Strap 与 CPU/DDR 供电，不改变 1.4.5 网络章节；2026-10-21 阶段 B 结论保留。"
 source_related_file: ["Sources/docs-chip/zh/key_stone/k3/k3_hw/k3_hw_design_guide.md"]
-source_related_commit: ["2525ee3b68e0f4864f1bf12c8a59df040bf27e84"]
+source_related_commit: ["ac1d1b2c32f9aa82131684c261f76d834a5ca408"]
 created: 2026-06-29
-updated: 2026-10-21
+updated: 2026-12-23
 aliases: ["K1/K3以太网与无线网络参数", "K1 K3 Network and Ethernet Specs", "k1_k3_network_specs"]
 domain: chip_product_specs
 target_audience: [网络驱动工程师, 硬件工程师]

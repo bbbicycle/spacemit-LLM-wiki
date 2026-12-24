@@ -3,21 +3,21 @@ type: knowledge_atom
 title: "K3 启动模式与 Strap 管脚配置专题档案"
 status: "needs_review"
 created: 2026-06-29
-updated: 2026-10-27
+updated: 2026-12-23
 aliases: ["K3启动模式与Strap配置专题", "K3 Boot Mode and Strap Config Topic", "k3_boot_strap_config"]
 domain: hardware_schematic_design
 target_audience: [硬件电路工程师, 嵌入式驱动]
 source_file: "Sources/docs-chip/zh/key_stone/k3/k3_hw/k3_hw_design_guide.md"
-source_commit: "fd016f81034b1a93ad39c2cecf313bb82be7d169"
-source_locator: "硬件设计指南 V1.2 1.1.5/1.4.4；数据手册 V1.9 2.11.2"
+source_commit: ac1d1b2c32f9aa82131684c261f76d834a5ca408
+source_locator: "硬件设计指南 V1.2/V1.3 1.1.5/1.4.4；数据手册 V1.12 2.11.2"
 source_resolution: "resolved"
 verification_status: verified
 verified_at: "2026-10-27"
-source_checked_at: 2026-10-27
-source_note: "2026-10-21 官方发布硬件设计指南 V1.2（commit fd016f8），正式更正 1.1.5 小节：明确 Strap Pin 共 6 个（GPIO52/64/65/66/68/69，去除笔误 GPIO90），并将 SPI 启动组合修正为 01=SPI NOR、10=SPI NAND，与《K3数据手册》2.11.2 完全达成一致。官方勘误闭环，解除 conflicted 状态。"
+source_checked_at: 2026-12-23
+source_note: "2026-12-23 复核 K3 硬件指南 V1.2/V1.3 与数据手册 V1.12：1.1.5 的 6 个 Strap Pin 与 01=SPI NOR/10=SPI NAND 口径不变（V1.3 仅改 1.2.5 供电，V1.12 仅改主频）；保留勘误闭环结论。"
 source_origin: "https://github.com/spacemit-com/docs-chip"
 source_related_file: ["Sources/docs-chip/zh/key_stone/k3/k3_hw/k3_hw_faq.md", "Sources/docs-chip/zh/key_stone/k3/k3_sw/k3_sdk_user_guide.md", "Sources/docs-chip/zh/key_stone/k3/k3_docs/k3_ds.md"]
-source_related_commit: ["15254b1cfe339c1863d8edf8137a337681fb2780", "15254b1cfe339c1863d8edf8137a337681fb2780", "fd016f81034b1a93ad39c2cecf313bb82be7d169"]
+source_related_commit: ["ac1d1b2c32f9aa82131684c261f76d834a5ca408", "15254b1cfe339c1863d8edf8137a337681fb2780", "ac1d1b2c32f9aa82131684c261f76d834a5ca408"]
 ---
 # K3 启动模式与 Strap 管脚配置专题档案
 
