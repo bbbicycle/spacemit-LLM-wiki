@@ -1,8 +1,8 @@
 {
   "version": "2.3.0",
-  "wiki_commit": "bb5fe0f127fd77e4a26bb661991f18a5856e380b",
-  "generated_at": "2026-12-25T05:41:14+00:00",
-  "wiki_worktree_dirty": true,
+  "wiki_commit": "1cc16d5db8e9f503e80cb2718780dcee79304a94",
+  "generated_at": "2026-12-26T05:36:30+00:00",
+  "wiki_worktree_dirty": false,
   "source_versions": {
     "docs-chip": "e9473724ab32c1371bbbea4d4efc924afc38c225",
     "docs-buildroot": "ca24811704b0d97012a7f8250807aff6b8157352",
@@ -29826,9 +29826,9 @@
   ],
   "content_sha256": "d8edde65f497721e43bcff9932a6eb4292e12628cc5de6b9e2b0ffbbe06c9952",
   "build_meta": {
-    "wiki_commit": "bb5fe0f127fd77e4a26bb661991f18a5856e380b",
-    "wiki_worktree_dirty": true,
-    "generated_at": "2026-12-25T05:41:14+00:00",
+    "wiki_commit": "1cc16d5db8e9f503e80cb2718780dcee79304a94",
+    "wiki_worktree_dirty": false,
+    "generated_at": "2026-12-26T05:36:30+00:00",
     "sources_commits": {
       "docs-chip": "e9473724ab32c1371bbbea4d4efc924afc38c225",
       "docs-buildroot": "ca24811704b0d97012a7f8250807aff6b8157352",
