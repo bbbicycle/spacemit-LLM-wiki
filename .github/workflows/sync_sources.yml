@@ -2,8 +2,8 @@ name: Sync Sources & Validate Vault Topology
 
 on:
   schedule:
-    # 每日凌晨 UTC 00:00 (北京时间 08:00) 自动触发同步
-    - cron: '0 0 * * *'
+    # 每 2 日凌晨 UTC 00:00 (北京时间 08:00) 自动触发同步
+    - cron: '0 0 */2 * *'
   workflow_dispatch:
 
 permissions:
