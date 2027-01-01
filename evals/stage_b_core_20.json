@@ -957,15 +957,15 @@
       "id": "B17",
       "question": "XSlim当前量化CLI是什么，能把视觉ONNX路线套到所有LLM吗？",
       "domain": "edge_ai_robotics",
-      "product_version": "docs-ai当前YOLOv8n示例 / spacemit-ort.riscv64.2.0.1",
-      "reference_answer": "用python -m xslim并准备真实校准配置，板端perf_test绑定运行库和输入；GGUF LLM走llama.cpp，不宣称全框架全算子。",
+      "product_version": "docs-ai当前YOLOv8n示例 / SpacemiT-EP 2.1.0-a4（spacemit-ort.riscv64.2.1.0-a4 / spine-runtime 0.7.6）",
+      "reference_answer": "用python3 -m xslim（或python -m xslim）并准备真实校准配置，板端2.1.0-a4需先装SpeRT（spine-runtime 0.7.6）并以Plugin EP方式运行onnxruntime_perf_test（SpacemiTExecutionProvider）；GGUF LLM走llama.cpp，不宣称全框架全算子。",
       "citations": [
         {
           "path": "Sources/docs-ai/zh/compute_stack/ai_compute_stack/quick_start.md",
-          "commit": "2b3894e983a295ed0278bc625867e0c132e0e259",
+          "commit": "5c7ba8e6d2b9ab47d036c69e7d26f14c582e654f",
           "start_line": 1,
-          "end_line": 86,
-          "excerpt_sha256": "3c8feabb11e91f08c41a439df2456d02c9b850160a953300d33b6ec563ccfd08"
+          "end_line": 76,
+          "excerpt_sha256": "388d8b2828b719e512e380615ae10ddd9d8d95020a6769bbd38e7393f544cf5e"
         },
         {
           "path": "Sources/docs-ai/zh/compute_stack/ai_compute_stack/llama.cpp.md",
@@ -983,8 +983,9 @@
           },
           "expect": {
             "contains": [
-              "python -m xslim -c",
-              "spacemit-ort.riscv64.2.0.1",
+              "python3 -m xslim -c",
+              "spacemit-ort.riscv64.2.1.0-a4",
+              "SpacemiTExecutionProvider",
               "GGUF LLM"
             ],
             "notices": [
@@ -998,14 +999,16 @@
           "arguments": {
             "file_path_or_url": "Sources/docs-ai/zh/compute_stack/ai_compute_stack/quick_start.md",
             "start_line": 1,
-            "end_line": 86
+            "end_line": 76
           },
           "expect": {
             "contains": [
-              "python -m xslim"
+              "python3 -m xslim",
+              "spacemit-ort.riscv64.2.1.0-a4",
+              "SpacemiTExecutionProvider"
             ],
             "source_file": "Sources/docs-ai/zh/compute_stack/ai_compute_stack/quick_start.md",
-            "reference_excerpt_sha256": "3c8feabb11e91f08c41a439df2456d02c9b850160a953300d33b6ec563ccfd08"
+            "reference_excerpt_sha256": "388d8b2828b719e512e380615ae10ddd9d8d95020a6769bbd38e7393f544cf5e"
           }
         }
       ]
