@@ -5,24 +5,24 @@ domain: edge_ai_robotics
 target_audience: [AI算法工程师, 软件开发工程师]
 status: "needs_review"
 created: 2026-08-10
-updated: "2026-12-23"
+updated: "2027-01-01"
 aliases: [SpaceAI_端侧大模型量化与部署专题档案, SpaceAI Deployment Dossier, SpaceAI SDK Guide]
 source_file: "Sources/docs-ai/zh/architecture/concept.md"
 source_commit: "2b3894e983a295ed0278bc625867e0c132e0e259"
 source_locator: "4.1 设计理念；4.1.1 概述；4.1.2 架构实践"
 source_resolution: "partial"
 verification_status: "unverified"
-source_checked_at: "2026-12-23"
-source_note: "2026-12-23 同步 docs-ai@04c85790 的 AI Computer 解决方案目录重构与 AI Infra 入口（新增 ai-infra/index.md，llmsdk/speechsdk 已并入 AI SDK）；保留底层量化与芯片算力章节既有基线及核验状态。"
+source_checked_at: "2027-01-01"
+source_note: "2027-01-01 按 docs-ai@5c7ba8e6（含 f9216f9）同步 ai_compute_stack.md 与 onnxruntime.md 的 SpacemiT-EP 2.1.0-a4 Plugin EP 与 EPC AOT 接入变更；保留 AI Computer / ai-infra 既有基线（04c85790）及底层架构基线与核验状态。"
 source_origin: "https://github.com/spacemit-com/docs-ai"
 source_related_file: ["Sources/docs-ai/zh/compute_stack/ai_compute_stack.md", "Sources/docs-ai/zh/compute_stack/ai_compute_stack/onnxruntime.md", "Sources/docs-ai/zh/solutions/aicomputer_solution/index.md", "Sources/docs-ai/zh/application_tools/ai-infra/index.md"]
-source_related_commit: ["2b3894e983a295ed0278bc625867e0c132e0e259", "2b3894e983a295ed0278bc625867e0c132e0e259", "04c85790b21e0cb0af4799203856f11f64896cce", "04c85790b21e0cb0af4799203856f11f64896cce"]
+source_related_commit: ["5c7ba8e6d2b9ab47d036c69e7d26f14c582e654f", "5c7ba8e6d2b9ab47d036c69e7d26f14c582e654f", "04c85790b21e0cb0af4799203856f11f64896cce", "04c85790b21e0cb0af4799203856f11f64896cce"]
 ---
 
 # SpaceAI 端侧大模型量化与部署专题档案
 
 > [!TIP]
-> **💡 工程师导读与排坑焦点**：详解 SpacemiT AI CPU（A60 智算核）同构融合原理、XSlim 量化工具链、ONNX Runtime `SpaceMITExecutionProvider` 接入、vLLM / llama.cpp 端侧部署及官方 AI Computer 解决方案矩阵。
+> **💡 工程师导读与排坑焦点**：详解 SpacemiT AI CPU（A60 智算核）同构融合原理、XSlim 量化工具链、SpacemiT-EP（`SpacemiTExecutionProvider` / EPC AOT）接入、vLLM / llama.cpp 端侧部署及官方 AI Computer 解决方案矩阵。
 > **目标读者**：`AI算法工程师 / 软件开发工程师` | **技术领域**：`edge_ai_robotics`
 
 本专题档案系统性解构基于 SpacemiT K1 与 K3 RISC-V 平台的 SpaceAI 软件栈全景。涵盖同构智算核架构原理、XSlim 工具链量化转码、ONNX Runtime 专属硬件执行提供者接入、端侧 LLM 推理引擎部署，以及官方发布的 AI Computer 桌面级解决方案矩阵。
@@ -62,26 +62,38 @@ graph TD
 
 1. **PTQ 静态后量化**：准备少量校准数据集，执行张量级与通道级量化。
 2. **算子融合**：自动将 Conv+BN+ReLU、MatMul+Add 融合成 IME 硬件直接支持的超节点算子。
-3. **输出导出**：生成集成 `SpaceMITExecutionProvider` 描述节点的 `.onnx` 模型。
+3. **输出导出**：生成可用于 `SpacemiTExecutionProvider`（Default Eager）或 EPC AOT 离线编译的量化 `.onnx` 模型。
 
 工具链参数与命令请参阅 [[Evidence/space_ai_software_stack_specs|SpaceAI 软件栈与 XSlim 规格]]。
 
 ---
 
-## 3. ONNX Runtime 硬件执行提供者 (EP) 接入
+## 3. SpacemiT-EP（ONNX Runtime Plugin EP / EPC AOT）接入
 
-以下为待核验的 K1 A60 接入示例，API 名称与 GEMM 执行路径须按实际 ONNX Runtime 版本确认，不能直接套用于 K3：
+自 SpacemiT-EP `2.1.0-a4` 起，K1 与 K3 统一采用标准 ONNX Runtime（`>= 1.31.1`）Plugin EP 接口（EP 名称为 `SpacemiTExecutionProvider`），并需单独安装 SpeRT 运行时（`spine-runtime 0.7.6`）；静态模型还可通过 `epc_cli` 离线编译为 EPC bundle 并在设备端零 ORT 依赖独立运行。以下 C++ Default Eager 示例摘自官方 `quick_start.md`，未在实机编译执行，具体版本与选项须按实际发布包确认：
 
 ```cpp
-// C++ API 接入示例
-Ort::Env env(ORT_LOGGING_LEVEL_WARNING, "SpacemiT_AI");
+// C++ Default Eager 接入示例（SpacemiT-EP 2.1.0-a4）
+#include <onnxruntime_cxx_api.h>
+#include "onnxruntime_ep_spacemit_env.h"
+
+Ort::Env env(ORT_LOGGING_LEVEL_WARNING, "yolov8");
+spacemit::RegisterSpacemiTEpLibrary(env);  // 每个 Ort::Env 注册一次
+
 Ort::SessionOptions session_options;
+std::unordered_map<std::string, std::string> provider_options{
+    {"SPACEMIT_EP_IMPL_BACKEND", "default"},
+    {"SPACEMIT_EP_INTRA_THREAD_NUM", "4"},
+};
 
-// 追加 SpacemiT 专属 Execution Provider
-Ort::ThrowOnError(OrtSessionOptionsAppendExecutionProvider_SpaceMIT(session_options, 0));
+spacemit::AppendSpacemiTEpToSessionOptions(env, session_options, provider_options)
+    .SetIntraOpNumThreads(1)
+    .SetInterOpNumThreads(1);
 
-Ort::Session session(env, "quantized_model.onnx", session_options);
+Ort::Session session(env, model_path, session_options);
 ```
+
+2.0.x 旧接口（`spacemit_ort_env.h` / `SessionOptionsSpaceMITEnvInit` / `SpaceMITExecutionProvider`）与 2.1.x 的完整迁移对照见 [[Evidence/space_ai_software_stack_specs|SpaceAI 软件栈与 XSlim 规格]]。
 
 ---
 

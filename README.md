@@ -121,7 +121,7 @@ Spacemit LLM Wiki/
 ├── 双击更新文档.command         # macOS 专属一键同步桌面可执行脚本
 ├── vault_linker_lint.py        # 拓扑结构、Domain 字段及配图死链自动化校验工具
 └── .github/workflows/          # CI/CD 自动化流水线
-    └── sync_sources.yml        # 每日定时同步与双重 Lint 校验 GitHub Action
+    └── sync_sources.yml        # 每 2 日定时同步与双重 Lint 校验 GitHub Action
 ```
 
 ---
@@ -206,7 +206,7 @@ python3 scripts/lint_wiki_integrity.py
 GitHub Actions 工作流位于 `.github/workflows/sync_sources.yml`。
 
 #### 7.1 运行机制与触发条件
-- **定时触发**：每天 UTC 00:00 (北京时间 08:00) 自动触发。
+- **定时触发**：每 2 日 UTC 00:00 (北京时间 08:00) 自动触发（`0 0 */2 * *`）。
 - **手动触发**：支持在 GitHub 仓库 Actions 页面通过 `workflow_dispatch` 手动一键执行。
 
 #### 7.2 CI/CD 执行步骤
